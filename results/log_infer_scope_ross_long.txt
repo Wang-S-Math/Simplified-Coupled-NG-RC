@@ -1,0 +1,5 @@
+s0 AUC=0.403  VPS true=3848.2(  0% capped, lam=3e-10) all=3323.0(  0%) ratio=0.864
+s1 AUC=0.568  VPS true=3624.1(  0% capped, lam=3e-10) all=3311.2(  0%) ratio=0.914
+s2 AUC=0.592  VPS true=3737.2(  0% capped, lam=3e-11) all=3198.0(  0%) ratio=0.856
+
+AUC 0.40-0.59   ratio 0.86-0.91   capped true 0% all 0%

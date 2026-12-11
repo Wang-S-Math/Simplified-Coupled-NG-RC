@@ -1,0 +1,17 @@
+=== N=7  true edges 13
+  truth                              lam=1e-08 F= 222.1 VPS= 371.5 [313,402] mean= 355.9 E1=1.40e-05 (  3.1s)
+  in-sample rowmax rho=0.1           lam=1e-08 F= 222.1 VPS= 371.5 [313,402] mean= 355.9 E1=1.40e-05 (  2.5s)
+  in-sample rowmax rho=0.05          lam=1e-08 F= 337.9 VPS= 375.5 [316,401] mean= 365.6 E1=1.39e-05 (  4.5s)
+  in-sample rowmax rho=0.01          lam=1e-08 F= 595.0 VPS= 349.5 [314,391] mean= 344.6 E1=1.37e-05 (  6.0s)
+  out-of-sample abs rho=0.0058 (FPR<=0.05) lam=1e-08 F= 235.0 VPS= 369.5 [312,398] mean= 352.6 E1=1.40e-05 (  3.9s)
+  out-of-sample rowmax rho=0.1       lam=1e-08 F= 222.1 VPS= 371.5 [313,402] mean= 355.9 E1=1.40e-05 (  1.7s)
+=== N=10  true edges 29
+  truth                              lam=3e-08 F= 316.0 VPS= 340.0 [326,374] mean= 343.9 E1=1.60e-05 (  4.3s)
+  in-sample rowmax rho=0.8           lam=3e-06 F= 289.0 VPS=  99.0 [71,110] mean=  92.8 E1=8.19e-05 (  6.1s)
+  in-sample rowmax rho=0.1           lam=1e-08 F= 424.0 VPS= 348.5 [322,382] mean= 352.2 E1=1.33e-05 (  8.4s)
+  in-sample rowmax rho=0.08          lam=1e-08 F= 514.0 VPS= 345.0 [319,386] mean= 350.8 E1=1.33e-05 (  8.2s)
+  out-of-sample abs rho=-0.0115 (FPR<=0.05) lam=1e-03 F= 307.0 VPS=  81.5 [63,100] mean=  80.6 E1=4.78e-04 (  4.3s)
+  out-of-sample rowmax rho=0.1       lam=1e-04 F= 271.0 VPS=  81.5 [64,102] mean=  80.5 E1=2.67e-04 (  5.5s)
+
+check: truth N=7 -> 371.5 [313, 402] (Table III/IV print 371.5 [313,402] for the same model)
+wrote E:/WorkBuddy/2026-12-08-03-23-42/exp/out/infer_table_unified.json

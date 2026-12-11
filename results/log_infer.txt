@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "E:\WorkBuddy\2026-12-08-03-23-42\exp\run_infer.py", line 158, in <module>
+    res[N] = infer(N)
+             ~~~~~^^^
+  File "E:\WorkBuddy\2026-12-08-03-23-42\exp\run_infer.py", line 65, in infer
+    e0o, e0i = one_step_err(tr, va, i, [], lam)
+               ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "E:\WorkBuddy\2026-12-08-03-23-42\exp\run_infer.py", line 43, in one_step_err
+    return float(np.mean(((pr - tgt) / sd) ** 2)), float(np.mean(((Ftr[Q0:-1] @ w.T - ytr) / ytr.std(0)) ** 2))
+                           ~~~^~~~~
+ValueError: operands could not be broadcast together with shapes (2898,3) (2798,3) 

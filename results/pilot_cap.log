@@ -1,0 +1,9 @@
+[20_dense] X=(26000, 60) n_te=11000 r=0.935 (7s)
+Traceback (most recent call last):
+  File "E:\WorkBuddy\2026-12-08-03-23-42\exp\_pilot_cap.py", line 96, in <module>
+    run(20, "dense", 26000)
+    ~~~^^^^^^^^^^^^^^^^^^^^
+  File "E:\WorkBuddy\2026-12-08-03-23-42\exp\_pilot_cap.py", line 64, in run
+    print(f"[{N}_{topo}] fitted F={F.shape[1]} ({time.perf_counter() - t0:.0f}s)",
+                                   ^
+UnboundLocalError: cannot access local variable 'F' where it is not associated with a value

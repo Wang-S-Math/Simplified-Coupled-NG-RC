@@ -1,0 +1,20 @@
+  F=101926 n=13899  allocating Gram 101475x101475 = 82.4 GB
+  allocated in 0.0 s, rss=0.2 GB
+    rows 1000/13899 kernel   29.2 s rss=43.6 GB
+    rows 2000/13899 kernel   83.0 s rss=44.3 GB
+    rows 3000/13899 kernel  164.0 s rss=44.3 GB
+    rows 4000/13899 kernel  241.4 s rss=44.3 GB
+    rows 5000/13899 kernel  319.9 s rss=44.4 GB
+    rows 6000/13899 kernel  396.1 s rss=44.4 GB
+    rows 7000/13899 kernel  446.3 s rss=44.4 GB
+    rows 8000/13899 kernel  523.0 s rss=44.4 GB
+    rows 9000/13899 kernel  587.5 s rss=44.4 GB
+    rows 10000/13899 kernel  606.8 s rss=44.4 GB
+    rows 11000/13899 kernel  637.7 s rss=44.4 GB
+    rows 12000/13899 kernel  652.6 s rss=44.4 GB
+    rows 13000/13899 kernel  667.8 s rss=44.4 GB
+    rows 13899/13899 kernel  682.0 s rss=44.4 GB
+  Schur complement done in 7.3 s rss=44.4 GB
+  Cholesky done in 563.0 s rss=44.4 GB
+N=50 lam=1e-06  VPS median=4.5 [3.8,5.2] all=[5, 4, 5, 3, 6, 3, 6, 4]  peak rss=44.4 GB
+== total 1320 s

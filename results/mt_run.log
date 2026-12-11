@@ -1,0 +1,41 @@
+=== MT timing.py ===
+  7 NG-RC    F=    2080 build=   190.77 ms gram=   130.98 ms solve=114.181 ms  sweep=   2.49 s
+  7 ING-RC   F=      55 build=    29.41 ms gram=    20.96 ms solve=  0.382 ms  sweep=   0.06 s
+  7 SCNG-RC  F=     222 build=   117.79 ms gram=    42.57 ms solve= 16.483 ms  sweep=   0.47 s
+  7 ACNG-RC  F=     595 build=   339.06 ms gram=   101.01 ms solve= 61.581 ms  sweep=   1.61 s
+  7 ZCNG-RC  F=     248 build=   130.60 ms gram=    49.26 ms solve= 21.060 ms  sweep=   0.58 s
+  7 JCNG-RC  F=     196 build=   103.00 ms gram=    33.63 ms solve= 14.141 ms  sweep=   0.41 s
+  7 RCNG-RC  F=     222 build=   118.28 ms gram=    40.04 ms solve= 17.956 ms  sweep=   0.50 s
+  7 CNG-RC   F=     387 build=   212.62 ms gram=    85.10 ms solve= 37.143 ms  sweep=   1.00 s
+ 10 NG-RC    F=    4186 build=   506.44 ms gram=   492.89 ms solve=294.338 ms  sweep=   6.59 s
+ 10 ING-RC   F=      55 build=    41.91 ms gram=    20.34 ms solve=  0.206 ms  sweep=   0.07 s
+ 10 SCNG-RC  F=     316 build=   241.24 ms gram=    80.00 ms solve= 40.973 ms  sweep=   1.10 s
+ 10 ACNG-RC  F=     865 build=   755.88 ms gram=   290.11 ms solve=133.261 ms  sweep=   3.58 s
+ 10 ZCNG-RC  F=     334 build=   248.17 ms gram=    87.03 ms solve= 44.438 ms  sweep=   1.18 s
+ 10 JCNG-RC  F=     298 build=   223.99 ms gram=    80.66 ms solve= 39.517 ms  sweep=   1.06 s
+ 10 RCNG-RC  F=     316 build=   238.75 ms gram=    60.32 ms solve= 40.936 ms  sweep=   1.08 s
+ 10 CNG-RC   F=     730 build=   627.43 ms gram=   277.05 ms solve=114.078 ms  sweep=   3.07 s
+ 20 NG-RC    F=   16471 build=  2343.47 ms gram=  7116.03 ms solve=7491.063 ms  sweep= 151.79 s
+ 20 ING-RC   F=      55 build=    86.15 ms gram=    63.23 ms solve=  0.434 ms  sweep=   0.16 s
+ 20 SCNG-RC  F=     307 build=   477.76 ms gram=   170.45 ms solve= 82.545 ms  sweep=   2.22 s
+ 20 ZCNG-RC  F=     316 build=   493.43 ms gram=   162.21 ms solve= 83.905 ms  sweep=   2.25 s
+ 20 JCNG-RC  F=     298 build=   450.62 ms gram=   152.30 ms solve= 77.930 ms  sweep=   2.08 s
+ 20 RCNG-RC  F=     307 build=   476.79 ms gram=   152.89 ms solve= 78.398 ms  sweep=   2.12 s
+ 20 CNG-RC   F=     781 build=  1354.21 ms gram=   773.72 ms solve=621.918 ms  sweep=  13.94 s
+ 50 ING-RC   F=      55 build=   208.50 ms gram=   114.16 ms solve=  1.061 ms  sweep=   0.34 s
+ 50 SCNG-RC  F=     327 build=  1316.37 ms gram=   400.25 ms solve=219.169 ms  sweep=   5.88 s
+ 50 ZCNG-RC  F=     330 build=  1271.47 ms gram=   398.86 ms solve=221.860 ms  sweep=   5.89 s
+ 50 JCNG-RC  F=     323 build=  1282.95 ms gram=   403.64 ms solve=216.851 ms  sweep=   5.81 s
+ 50 RCNG-RC  F=     327 build=  1298.75 ms gram=   398.98 ms solve=220.690 ms  sweep=   5.89 s
+ 50 CNG-RC   F=     843 build=  3761.07 ms gram=  2033.51 ms solve=1107.855 ms  sweep=  26.84 s
+done
+=== MT extra50 ===
+  ACNG rep 1: build= 27.19 gram= 27.61 solve=16.71 s
+  ACNG rep 2: build= 27.49 gram= 27.52 solve=17.00 s
+  ACNG rep 3: build= 27.22 gram= 27.60 solve=16.87 s
+  NG-RC rep 1: kernel= 60.85 solve= 5.47 back= 11.03 s
+  NG-RC rep 2: kernel= 60.48 solve= 5.56 back= 11.08 s
+ACNG-RC  F=    4465 total=   71.43 s
+NG-RC    F=  101926 total=   65.94 s
+=== MT acng20 ===
+ACNG N=20  F=1765  build=3338.5 ms  gram=1994.8 ms  solve=1079.8 ms  pass=6.413 s  threads=auto

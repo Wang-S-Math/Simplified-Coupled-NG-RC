@@ -1,0 +1,26 @@
+--- control: the paper's own coupling at the baseline strength ---
+lorenz_eps0.30           VPS true=  351.1 (cap    0%)  all-cand=  332.6 (cap    0%)  ratio=0.95  cov@g>0=1.00 -> VPS   352.4 (cap 0%)  r=0.37
+--- Rossler network at the two couplings of Table IX ---
+rossler_eps0.02          VPS true=  600.0 (cap  100%)  all-cand=  600.0 (cap  100%)  ratio=1.00  cov@g>0=0.77 -> VPS   467.8 (cap 45%)  r=0.17
+rossler_eps0.05          VPS true=  600.0 (cap  100%)  all-cand=  600.0 (cap  100%)  ratio=1.00  cov@g>0=0.31 -> VPS   385.1 (cap 10%)  r=0.30
+--- coupling families of Table VIII (matched strength 0.2) ---
+fam_diffusive            VPS true=  502.8 (cap   35%)  all-cand=  486.3 (cap   30%)  ratio=0.97  cov@g>0=0.31 -> VPS    24.1 (cap 0%)  r=0.79
+fam_quad_diffusive       VPS true=    9.8 (cap    0%)  all-cand=   10.4 (cap    0%)  ratio=1.06  cov@g>0=0.69 -> VPS    11.7 (cap 0%)  r=0.70
+fam_multiplicative       VPS true=  480.6 (cap   40%)  all-cand=  450.8 (cap   35%)  ratio=0.94  cov@g>0=0.46 -> VPS    90.4 (cap 0%)  r=0.59
+fam_cubic                VPS true=   45.9 (cap    0%)  all-cand=   46.9 (cap    0%)  ratio=1.02  cov@g>0=0.85 -> VPS    41.2 (cap 0%)  r=0.38
+fam_saturating_tanh      VPS true=  164.8 (cap    0%)  all-cand=   30.4 (cap    0%)  ratio=0.18  cov@g>0=1.00 -> VPS    30.4 (cap 0%)  r=1.00
+--- Kuramoto, (sin,cos) coordinates, d = 2 ---
+Traceback (most recent call last):
+  File "E:\WorkBuddy\2026-12-08-03-23-42\exp\run_infer_scope_horizon.py", line 116, in <module>
+    rows.append(run("kuramoto", S.W0, Ek, 2, dict(axis="oscillator",
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                  kind="kuramoto"), r=r))
+                                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\WorkBuddy\2026-12-08-03-23-42\exp\run_infer_scope_horizon.py", line 74, in run
+    tv, tmed, tc = vps_for(W, X, true_cc, d)
+                   ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "E:\WorkBuddy\2026-12-08-03-23-42\exp\run_infer_scope_horizon.py", line 52, in vps_for
+    truth = np.stack([te[s + 1:s + 1 + N_ROLL] for s in ts], axis=1)
+  File "C:\Users\PC\.workbuddy\binaries\python\versions\3.13.12\Lib\site-packages\numpy\_core\shape_base.py", line 458, in stack
+    raise ValueError('all input arrays must have the same shape')
+ValueError: all input arrays must have the same shape

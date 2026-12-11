@@ -1,0 +1,7 @@
+NG-RC            lam*=1e-08 val= 313.5 [274,363]  oracle-glob= 313.5 (lam 1e-08) oracle-per-start= 315.5 gap=  16.5  (10s)
+ING-RC           lam*=1e-07 val=  48.5 [36,51]  oracle-glob=  53.0 (lam 3e-03) oracle-per-start=  62.5 gap=  21.5  (2s)
+T1               lam*=3e-08 val= 343.0 [311,374]  oracle-glob= 369.0 (lam 1e-08) oracle-per-start= 370.5 gap=  17.7  (2s)
+SCNG-RC          lam*=1e-08 val= 371.5 [313,402]  oracle-glob= 374.0 (lam 3e-08) oracle-per-start= 376.0 gap=   5.7  (3s)
+CNG-RC, reduced  lam*=1e-08 val= 346.5 [312,412]  oracle-glob= 379.5 (lam 3e-08) oracle-per-start= 385.5 gap=  16.0  (4s)
+CNG-RC           lam*=1e-08 val= 370.0 [312,404]  oracle-glob= 379.5 (lam 3e-08) oracle-per-start= 393.0 gap=  16.6  (4s)
+wrote out\oracle_lam.json

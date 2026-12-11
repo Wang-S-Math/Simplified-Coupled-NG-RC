@@ -1,0 +1,51 @@
+=== timing.py ===
+  7 NG-RC    F=    2080 build=   190.34 ms gram=   775.80 ms solve= 97.809 ms  sweep=   2.82 s
+  7 ING-RC   F=      55 build=    30.37 ms gram=    13.54 ms solve=  0.152 ms  sweep=   0.05 s
+  7 SCNG-RC  F=     222 build=   119.85 ms gram=   103.68 ms solve=  2.857 ms  sweep=   0.28 s
+  7 ACNG-RC  F=     595 build=   340.46 ms gram=   531.42 ms solve= 25.689 ms  sweep=   1.36 s
+  7 ZCNG-RC  F=     248 build=   132.39 ms gram=   128.88 ms solve=  3.141 ms  sweep=   0.32 s
+  7 JCNG-RC  F=     196 build=   106.03 ms gram=    87.98 ms solve=  2.056 ms  sweep=   0.23 s
+  7 RCNG-RC  F=     222 build=   121.67 ms gram=   115.38 ms solve=  3.166 ms  sweep=   0.30 s
+  7 CNG-RC   F=     387 build=   219.44 ms gram=   283.51 ms solve= 11.692 ms  sweep=   0.73 s
+ 10 NG-RC    F=    4186 build=   511.34 ms gram=  3042.27 ms solve=739.347 ms  sweep=  17.60 s
+ 10 ING-RC   F=      55 build=    44.59 ms gram=    19.51 ms solve=  0.216 ms  sweep=   0.07 s
+ 10 SCNG-RC  F=     316 build=   244.22 ms gram=   279.15 ms solve=  9.793 ms  sweep=   0.71 s
+ 10 ACNG-RC  F=     865 build=   779.47 ms gram=  1485.62 ms solve= 92.654 ms  sweep=   4.03 s
+ 10 ZCNG-RC  F=     334 build=   251.77 ms gram=   309.56 ms solve= 11.581 ms  sweep=   0.78 s
+ 10 JCNG-RC  F=     298 build=   228.22 ms gram=   259.69 ms solve=  8.991 ms  sweep=   0.66 s
+ 10 RCNG-RC  F=     316 build=   248.75 ms gram=   266.10 ms solve=  8.704 ms  sweep=   0.68 s
+ 10 CNG-RC   F=     730 build=   660.44 ms gram=  1335.40 ms solve= 98.256 ms  sweep=   3.86 s
+ 20 NG-RC    F=   16471 build=  2470.76 ms gram= 44851.45 ms solve=37456.594 ms  sweep= 759.00 s
+ 20 ING-RC   F=      55 build=    89.60 ms gram=    38.95 ms solve=  0.426 ms  sweep=   0.14 s
+ 20 SCNG-RC  F=     307 build=   471.74 ms gram=   580.62 ms solve= 23.407 ms  sweep=   1.50 s
+ 20 ZCNG-RC  F=     316 build=   504.22 ms gram=   610.24 ms solve= 23.484 ms  sweep=   1.56 s
+ 20 JCNG-RC  F=     298 build=   471.06 ms gram=   555.21 ms solve= 20.809 ms  sweep=   1.42 s
+ 20 RCNG-RC  F=     307 build=   486.81 ms gram=   563.03 ms solve= 20.815 ms  sweep=   1.45 s
+ 20 CNG-RC   F=     781 build=  1346.11 ms gram=  3981.93 ms solve=451.766 ms  sweep=  13.91 s
+ 50 ING-RC   F=      55 build=   218.60 ms gram=    99.31 ms solve=  1.072 ms  sweep=   0.34 s
+ 50 SCNG-RC  F=     327 build=  1349.16 ms gram=  1573.20 ms solve= 60.281 ms  sweep=   4.07 s
+ 50 ZCNG-RC  F=     330 build=  1326.50 ms gram=  1603.78 ms solve= 61.736 ms  sweep=   4.10 s
+ 50 JCNG-RC  F=     323 build=  1318.22 ms gram=  1559.73 ms solve= 59.124 ms  sweep=   4.00 s
+ 50 RCNG-RC  F=     327 build=  1325.58 ms gram=  1567.57 ms solve= 57.887 ms  sweep=   3.99 s
+ 50 CNG-RC   F=     843 build=  3741.30 ms gram= 10428.89 ms solve=1103.004 ms  sweep=  35.13 s
+done
+=== extra50 ===
+  ACNG rep 1: build= 27.28 gram=168.91 solve=43.45 s
+  ACNG rep 2: build= 27.30 gram=168.79 solve=43.48 s
+  ACNG rep 3: build= 27.39 gram=169.16 solve=43.63 s
+  NG-RC rep 1: kernel=256.57 solve=24.30 back= 15.61 s
+  NG-RC rep 2: kernel=258.27 solve=24.20 back= 15.53 s
+ACNG-RC  F=    4465 total=  239.52 s
+NG-RC    F=  101926 total=  280.78 s
+=== topo ===
+N=  7 er    deg=2.00(max  2) F=   235(max  235) fit=   207.5 ms VPS= 439.5
+N= 20 er    deg=2.00(max  2) F=   235(max  235) fit=   592.3 ms VPS= 467.2
+N= 50 er    deg=2.00(max  2) F=   235(max  235) fit=  1495.1 ms 
+N=  7 ba    deg=1.71(max  4) F=   209(max  415) fit=   184.0 ms VPS= 454.0
+N= 20 ba    deg=1.90(max  7) F=   226(max  685) fit=   629.0 ms VPS= 437.8
+N= 50 ba    deg=1.96(max 13) F=   231(max 1225) fit=  1808.8 ms 
+N=  7 dense deg=3.00(max  3) F=   325(max  325) fit=   317.9 ms VPS= 484.0
+N= 20 dense deg=9.00(max  9) F=   865(max  865) fit=  4043.9 ms VPS= 500.0
+N=100 er    deg=2.00(max  2) F=    235 fit=    3.03 s
+N=100 dense deg=49.00(max 49) F=   4465 fit=  421.07 s
+done

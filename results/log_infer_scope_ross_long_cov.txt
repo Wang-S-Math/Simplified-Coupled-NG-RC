@@ -1,0 +1,5 @@
+s0 AUC=0.403  cov@0=0.31 (8 edges)  cov@rho0.10=0.31 (8 edges)  true=13
+s1 AUC=0.568  cov@0=0.23 (8 edges)  cov@rho0.10=0.23 (8 edges)  true=13
+s2 AUC=0.592  cov@0=0.46 (13 edges)  cov@rho0.10=0.46 (12 edges)  true=13
+
+cov@0   0.23-0.46   cov@rho 0.23-0.46   AUC 0.40-0.59

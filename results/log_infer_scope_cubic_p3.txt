@@ -1,0 +1,16 @@
+E:\WorkBuddy\2026-12-08-03-23-42\exp\run_p3_unified.py:89: RuntimeWarning: overflow encountered in multiply
+  q *= V[:, idx[:, c]]
+E:\WorkBuddy\2026-12-08-03-23-42\exp\run_p3_unified.py:93: RuntimeWarning: invalid value encountered in matmul
+  nxt[:, i * d:(i + 1) * d] = F @ w[i]
+E:\WorkBuddy\2026-12-08-03-23-42\exp\wb\exp.py:113: RuntimeWarning: overflow encountered in square
+  rmse = np.sqrt(np.mean(err ** 2, axis=-1))          # (n,R)
+E:\WorkBuddy\2026-12-08-03-23-42\exp\wb\exp.py:112: RuntimeWarning: overflow encountered in divide
+  err = (pred - truth) / sd
+s0 AUC=0.790 cov=1.00  |  p3 VPS true= 746.9(  0% capped, lam=1e-10, 2620 feat, 134s)  all= 520.9(  0%, lam=3e-10, 16555 feat, 3028s)  ratio=0.697
+    [p2 reference on this record] true= 103.5 all= 102.8 ratio=0.993  (32s)ss1 AUC=0.700 cov=0.92  |  p3 VPS true= 708.2(  0% capped, lam=1e-10, 2620 feat, 105s)  all= 462.1(  0%, lam=3e-09, 16555 feat, 3217s)  ratio=0.652
+E:\WorkBuddy\2026-12-08-03-23-42\exp\run_p3_unified.py:93: RuntimeWarning: overflow encountered in matmul
+  nxt[:, i * d:(i + 1) * d] = F @ w[i]
+    [p2 reference on this record] true=  60.2 all=  66.2 ratio=1.099  (38s)ss2 AUC=0.642 cov=0.92  |  p3 VPS true= 457.4(  0% capped, lam=3e-11, 2620 feat, 128s)  all= 344.1(  0%, lam=3e-10, 16555 feat, 2329s)  ratio=0.752
+    [p2 reference on this record] true=  51.0 all=  21.9 ratio=0.430  (28s)
+
+AUC 0.64-0.79  cov 0.92-1.00  ratio 0.65-0.75  capped true 0% all 0%

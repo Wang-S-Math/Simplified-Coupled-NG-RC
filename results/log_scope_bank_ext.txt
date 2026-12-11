@@ -1,0 +1,34 @@
+kuramoto_ext         s0 AUC=0.589 r=0.36 cov=0.62 VPS true= 572.8(  0%) all= 480.8(  0%) ratio=0.84
+kuramoto_ext         s1 AUC=0.769 r=0.37 cov=0.77 VPS true= 301.9(  0%) all= 259.0(  0%) ratio=0.86
+kuramoto_ext         s2 AUC=0.721 r=0.37 cov=0.62 VPS true= 410.6(  0%) all= 331.7(  0%) ratio=0.81
+rossler_eps0.02        s0  lam*=(3e-06,1e-08)  VPS (1804.8,1999.0)  IDENTICAL
+rossler_eps0.02        s1  lam*=(3e-06,3e-07)  VPS (1995.4,1981.2)  IDENTICAL
+rossler_eps0.02        s2  lam*=(3e-05,1e-06)  VPS (1904.4,1943.5)  IDENTICAL
+rossler_eps0.05        s0  lam*=(3e-06,3e-07)  VPS (1568.5,1367.3)  IDENTICAL
+rossler_eps0.05        s1  lam*=(1e-06,3e-07)  VPS (1915.3,1782.5)  IDENTICAL
+rossler_eps0.05        s2  lam*=(1e-06,3e-08)  VPS (1993.2,1941.3)  IDENTICAL
+fam_diffusive          s0  lam*=(3e-09,1e-08)  VPS ( 587.0, 542.4)  IDENTICAL
+fam_diffusive          s1  lam*=(1e-07,1e-07)  VPS ( 762.5, 716.9)  IDENTICAL
+fam_diffusive          s2  lam*=(1e-08,1e-08)  VPS ( 505.6, 462.3)  IDENTICAL
+fam_quad_diffusive     s0  lam*=(1e-06,3e-06)  VPS ( 471.4, 407.3)  IDENTICAL
+fam_quad_diffusive     s1  lam*=(3e-07,3e-07)  VPS ( 673.7, 676.4)  IDENTICAL
+fam_quad_diffusive     s2  lam*=(3e-07,3e-07)  VPS ( 588.4, 486.3)  IDENTICAL
+fam_multiplicative     s0  lam*=(3e-09,1e-09)  VPS ( 643.6, 602.9)  IDENTICAL
+fam_multiplicative     s1  lam*=(1e-09,3e-08)  VPS ( 540.2, 469.4)  IDENTICAL
+fam_multiplicative     s2  lam*=(1e-08,1e-09)  VPS ( 683.4, 647.8)  IDENTICAL
+fam_cubic              s0  lam*=(1e-05,1e-05)  VPS ( 103.5, 102.8)  IDENTICAL
+fam_cubic              s1  lam*=(1e-03,3e-04)  VPS (  60.2,  66.2)  IDENTICAL
+fam_cubic              s2  lam*=(3e-03,1e-08)  VPS (  51.0,  21.9)  IDENTICAL
+fam_saturating_tanh    s0  lam*=(3e-07,1e-06)  VPS ( 390.3, 394.1)  IDENTICAL
+fam_saturating_tanh    s1  lam*=(3e-08,1e-07)  VPS ( 457.4, 459.9)  IDENTICAL
+fam_saturating_tanh    s2  lam*=(3e-08,1e-07)  VPS ( 450.2, 459.4)  IDENTICAL
+lorenz_eps0.30         s0  lam*=(1e-08,3e-08)  VPS ( 349.6, 347.7)  IDENTICAL
+lorenz_eps0.30         s1  lam*=(1e-08,1e-08)  VPS ( 349.6, 350.1)  IDENTICAL
+ba7                    s0  lam*=(1e-08,3e-08)  VPS ( 372.9, 364.1)  IDENTICAL
+ba7                    s1  lam*=(3e-08,3e-08)  VPS ( 359.2, 345.3)  IDENTICAL
+ba7                    s2  lam*=(1e-08,1e-08)  VPS ( 340.4, 345.6)  IDENTICAL
+dense7                 s0  lam*=(1e-08,1e-08)  VPS ( 370.2, 367.0)  IDENTICAL
+dense7                 s1  lam*=(3e-08,3e-08)  VPS ( 326.2, 312.9)  IDENTICAL
+dense7                 s2  lam*=(1e-08,1e-08)  VPS ( 392.9, 370.1)  IDENTICAL
+
+inert check: 29 fits, 0 moved

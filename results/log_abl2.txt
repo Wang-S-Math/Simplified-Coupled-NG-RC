@@ -1,0 +1,11 @@
+lin eps=0.3 dt=0.02  1-step: full=0.00002 scng=0.00002 self_lin=0.00002   VPS: full=362 scng=360 self_lin=357   abl/SCNG=0.92  full/SCNG=1.03
+lin eps=0.3 dt=0.05  1-step: full=0.00529 scng=0.00526 self_lin=0.00481   VPS: full=26 scng=26 self_lin=26   abl/SCNG=0.92  full/SCNG=1.01
+lin eps=0.3 dt=0.07  1-step: full=0.03453 scng=0.03436 self_lin=0.02773   VPS: full=4 scng=4 self_lin=4   abl/SCNG=0.81  full/SCNG=1.00
+lin eps=1.0 dt=0.05  1-step: full=0.00504 scng=0.00497 self_lin=0.00504   VPS: full=41 scng=44 self_lin=53   abl/SCNG=1.01  full/SCNG=1.01
+quad eps=0.3 dt=0.02  1-step: full=0.00082 scng=0.00060 self_lin=0.00027   VPS: full=422 scng=331 self_lin=328   abl/SCNG=0.46  full/SCNG=1.38
+quad eps=1.0 dt=0.02  1-step: full=0.00281 scng=0.00782 self_lin=0.01311   VPS: full=154 scng=122 self_lin=121   abl/SCNG=1.68  full/SCNG=0.36
+quad eps=1.0 dt=0.05  1-step: full=0.07555 scng=0.10243 self_lin=0.12340   VPS: full=4 scng=4 self_lin=4   abl/SCNG=1.20  full/SCNG=0.74
+GammaI eps=0.1 dt=0.02  1-step: full=0.00002 scng=0.00002 self_lin=0.00002   VPS: full=355 scng=353 self_lin=319   abl/SCNG=1.19  full/SCNG=1.02
+GammaI eps=0.3 dt=0.02  1-step: full=0.00008 scng=0.00004 self_lin=0.00004   VPS: full=305 scng=324 self_lin=320   abl/SCNG=1.02  full/SCNG=2.08
+GammaI eps=0.3 dt=0.05  1-step: full=0.00392 scng=0.00385 self_lin=0.00641   VPS: full=31 scng=30 self_lin=24   abl/SCNG=1.67  full/SCNG=1.02
+done

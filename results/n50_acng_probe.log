@@ -1,0 +1,2 @@
+ACNG  test  max= 225.5 @lam1e-7.5 | train max= 212.0 @lam1e-7.5  (994s)
+wrote out/n50_sigma_probe.json

@@ -1,0 +1,4 @@
+N=100: AUC out-of-sample=0.916  in-sample=1.000  cost=315.8s  (10000 fits)
+   row-max rule rho=0.1 -> TP/FP/FN = 243/24/57
+seed 104: r=0.123 AUC=0.916 F1=0.857 invisible=52/300 (335s)
+done

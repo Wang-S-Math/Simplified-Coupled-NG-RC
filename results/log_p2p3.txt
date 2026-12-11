@@ -1,0 +1,14 @@
+p = 2 vs p = 3:
+E:\WorkBuddy\2026-12-08-03-23-42\exp\run_p3.py:89: RuntimeWarning: overflow encountered in multiply
+  q *= V[:, idx[:, c]]
+E:\WorkBuddy\2026-12-08-03-23-42\exp\run_p3.py:93: RuntimeWarning: invalid value encountered in matmul
+  nxt[:, i * d:(i + 1) * d] = F @ w[i]
+E:\WorkBuddy\2026-12-08-03-23-42\exp\wb\exp.py:113: RuntimeWarning: overflow encountered in square
+  rmse = np.sqrt(np.mean(err ** 2, axis=-1))          # (n,R)
+E:\WorkBuddy\2026-12-08-03-23-42\exp\wb\exp.py:112: RuntimeWarning: overflow encountered in divide
+  err = (pred - truth) / sd
+E:\WorkBuddy\2026-12-08-03-23-42\exp\run_p3.py:93: RuntimeWarning: overflow encountered in matmul
+  nxt[:, i * d:(i + 1) * d] = F @ w[i]
+    degree 2: F=  222  peak=  370
+    degree 3: F= 2620  peak=  535
+  -> fig08_p2p3

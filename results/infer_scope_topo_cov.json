@@ -1,0 +1,92 @@
+[
+ {
+  "case": "ba7",
+  "seed": 0,
+  "auc": 1.0,
+  "edges_true": 10,
+  "cov_zero": 1.0,
+  "n_zero": 10,
+  "cov_rho": 1.0,
+  "n_rho": 10
+ },
+ {
+  "case": "ba7",
+  "seed": 1,
+  "auc": 1.0,
+  "edges_true": 10,
+  "cov_zero": 1.0,
+  "n_zero": 12,
+  "cov_rho": 1.0,
+  "n_rho": 12
+ },
+ {
+  "case": "ba7",
+  "seed": 2,
+  "auc": 1.0,
+  "edges_true": 10,
+  "cov_zero": 1.0,
+  "n_zero": 11,
+  "cov_rho": 1.0,
+  "n_rho": 10
+ },
+ {
+  "case": "ba10",
+  "seed": 0,
+  "auc": 1.0,
+  "edges_true": 15,
+  "cov_zero": 1.0,
+  "n_zero": 20,
+  "cov_rho": 1.0,
+  "n_rho": 15
+ },
+ {
+  "case": "ba10",
+  "seed": 1,
+  "auc": 1.0,
+  "edges_true": 15,
+  "cov_zero": 1.0,
+  "n_zero": 17,
+  "cov_rho": 1.0,
+  "n_rho": 15
+ },
+ {
+  "case": "ba10",
+  "seed": 2,
+  "auc": 1.0,
+  "edges_true": 15,
+  "cov_zero": 1.0,
+  "n_zero": 18,
+  "cov_rho": 1.0,
+  "n_rho": 16
+ },
+ {
+  "case": "dense7",
+  "seed": 0,
+  "auc": 0.7811764705882352,
+  "edges_true": 25,
+  "cov_zero": 0.68,
+  "n_zero": 17,
+  "cov_rho": 0.68,
+  "n_rho": 17
+ },
+ {
+  "case": "dense7",
+  "seed": 1,
+  "auc": 0.8776470588235294,
+  "edges_true": 25,
+  "cov_zero": 0.84,
+  "n_zero": 22,
+  "cov_rho": 0.8,
+  "n_rho": 20
+ },
+ {
+  "case": "dense7",
+  "seed": 2,
+  "auc": 0.8211764705882353,
+  "edges_true": 25,
+  "cov_zero": 0.8,
+  "n_zero": 24,
+  "cov_rho": 0.76,
+  "n_rho": 21
+ }
+]

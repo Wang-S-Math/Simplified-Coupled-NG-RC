@@ -1,0 +1,10 @@
+N=10 NG-RC    F=   4186 maxVPS=  332 maxStable=  184 (338.6s)
+N=10 ING-RC   F=     55 maxVPS=   28 maxStable=   24 (1.5s)
+N=10 SCNG-RC  F=    316 maxVPS=  352 maxStable=  341 (11.8s)
+N=10 ACNG-RC  F=    865 maxVPS=  326 maxStable=  319 (10.3s)
+N=10 ZCNG-RC  F=    334 maxVPS=  345 maxStable=  344 (4.7s)
+N=10 JCNG-RC  F=    298 maxVPS=  115 maxStable=  115 (4.7s)
+N=10 RCNG-RC  F=    316 maxVPS=   28 maxStable=   24 (4.3s)
+N=10 CNG-RC   F=    446 maxVPS=  365 maxStable=  340 (5.9s)
+E:\WorkBuddy\2026-12-08-03-23-42\exp\repro_figs.py:172: UserWarning: Tight layout not applied. The left and right margins cannot be made large enough to accommodate all Axes decorations.
+  fig.tight_layout()

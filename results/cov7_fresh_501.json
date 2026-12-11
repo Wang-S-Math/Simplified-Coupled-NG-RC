@@ -1,0 +1,88 @@
+{
+ "N": 7,
+ "kind": "fresh",
+ "seed": 501,
+ "edges": 21,
+ "AUC_out": 0.873015873015873,
+ "invisible": 5,
+ "vps_true_mean": 327.95,
+ "vps_true_med": 344.0,
+ "vps_allcand_mean": 334.55,
+ "vps_allcand_med": 340.5,
+ "ratio_allcand": 0.9898255813953488,
+ "grid": [
+  {
+   "rho": -0.01,
+   "tp": 17,
+   "fp": 6,
+   "coverage": 0.8095238095238095,
+   "vps_mean": 85.9,
+   "vps_med": 84.0
+  },
+  {
+   "rho": -0.005,
+   "tp": 17,
+   "fp": 4,
+   "coverage": 0.8095238095238095,
+   "vps_mean": 85.9,
+   "vps_med": 84.0
+  },
+  {
+   "rho": 0.0,
+   "tp": 16,
+   "fp": 3,
+   "coverage": 0.7619047619047619,
+   "vps_mean": 73.9,
+   "vps_med": 72.5
+  },
+  {
+   "rho": 0.001,
+   "tp": 16,
+   "fp": 3,
+   "coverage": 0.7619047619047619,
+   "vps_mean": 73.9,
+   "vps_med": 72.5
+  },
+  {
+   "rho": 0.005,
+   "tp": 15,
+   "fp": 1,
+   "coverage": 0.7142857142857143,
+   "vps_mean": 67.65,
+   "vps_med": 62.5
+  },
+  {
+   "rho": 0.01,
+   "tp": 15,
+   "fp": 1,
+   "coverage": 0.7142857142857143,
+   "vps_mean": 67.65,
+   "vps_med": 62.5
+  },
+  {
+   "rho": 0.02,
+   "tp": 15,
+   "fp": 0,
+   "coverage": 0.7142857142857143,
+   "vps_mean": 67.65,
+   "vps_med": 62.5
+  },
+  {
+   "rho": 0.05,
+   "tp": 12,
+   "fp": 0,
+   "coverage": 0.5714285714285714,
+   "vps_mean": 64.5,
+   "vps_med": 57.0
+  },
+  {
+   "rho": 0.1,
+   "tp": 9,
+   "fp": 0,
+   "coverage": 0.42857142857142855,
+   "vps_mean": 53.65,
+   "vps_med": 50.0
+  }
+ ],
+ "wall": 22.191164000003482
+}

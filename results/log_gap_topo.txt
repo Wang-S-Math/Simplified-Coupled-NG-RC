@@ -1,0 +1,185 @@
+[7_er2] X=(26000, 21) n_tr=12000 n_va=3600 n_te=10400 Mbar=2.14(max 3) r=0.422 (8s)
+      node   0/7 F=  325 t_fit      0.1s sweep      0.0s
+[7_er2] t_fit embed=0.00 build=0.23 gram=0.29 solve=0.01 => 0.53s  sweep=0.06s (9s)
+      lam=1.0e-02 valVPS=   223.2
+      lam=3.2e-03 valVPS=   244.8
+      lam=1.0e-03 valVPS=   326.0
+      lam=3.2e-04 valVPS=   414.0
+      lam=1.0e-04 valVPS=   532.2
+      lam=3.2e-05 valVPS=   645.5
+      lam=1.0e-05 valVPS=   703.5
+      lam=3.2e-06 valVPS=   731.5
+      lam=1.0e-06 valVPS=   738.2
+      lam=3.2e-07 valVPS=   802.5
+      lam=1.0e-07 valVPS=   890.8
+      lam=3.2e-08 valVPS=   898.5
+      lam=1.0e-08 valVPS=   969.0
+      lam=3.2e-09 valVPS=   970.5
+      lam=1.0e-09 valVPS=   982.2
+      lam=3.2e-10 valVPS=   966.2
+      lam=1.0e-10 valVPS=   996.5
+[7_er2] lambda*=1.0e-10 valVPS=996 (19s)
+[7_er2] VPS=[577, 831, 1049, 1153, 1120, 736, 555, 1081, 1050, 971, 288, 693] mean=842 med=901 caphits=0/12 total 19s
+[20_er2] X=(26000, 60) n_tr=12000 n_va=3600 n_te=10400 Mbar=1.95(max 5) r=0.237 (5s)
+      node   0/20 F=  145 t_fit      0.0s sweep      0.0s
+[20_er2] t_fit embed=0.01 build=0.31 gram=0.30 solve=0.01 => 0.63s  sweep=0.07s (5s)
+      lam=1.0e-02 valVPS=   155.0
+      lam=3.2e-03 valVPS=   164.2
+      lam=1.0e-03 valVPS=   256.0
+      lam=3.2e-04 valVPS=   266.0
+      lam=1.0e-04 valVPS=   428.8
+      lam=3.2e-05 valVPS=   325.8
+      lam=1.0e-05 valVPS=   338.5
+      lam=3.2e-06 valVPS=   341.0
+      lam=1.0e-06 valVPS=   446.0
+      lam=3.2e-07 valVPS=   463.8
+      lam=1.0e-07 valVPS=   466.8
+      lam=3.2e-08 valVPS=   488.8
+      lam=1.0e-08 valVPS=   492.2
+      lam=3.2e-09 valVPS=   494.2
+      lam=1.0e-09 valVPS=   494.2
+      lam=3.2e-10 valVPS=   495.5
+      lam=1.0e-10 valVPS=   566.2
+[20_er2] lambda*=1.0e-10 valVPS=566 (28s)
+[20_er2] VPS=[913, 762, 696, 989, 886, 907, 802, 609, 822, 901, 614, 1008] mean=826 med=854 caphits=0/12 total 29s
+[50_er2] X=(26000, 150) n_tr=12000 n_va=3600 n_te=10400 Mbar=1.92(max 6) r=0.146 (7s)
+      node   0/50 F=  415 t_fit      0.2s sweep      0.0s
+      node  25/50 F=  145 t_fit      2.0s sweep      0.2s
+[50_er2] t_fit embed=0.05 build=1.53 gram=1.98 solve=0.06 => 3.61s  sweep=0.41s (11s)
+      lam=1.0e-02 valVPS=   176.0
+      lam=3.2e-03 valVPS=   206.5
+      lam=1.0e-03 valVPS=   275.5
+      lam=3.2e-04 valVPS=   335.8
+      lam=1.0e-04 valVPS=   421.8
+      lam=3.2e-05 valVPS=   468.0
+      lam=1.0e-05 valVPS=   586.5
+      lam=3.2e-06 valVPS=   608.0
+      lam=1.0e-06 valVPS=   619.2
+      lam=3.2e-07 valVPS=   685.8
+      lam=1.0e-07 valVPS=   697.8
+      lam=3.2e-08 valVPS=   664.2
+      lam=1.0e-08 valVPS=   759.8
+      lam=3.2e-09 valVPS=   743.5
+      lam=1.0e-09 valVPS=   766.8
+      lam=3.2e-10 valVPS=   768.2
+      lam=1.0e-10 valVPS=   790.8
+[50_er2] lambda*=1.0e-10 valVPS=791 (57s)
+[50_er2] VPS=[546, 735, 835, 906, 750, 822, 773, 859, 890, 867, 819, 928] mean=811 med=828 caphits=0/12 total 61s
+[100_er2] X=(24000, 300) n_tr=12000 n_va=3600 n_te=8400 Mbar=2.17(max 5) r=0.107 (9s)
+      node   0/100 F=  325 t_fit      0.2s sweep      0.0s
+      node  25/100 F=  235 t_fit      1.5s sweep      0.2s
+      node  50/100 F=  235 t_fit      2.8s sweep      0.3s
+      node  75/100 F=  415 t_fit      4.8s sweep      0.5s
+[100_er2] t_fit embed=0.09 build=3.02 gram=3.47 solve=0.12 => 6.71s  sweep=0.73s (16s)
+      lam=1.0e-02 valVPS=   203.0
+      lam=3.2e-03 valVPS=   239.2
+      lam=1.0e-03 valVPS=   294.2
+      lam=3.2e-04 valVPS=   366.8
+      lam=1.0e-04 valVPS=   477.5
+      lam=3.2e-05 valVPS=   528.0
+      lam=1.0e-05 valVPS=   560.8
+      lam=3.2e-06 valVPS=   574.5
+      lam=1.0e-06 valVPS=   598.0
+      lam=3.2e-07 valVPS=   637.5
+      lam=1.0e-07 valVPS=   657.8
+      lam=3.2e-08 valVPS=   709.8
+      lam=1.0e-08 valVPS=   720.2
+      lam=3.2e-09 valVPS=   698.0
+      lam=1.0e-09 valVPS=   742.2
+      lam=3.2e-10 valVPS=   731.5
+      lam=1.0e-10 valVPS=   752.5
+[100_er2] lambda*=1.0e-10 valVPS=752 (132s)
+[100_er2] VPS=[846, 734, 773, 825, 892, 828, 695, 756, 733, 844, 522, 846] mean=774 med=799 caphits=0/12 total 139s
+[7_ws] X=(26000, 21) n_tr=12000 n_va=3600 n_te=10400 Mbar=3.86(max 4) r=0.541 (5s)
+      node   0/7 F=  415 t_fit      0.1s sweep      0.0s
+[7_ws] t_fit embed=0.00 build=0.35 gram=0.57 solve=0.02 => 0.95s  sweep=0.13s (6s)
+      lam=1.0e-02 valVPS=    79.0
+      lam=3.2e-03 valVPS=   109.2
+      lam=1.0e-03 valVPS=   119.5
+      lam=3.2e-04 valVPS=   170.2
+      lam=1.0e-04 valVPS=   196.8
+      lam=3.2e-05 valVPS=   234.5
+      lam=1.0e-05 valVPS=   314.8
+      lam=3.2e-06 valVPS=   321.2
+      lam=1.0e-06 valVPS=   336.8
+      lam=3.2e-07 valVPS=   379.8
+      lam=1.0e-07 valVPS=   403.0
+      lam=3.2e-08 valVPS=   462.2
+      lam=1.0e-08 valVPS=   567.5
+      lam=3.2e-09 valVPS=   647.5
+      lam=1.0e-09 valVPS=   678.8
+      lam=3.2e-10 valVPS=   768.5
+      lam=1.0e-10 valVPS=   870.8
+[7_ws] lambda*=1.0e-10 valVPS=871 (17s)
+[7_ws] VPS=[322, 764, 400, 327, 1042, 1826, 2135, 1471, 1927, 1413, 1880, 3000] mean=1376 med=1442 caphits=1/12 total 18s
+[20_ws] X=(26000, 60) n_tr=12000 n_va=3600 n_te=10400 Mbar=3.90(max 4) r=0.378 (4s)
+      node   0/20 F=  415 t_fit      0.1s sweep      0.0s
+[20_ws] t_fit embed=0.01 build=0.83 gram=1.27 solve=0.05 => 2.16s  sweep=0.35s (6s)
+      lam=1.0e-02 valVPS=   310.0
+      lam=3.2e-03 valVPS=   341.2
+      lam=1.0e-03 valVPS=   384.8
+      lam=3.2e-04 valVPS=   451.0
+      lam=1.0e-04 valVPS=   458.0
+      lam=3.2e-05 valVPS=   521.2
+      lam=1.0e-05 valVPS=   716.2
+      lam=3.2e-06 valVPS=   719.5
+      lam=1.0e-06 valVPS=   724.8
+      lam=3.2e-07 valVPS=   866.5
+      lam=1.0e-07 valVPS=  1006.5
+      lam=3.2e-08 valVPS=  1032.8
+      lam=1.0e-08 valVPS=  1230.2
+      lam=3.2e-09 valVPS=  1303.5
+      lam=1.0e-09 valVPS=  1374.0
+      lam=3.2e-10 valVPS=  1374.2
+      lam=1.0e-10 valVPS=  1321.5
+[20_ws] lambda*=3.2e-10 valVPS=1374 (34s)
+[20_ws] VPS=[1183, 1408, 1065, 1698, 939, 1282, 1477, 1245, 1052, 520, 1093, 1039] mean=1167 med=1138 caphits=0/12 total 37s
+[50_ws] X=(26000, 150) n_tr=12000 n_va=3600 n_te=10400 Mbar=3.98(max 4) r=0.276 (5s)
+      node   0/50 F=  415 t_fit      0.2s sweep      0.0s
+      node  25/50 F=  415 t_fit      2.1s sweep      0.3s
+[50_ws] t_fit embed=0.05 build=1.83 gram=2.50 solve=0.11 => 4.50s  sweep=0.69s (10s)
+      lam=1.0e-02 valVPS=   206.2
+      lam=3.2e-03 valVPS=   226.8
+      lam=1.0e-03 valVPS=   292.2
+      lam=3.2e-04 valVPS=   319.0
+      lam=1.0e-04 valVPS=   424.8
+      lam=3.2e-05 valVPS=   457.0
+      lam=1.0e-05 valVPS=   458.5
+      lam=3.2e-06 valVPS=   445.5
+      lam=1.0e-06 valVPS=   465.0
+      lam=3.2e-07 valVPS=   532.2
+      lam=1.0e-07 valVPS=   537.8
+      lam=3.2e-08 valVPS=   595.8
+      lam=1.0e-08 valVPS=   550.0
+      lam=3.2e-09 valVPS=   564.2
+      lam=1.0e-09 valVPS=   630.8
+      lam=3.2e-10 valVPS=   646.0
+      lam=1.0e-10 valVPS=   642.0
+[50_ws] lambda*=3.2e-10 valVPS=646 (64s)
+[50_ws] VPS=[980, 769, 654, 556, 670, 577, 590, 645, 700, 1008, 880, 1136] mean=764 med=685 caphits=0/12 total 67s
+[100_ws] X=(24000, 300) n_tr=12000 n_va=3600 n_te=8400 Mbar=4.00(max 4) r=0.264 (3s)
+      node   0/100 F=  415 t_fit      0.1s sweep      0.0s
+      node  25/100 F=  415 t_fit      1.9s sweep      0.3s
+      node  50/100 F=  415 t_fit      3.8s sweep      0.5s
+      node  75/100 F=  415 t_fit      5.6s sweep      0.8s
+[100_ws] t_fit embed=0.06 build=3.19 gram=3.87 solve=0.18 => 7.29s  sweep=1.05s (12s)
+      lam=1.0e-02 valVPS=   190.5
+      lam=3.2e-03 valVPS=   250.5
+      lam=1.0e-03 valVPS=   303.0
+      lam=3.2e-04 valVPS=   319.0
+      lam=1.0e-04 valVPS=   394.5
+      lam=3.2e-05 valVPS=   497.2
+      lam=1.0e-05 valVPS=   555.2
+      lam=3.2e-06 valVPS=   582.5
+      lam=1.0e-06 valVPS=   642.8
+      lam=3.2e-07 valVPS=   636.5
+      lam=1.0e-07 valVPS=   731.0
+      lam=3.2e-08 valVPS=   757.0
+      lam=1.0e-08 valVPS=   792.0
+      lam=3.2e-09 valVPS=   809.0
+      lam=1.0e-09 valVPS=   786.8
+      lam=3.2e-10 valVPS=   787.0
+      lam=1.0e-10 valVPS=   792.5
+[100_ws] lambda*=3.2e-09 valVPS=809 (158s)
+[100_ws] VPS=[590, 736, 758, 796, 690, 686, 679, 703, 750, 673, 796, 548] mean=700 med=696 caphits=0/12 total 167s
+done in 537s

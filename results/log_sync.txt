@@ -1,0 +1,8 @@
+eps=  0.3  r=0.004  lmax=+0.885  full: VPS= 329.2 nrmse(t=5)=0.002  scng: VPS= 333.2 nrmse(t=5)=0.002  self_lin: VPS= 324.2 nrmse(t=5)=0.002
+eps=  1.0  r=0.210  lmax=+0.556  full: VPS= 333.8 nrmse(t=5)=0.001  scng: VPS= 329.3 nrmse(t=5)=0.001  self_lin: VPS= 311.6 nrmse(t=5)=0.001
+eps=  2.0  r=0.113  lmax=+0.710  full: VPS= 600.0 nrmse(t=5)=0.000  scng: VPS= 600.0 nrmse(t=5)=0.000  self_lin: VPS= 600.0 nrmse(t=5)=0.001
+eps=  4.0  r=0.074  lmax=+0.917  full: VPS= 567.0 nrmse(t=5)=0.000  scng: VPS= 524.1 nrmse(t=5)=0.001  self_lin: VPS= 543.0 nrmse(t=5)=0.001
+eps=  6.0  r=0.035  lmax=+0.370  full: VPS= 537.2 nrmse(t=5)=0.000  scng: VPS= 520.9 nrmse(t=5)=0.000  self_lin: VPS= 472.8 nrmse(t=5)=0.001
+eps= 10.0  r=0.028  lmax=+0.865  full: VPS= 421.2 nrmse(t=5)=0.001  scng: VPS= 406.6 nrmse(t=5)=0.001  self_lin: VPS= 425.2 nrmse(t=5)=0.001
+eps= 16.0  r=0.015  lmax=+0.482  full: VPS= 431.4 nrmse(t=5)=0.001  scng: VPS= 421.1 nrmse(t=5)=0.001  self_lin: VPS= 340.2 nrmse(t=5)=0.003
+done

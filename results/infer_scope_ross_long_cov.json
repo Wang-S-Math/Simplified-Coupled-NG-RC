@@ -1,0 +1,32 @@
+[
+ {
+  "case": "rossler_eps0.05_long",
+  "seed": 0,
+  "auc": 0.40318302387267907,
+  "cov_zero": 0.3076923076923077,
+  "n_zero": 8,
+  "cov_rho": 0.3076923076923077,
+  "n_rho": 8,
+  "edges_true": 13
+ },
+ {
+  "case": "rossler_eps0.05_long",
+  "seed": 1,
+  "auc": 0.5676392572944297,
+  "cov_zero": 0.23076923076923078,
+  "n_zero": 8,
+  "cov_rho": 0.23076923076923078,
+  "n_rho": 8,
+  "edges_true": 13
+ },
+ {
+  "case": "rossler_eps0.05_long",
+  "seed": 2,
+  "auc": 0.5915119363395226,
+  "cov_zero": 0.46153846153846156,
+  "n_zero": 13,
+  "cov_rho": 0.46153846153846156,
+  "n_rho": 12,
+  "edges_true": 13
+ }
+]

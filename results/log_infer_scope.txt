@@ -1,0 +1,17 @@
+--- D. controls on the paper's own coupling ---
+lorenz_eps0.3              lam=1e-04 AUC= 0.997 F1= 0.96 TP/FP/FN=13/1/0 sync=0.1441 e0=[2.2e-07,3.4e-07] |g|max=0.9 (2.8s)
+lorenz_eps0.0              lam=1e-04 AUC=   nan F1=  nan TP/FP/FN=-/-/- sync=0.1443 e0=[2.4e-08,3.5e-08] |g|max=0.1 (1.6s)
+--- A. second oscillator (same graph, dt = 0.02) ---
+rossler_eps0.02            lam=1e-04 AUC= 0.796 F1= 0.69 TP/FP/FN=9/4/4 sync=0.1414 e0=[6.0e-08,3.3e-07] |g|max=9.0 (1.3s)
+rossler_eps0.05            lam=1e-04 AUC= 0.403 F1= 0.40 TP/FP/FN=4/3/9 sync=0.0926 e0=[6.6e-08,6.8e-05] |g|max=4.5 (1.4s)
+--- B. coupling families of Table VIII (matched strength 0.2) ---
+fam_diffusive              lam=1e-04 AUC= 0.546 F1= 0.48 TP/FP/FN=5/3/8 sync=0.0868 e0=[4.8e-07,1.1e-06] |g|max=1.0 (1.4s)
+fam_quad_diffusive         lam=1e-04 AUC= 0.743 F1= 0.67 TP/FP/FN=8/3/5 sync=0.0424 e0=[1.1e-06,7.4e-06] |g|max=4.3 (1.3s)
+fam_multiplicative         lam=1e-04 AUC= 0.573 F1= 0.52 TP/FP/FN=8/10/5 sync=0.0455 e0=[1.4e-06,6.8e-03] |g|max=45.5 (1.3s)
+fam_cubic                  lam=1e-04 AUC= 0.599 F1= 0.56 TP/FP/FN=5/0/8 sync=0.1681 e0=[2.8e-07,7.0e-03] |g|max=0.9 (1.3s)
+fam_saturating_tanh        lam=1e-04 AUC= 0.500 F1= 0.47 TP/FP/FN=13/29/0 sync=0.0000 e0=[2.6e-08,2.6e-08] |g|max=0.5 (1.3s)
+--- C. Kuramoto, (sin,cos) coordinates, d = 2 ---
+kuramoto                   lam=1e-02 AUC= 0.313 F1= 0.00 TP/FP/FN=-/-/- sync=0.6289 e0=[1.7e-07,4.4e-07] |g|max=2.5 (0.3s)
+kuramoto                   lam=1e-04 AUC= 0.589 F1= 0.53 TP/FP/FN=5/1/8 sync=0.6289 e0=[1.1e-09,1.5e-08] |g|max=0.9 (0.3s)
+kuramoto                   lam=1e-06 AUC= 0.517 F1= 0.33 TP/FP/FN=3/2/10 sync=0.6289 e0=[2.7e-10,1.3e-09] |g|max=2.3 (0.3s)
+done

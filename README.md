@@ -1,0 +1,227 @@
+# Simplified Coupled NG-RC (SCNG-RC) — reproduction code
+
+Code, data and result dumps for the manuscript *"A simplified coupled
+next-generation reservoir computer for the prediction of networks of coupled
+oscillators"*.  Every number, table and figure in the paper can be regenerated
+from this repository, and the comparison against the library of reference [40]
+can be inspected as a **two-commit code history** (defect → fix) rather than as
+a claim (see [The CNG-RC library defect](#the-cng-rc-library-defect)).
+
+Everything is in English.  The reference-[40] comparison code under `legacy/`
+is a faithful English translation of the original (Chinese-commented) source;
+its class and function names were translated, but a few local variable names
+are left in the original pinyin so that the translation stays traceable to the
+published code it reproduces.
+
+---
+
+## Repository layout
+
+```
+.
+├── README.md               this file
+├── requirements.txt        numpy / scipy / matplotlib
+├── scngrc/                 the clean re-implementation of the SCNG-RC pipeline
+│   ├── core.py             dynamics, delay embedding, feature masks, ridge solve, rollout
+│   ├── exp.py              batched rollouts, the feature-set ladder, data loading
+│   └── pipe.py             fit → select-λ-on-validation → report-test protocol
+├── data/                   coupled-Lorenz networks: trajectory + adjacency matrix
+│   ├── llzc7.npz           (N = 7, 10, 20, 50)   arr_0 = W (N×N), arr_1 = traj (42000×3N)
+│   ├── llzc10.npz          NOTE: llzc100.npz (N = 100, 101 MB) exceeds the 100 MB
+│   ├── llzc20.npz          Git limit and is published as a GitHub Release asset;
+│   └── llzc50.npz          regenerate it with scripts/make_n100.py instead.
+├── scripts/                one driver per experiment (103 scripts, see below)
+├── results/                JSON / npz dumps the manuscript numbers are read from
+│   └── trainscale/         per-method training-time measurements
+├── figures/                PDF/PNG of every figure produced for the manuscript
+│                           (20 are \includegraphics'd; fig15/16 without `_oos`
+│                            are their in-sample predecessors, kept for history)
+└── legacy/                 English translation of the reference-[40] code,
+    │                       at its *defective* commit (see below)
+    ├── ngrc_lib/           utils / next_gen_rc / validpt / lorenz
+    ├── coupled_lorenz_vps_time.py            N = 7 / 10 / 20, six-method VPS + timing
+    ├── fifty_oscillators_six_methods.py      N = 50, six-method VPS + timing
+    ├── seven_node_size_scaling.py            N = 7 size scaling
+    ├── degree_p2_vs_p3.py                     degree p = 2 vs p = 3
+    └── network_inference*.py                  structure-inference drivers
+```
+
+The four drivers `coupled_lorenz_vps_time.py` and `fifty_oscillators_six_methods.py`
+are the reference-[40] comparison as originally run.  `legacy/` holds the state
+that contains the CNG-RC library defect; the fix is the **next commit**.
+
+---
+
+## Environment
+
+```
+python -m pip install -r requirements.txt
+```
+
+Numbers were produced with CPython 3.13, numpy 2.5.5, scipy 1.18.1,
+matplotlib 3.9.4.  Any recent versions reproduce them; the ridge solves are
+exact (no iterative solver whose tolerance would move the answer).
+
+**Threading note.**  Every experiment except the *training-time* measurements
+runs on multiple threads (BLAS).  The timing runs are pinned to a single thread
+on a 128 GB machine — set `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`
+before any `timing*.py` or `run_*_trainscale.py` driver, otherwise the seconds
+in Table II / Figs. 7–14 will not match.
+
+---
+
+## Data format
+
+`data/llzcN.npz` stores two arrays:
+
+| key     | shape        | meaning                                                          |
+|---------|--------------|------------------------------------------------------------------|
+| `arr_0` | `(N, N)`     | adjacency `W`, `w_ij = 1` ⇔ node *j drives node i*; directed, binary |
+| `arr_1` | `(42000, 3N)`| trajectory, RK4 with `dt_int = 0.0025`, sampled at `dt = 0.01`   |
+
+Model: `du_i/dt = f(u_i) + ε Σ_j w_ij Γ (u_j − u_i)`, Lorenz `f` with
+`(10, 28, 8/3)`, diffusive coupling on the `y` component, `ε = 0.30`.
+Data are stored **unscaled**; the division by `ceil(max+1)` happens inside
+`scngrc.exp.load_repo`, so the stored file is model-exact.
+
+Realised mean in-degrees of the four deposited networks are
+**1.86 / 2.90 / 2.80 / 3.02** at `N = 7 / 10 / 20 / 50` — the in-degree stays
+bounded as `N` grows, which is the hypothesis behind the O(N) cost claim.
+
+---
+
+## The CNG-RC library defect
+
+The library of reference [40] is meant to build, for node *i*, the **complete
+local polynomial** on the target block plus its in-neighbour blocks.  With
+`L = 9(1+M)` lagged coordinates (`k = 3` delays × 3 state dimensions, `M`
+in-neighbours), a complete quadratic has `L + L(L+1)/2 + 1` terms.
+
+The comparison code as published instead assembled, per in-neighbour `j`, only
+
+* `u_j` (linear), `u_j·u_j` (own quadratic) and `u_i·u_j` (target × neighbour)
+
+and **omitted the cross terms `u_j·u_j'` between two distinct
+in-neighbours** (`j ≠ j'`).  This is not visible at `M = 1` (there are no
+neighbour pairs) but bites from `M = 2` onward:
+
+| in-degree `M` | as published | complete local poly. | missing |
+|:-------------:|:------------:|:--------------------:|:-------:|
+| 1 | 190 | 190 | 0 |
+| 2 | **325** | **406** | **81** |
+| 3 | **460** | **703** | **243** |
+
+So CNG-RC, as coded, was a *smaller* library than the one the manuscript's
+Table I describes — an unfair (too weak) baseline.  The paper's headline claim
+(SCNG-RC reaches the complete library's horizon with far fewer features) was
+unaffected, because it does not rest on CNG-RC; but the baseline had to be
+corrected so the comparison is honest.
+
+**How to audit this in the git history (the Data-Availability promise):**
+
+```bash
+git log --oneline -- legacy/         # two commits touch legacy/
+git show HEAD -- legacy/             # the FIX commit: adds the u_j·u_j' block
+```
+
+* The **parent** commit is the English translation of the published
+  reference-[40] code, at the defective state — `coupled_lorenz_vps_time.py`
+  and `fifty_oscillators_six_methods.py` build `325` / `460` features.
+* The **fix** commit appends, in both files and on both the *fit* side and the
+  *rollout* side, the missing `Σ_{j<j'} u_j ⊗ u_j'` columns and adds the term
+  `num_nei·(num_nei−1)/2 · n_cross_nei` to the feature-count formula.  The
+  original column order is otherwise untouched, so
+  `git show HEAD -- legacy/` is exactly the recovered cross terms — nothing else.
+* In `scngrc/core.py`, `index_pairs(..., mask=...)` exposes the ladder side by
+  side: `"...local_nn"` is the reference-[40] (defective) mask — annotated
+  *"as coded in ref.[40]: no neighbour-neighbour"* — and `"full"` is the
+  complete local polynomial.  Diff the two masks to see the same 81-feature
+  gap from the clean re-implementation.
+
+---
+
+## Reproducing the manuscript, in order
+
+Run drivers from the repository root.  Each prints progress and writes a JSON
+under `results/` (its default; no `cd` into `results/` is needed).  Times are
+single-thread estimates on the reference 128 GB machine; the whole suite is a
+few hours, most of it in the `N = 50` runs.
+
+### 1. Main four-scale benchmark (Figs. 4–14, Tables of §IV.B–C)
+
+```bash
+OMP_NUM_THREADS=1 python scripts/redraw_all.py          # N = 7/10/20 ladder + VPS/time -> results/redraw_vps_N.json, ~15 min total
+OMP_NUM_THREADS=1 python scripts/run_n50_full.py        # N = 50, all eight methods (dual/kernel form), ~1–2 h, needs the N=50 net
+python scripts/draw_data_figs.py                         # renders fig04/05/06-14/08/15/16 from results/
+```
+
+### 2. Ablations (§IV.B)
+
+```bash
+python scripts/run_ablation_unified.py                   # unified ablation matrix, N = 7
+python scripts/run_ablation_curves.py                     # coupling-law / alpha sweeps
+python scripts/run_ps2.py ; python scripts/run_ps3.py     # library-degree ladder (p = 2 vs p = 3)
+python scripts/run_families.py ; python scripts/run_families_ng.py   # four coupling families
+python scripts/run_fam_cubic.py ; python scripts/run_fam_cubic_p3extra.py   # cubic family, p = 3 rows
+```
+
+### 3. Structure inference and its robustness (§IV.F)
+
+```bash
+python scripts/run_infer.py ; python scripts/run_infer2.py          # inference matrices (N=7/10) + noise/short-data robustness (E8b)
+python scripts/run_infer_scope_final.py                             # three-axis scope probe (Rössler / coupling / topology)
+python scripts/run_infer_topo.py                                        # inference on ER / WS / BA topologies
+python scripts/make_infer_fig_oos.py                                # renders fig15/16_*_oos from results/infer*.json
+```
+
+### 4. Generality checks (§IV.D–E)
+
+```bash
+python scripts/run_rossler.py ; python scripts/run_rossler_ladder2.py   # Rössler network
+python scripts/run_kuramoto.py                                          # phase oscillators (ambient cubic)
+python scripts/run_topo_full.py ; python scripts/run_topo_vps.py        # ER / Watts-Strogatz / BA
+python scripts/run_attractor.py                                         # attractor-dimension / Lyapunov checks
+```
+
+### 5. External baselines (PCMCI / TE / LASSO) and timings
+
+```bash
+OMP_NUM_THREADS=1 python scripts/run_base_best.py        # unified-tuning baseline config -> results/base_best.json
+OMP_NUM_THREADS=1 python scripts/run_base_table.py       # baseline comparison table (Table of §IV.F baselines)
+OMP_NUM_THREADS=1 python scripts/timing.py               # per-method training times (Table II / Figs. 7-14)
+```
+
+### 6. Regenerate the N = 100 dataset (Release asset)
+
+```bash
+python scripts/make_n100.py        # writes data/llzc100.npz (101 MB), prints self-checks
+```
+
+`figures/` already contains the rendered PDFs.  `draw_data_figs.py`,
+`make_new_figs.py`, `make_fig19_full.py` and `make_infer_fig_oos.py` rebuild
+them from `results/`.  The three schematic figures (fig01–03) come from
+`draw_schematics.py` and need no data.
+
+---
+
+## Figure → script map
+
+| fig | script producing it | needs |
+|-----|---------------------|-------|
+| fig01–03 | `draw_schematics.py` | — |
+| fig04 errheat, fig05 true-pred, fig08 p2/p3, fig15/16 infer | `draw_data_figs.py` | `results/redraw_vps_N.json`, `results/infer.json` |
+| fig06/09/11/13 VPS(N), fig07/10/12/14 time(N) | `draw_data_figs.py` (via `redraw_all.py`, `run_n50_full.py`) | same |
+| fig15/16 `*_oos` | `make_infer_fig_oos.py` | `results/infer*.json` |
+| fig17–20 (validity, Rössler, topology, Lyapunov) | `make_new_figs.py`, `make_fig19_full.py` | `results/*.json` |
+
+---
+
+## Notes on faithfulness
+
+* `scngrc/` is a clean re-implementation written for the reviewer-driven
+  protocol (validation-selected λ, out-of-sample inference); `legacy/` is the
+  reference-[40] code kept as-is except for the two English-ification passes and
+  the CNG-RC fix.  The two are cross-checked to agree on identical feature
+  layouts (`core.index_pairs` vs. the legacy assembly).
+* Random seeds are fixed (`np.random.seed(42)` in the legacy drivers, explicit
+  RNG seeds in `scngrc/pipe.py`), so re-runs are bit-reproducible modulo BLAS.

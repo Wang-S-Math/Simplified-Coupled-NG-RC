@@ -1,0 +1,11 @@
+N=7 truth                      F= 222.1 lam=1e-08 VPS= 371.5 [313,402] dVPS=   +0.0 E1=1.40e-05 |W|F=   4.32 spur-energy=0.0000 per-true-block=0.0008 per-spurious=nan  [2s]
+N=7 truth+2spurious            F= 247.9 lam=1e-08 VPS= 348.5 [313,398] dVPS=  -23.0 E1=1.40e-05 |W|F=   4.32 spur-energy=0.0003 per-true-block=0.0008 per-spurious=0.0011  [3s]
+N=7 truth+5spurious            F= 286.4 lam=1e-08 VPS= 372.0 [312,409] dVPS=   +0.5 E1=1.40e-05 |W|F=   4.32 spur-energy=0.0006 per-true-block=0.0008 per-spurious=0.0009  [3s]
+N=7 truth+10spurious           F= 350.7 lam=1e-08 VPS= 371.5 [312,401] dVPS=   +0.0 E1=1.39e-05 |W|F=   4.31 spur-energy=0.0011 per-true-block=0.0008 per-spurious=0.0008  [5s]
+N=7 truth-1edge[6<-5]          F= 209.3 lam=1e-06 VPS= 138.0 [108,165] dVPS= -233.5 E1=5.35e-05 |W|F=   2.45 spur-energy=0.0000 per-true-block=0.0003 per-spurious=nan  [3s]
+N=10 truth                      F= 316.0 lam=3e-08 VPS= 340.0 [326,374] dVPS=   +0.0 E1=1.60e-05 |W|F=   3.82 spur-energy=0.0000 per-true-block=0.0005 per-spurious=nan  [5s]
+N=10 truth+2spurious            F= 334.0 lam=3e-08 VPS= 337.0 [320,365] dVPS=   -3.0 E1=1.60e-05 |W|F=   3.82 spur-energy=0.0001 per-true-block=0.0005 per-spurious=0.0005  [3s]
+N=10 truth+5spurious            F= 361.0 lam=3e-08 VPS= 324.5 [288,352] dVPS=  -15.5 E1=1.60e-05 |W|F=   3.82 spur-energy=0.0002 per-true-block=0.0005 per-spurious=0.0004  [5s]
+N=10 truth+10spurious           F= 406.0 lam=1e-08 VPS= 338.0 [316,371] dVPS=   -2.0 E1=1.34e-05 |W|F=   4.28 spur-energy=0.0008 per-true-block=0.0008 per-spurious=0.0007  [5s]
+N=10 truth-1edge[9<-0]          F= 307.0 lam=3e-05 VPS= 113.0 [84,168] dVPS= -227.0 E1=1.34e-04 |W|F=   1.73 spur-energy=0.0000 per-true-block=0.0002 per-spurious=nan  [3s]
+wrote out/gap_norm.json

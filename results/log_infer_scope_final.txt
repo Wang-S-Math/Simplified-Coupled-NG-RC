@@ -1,0 +1,19 @@
+--- A. one coupling law, increasing coherence (form held fixed) ---
+baseline_repo          r= 0.39 AUC= 1.000 cov@g>0=1.00  VPS true=  327.5(  0%cap) all=  323.4(  0%cap) cov=  327.1  ratio=0.99 (12.9s)
+diffuse_eps0.3         r= 0.37 AUC= 0.997 cov@g>0=1.00  VPS true=  309.2(  0%cap) all=  327.4(  0%cap) cov=  309.9  ratio=1.06 (6.3s)
+diffuse_eps0.5         r= 0.44 AUC= 0.870 cov@g>0=0.77  VPS true=  354.7(  0%cap) all=  346.6(  0%cap) cov=   83.7  ratio=0.98 (6.2s)
+diffuse_eps0.7         r= 0.59 AUC= 0.862 cov@g>0=0.85  VPS true=  429.4( 10%cap) all=  435.4(  5%cap) cov=  166.8  ratio=1.01 (6.1s)
+diffuse_eps0.9         r= 0.74 AUC= 0.621 cov@g>0=0.38  VPS true=  430.8( 25%cap) all=  324.0(  0%cap) cov=   62.5  ratio=0.75 (5.9s)
+diffuse_eps1.115       r= 0.77 AUC= 0.902 cov@g>0=0.62  VPS true=  434.4( 20%cap) all=  439.9( 20%cap) cov=   56.0  ratio=1.01 (6.1s)
+--- B. second oscillator (cap 3000 as in Table IX) ---
+rossler_eps0.02        r= 0.24 AUC= 0.812 cov@g>0=0.77  VPS true= 2936.3( 75%cap) all= 2691.3( 25%cap) cov=  752.5  ratio=0.92 (22.1s)
+rossler_eps0.05        r= 0.28 AUC= 0.403 cov@g>0=0.31  VPS true= 2699.5( 25%cap) all= 2719.8( 45%cap) cov=  406.2  ratio=1.01 (20.2s)
+--- C. coupling families of Table VIII (matched strength 0.2) ---
+fam_diffusive          r= 0.79 AUC= 0.546 cov@g>0=0.31  VPS true=  509.4( 45%cap) all=  516.8( 45%cap) cov=   65.1  ratio=1.01 (5.9s)
+fam_quad_diffusive     r= 0.70 AUC= 0.743 cov@g>0=0.69  VPS true=  398.1( 20%cap) all=  377.6( 15%cap) cov=  109.9  ratio=0.95 (6.4s)
+fam_multiplicative     r= 0.59 AUC= 0.573 cov@g>0=0.46  VPS true=  492.9( 45%cap) all=  472.6( 55%cap) cov=   98.3  ratio=0.96 (6.3s)
+fam_cubic              r= 0.38 AUC= 0.599 cov@g>0=0.85  VPS true=  113.6(  0%cap) all=   83.2(  0%cap) cov=  137.4  ratio=0.73 (7.2s)
+fam_saturating_tanh    r= 1.00 AUC= 0.500 cov@g>0=1.00  VPS true=  406.6(  0%cap) all=  372.2(  0%cap) cov=  372.2  ratio=0.92 (7.3s)
+--- D. Kuramoto, (sin,cos) coordinates, d = 2 ---
+kuramoto               r= 0.36 AUC= 0.589 cov@g>0=0.62  VPS true=  440.6( 40%cap) all=  297.2(  5%cap) cov=  377.4  ratio=0.67 (3.6s)
+done

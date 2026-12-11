@@ -1,0 +1,14 @@
+ba7        s0 AUC=1.000  rho: FP=0 FN=0 (10/10 edges)  VPS true= 372.9(  0%) infer= 372.9(  0%) all= 364.1(  0%)  ratios 1.00 / 0.98
+ba7        s1 AUC=1.000  rho: FP=2 FN=0 (12/10 edges)  VPS true= 359.2(  0%) infer= 351.5(  0%) all= 345.3(  0%)  ratios 0.98 / 0.96
+ba7        s2 AUC=1.000  rho: FP=0 FN=0 (10/10 edges)  VPS true= 340.4(  0%) infer= 340.4(  0%) all= 345.6(  0%)  ratios 1.00 / 1.02
+ba10       s0 AUC=1.000  rho: FP=0 FN=0 (15/15 edges)  VPS true= 339.2(  0%) infer= 339.2(  0%) all= 313.5(  0%)  ratios 1.00 / 0.92
+ba10       s1 AUC=1.000  rho: FP=0 FN=0 (15/15 edges)  VPS true= 343.4(  0%) infer= 343.4(  0%) all= 343.9(  0%)  ratios 1.00 / 1.00
+ba10       s2 AUC=1.000  rho: FP=1 FN=0 (16/15 edges)  VPS true= 323.2(  0%) infer= 321.4(  0%) all= 317.6(  0%)  ratios 0.99 / 0.98
+dense7     s0 AUC=0.781  rho: FP=0 FN=8 (17/25 edges)  VPS true= 370.2(  0%) infer=  85.6(  0%) all= 367.0(  0%)  ratios 0.23 / 0.99
+dense7     s1 AUC=0.878  rho: FP=0 FN=5 (20/25 edges)  VPS true= 326.2(  0%) infer=  54.8(  0%) all= 312.9(  0%)  ratios 0.17 / 0.96
+dense7     s2 AUC=0.821  rho: FP=2 FN=6 (21/25 edges)  VPS true= 392.9(  0%) infer=  90.9(  0%) all= 370.1(  0%)  ratios 0.23 / 0.94
+
+--- summary over seeds ---
+ba7      AUC 1.00-1.00   FP 0-2 FN 0-0   ratio_infer 0.98-1.00   ratio_all 0.96-1.02   capped true 0%
+ba10     AUC 1.00-1.00   FP 0-1 FN 0-0   ratio_infer 0.99-1.00   ratio_all 0.92-1.00   capped true 0%
+dense7   AUC 0.78-0.88   FP 0-2 FN 5-8   ratio_infer 0.17-0.23   ratio_all 0.94-0.99   capped true 0%

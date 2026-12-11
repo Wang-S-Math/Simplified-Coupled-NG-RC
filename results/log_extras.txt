@@ -1,0 +1,53 @@
+eps=0.00 lam_max=0.9271  lam_2=0.921 sum=-95.654
+eps=0.03 lam_max=0.9159  lam_2=0.914 sum=-95.654
+eps=0.10 lam_max=0.9552  lam_2=0.948 sum=-95.654
+eps=0.30 lam_max=1.0045  lam_2=0.902 sum=-95.655
+eps=0.60 lam_max=0.8858  lam_2=0.741 sum=-95.656
+eps=1.00 lam_max=0.8059  lam_2=0.329 sum=-95.659
+eps=2.00 lam_max=0.4972  lam_2=0.147 sum=-95.660
+k=1 s=1 scng  F=  32 VPS= 204.8
+k=1 s=1 ing   F=  10 VPS=  87.5
+k=1 s=2 scng  F=  32 VPS= 206.4
+k=1 s=2 ing   F=  10 VPS=  84.2
+k=1 s=3 scng  F=  32 VPS= 209.4
+k=1 s=3 ing   F=  10 VPS=  83.2
+k=2 s=1 scng  F= 106 VPS= 390.8
+k=2 s=1 ing   F=  28 VPS=  92.3
+k=2 s=2 scng  F= 106 VPS=  20.6
+k=2 s=2 ing   F=  28 VPS=  48.0
+k=2 s=3 scng  F= 106 VPS=  36.0
+k=2 s=3 ing   F=  28 VPS=  37.7
+k=3 s=1 scng  F= 222 VPS= 392.5
+k=3 s=1 ing   F=  55 VPS= 106.5
+k=3 s=2 scng  F= 222 VPS=  20.4
+k=3 s=2 ing   F=  55 VPS=  40.7
+k=3 s=3 scng  F= 222 VPS=  13.0
+k=3 s=3 ing   F=  55 VPS=  27.9
+k=4 s=1 scng  F= 380 VPS= 391.4
+k=4 s=1 ing   F=  91 VPS= 111.0
+k=4 s=2 scng  F= 380 VPS=  10.9
+k=4 s=2 ing   F=  91 VPS=  33.5
+k=4 s=3 scng  F= 380 VPS=  11.8
+k=4 s=3 ing   F=  91 VPS=  17.9
+   rossler nl=0 eps=0.30 full      F= 406 VPS=   0.0 [0,0]
+   rossler nl=0 eps=0.30 scng      F= 235 VPS=   0.0 [0,0]
+   rossler nl=0 eps=0.30 self_lin  F=  73 VPS=   0.0 [0,0]
+   lorenz nl=0 eps=0.30 full      F= 406 VPS= 385.9 [400,400]
+   lorenz nl=0 eps=0.30 scng      F= 235 VPS= 391.8 [400,400]
+   lorenz nl=0 eps=0.30 self_lin  F=  73 VPS= 392.6 [400,400]
+   lorenz nl=1 eps=1.00 full      F= 406 VPS= 292.1 [245,400]
+   lorenz nl=1 eps=1.00 scng      F= 235 VPS= 203.4 [78,301]
+   lorenz nl=1 eps=1.00 self_lin  F=  73 VPS= 164.4 [68,272]
+noise=0.00 full      F= 386 VPS= 392.6
+noise=0.00 scng      F= 222 VPS= 392.5
+noise=0.00 self_lin  F=  71 VPS= 392.0
+noise=0.01 full      F= 386 VPS= 251.6
+noise=0.01 scng      F= 222 VPS= 260.8
+noise=0.01 self_lin  F=  71 VPS= 248.6
+noise=0.05 full      F= 386 VPS=  98.6
+noise=0.05 scng      F= 222 VPS= 104.3
+noise=0.05 self_lin  F=  71 VPS= 114.1
+noise=0.10 full      F= 386 VPS=  64.8
+noise=0.10 scng      F= 222 VPS=  65.5
+noise=0.10 self_lin  F=  71 VPS=  69.2
+done

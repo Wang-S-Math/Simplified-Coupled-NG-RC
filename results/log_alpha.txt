@@ -1,0 +1,7 @@
+alpha=0.00  ing: F=   55 one=0.0023 VPS=  47.2  self_lin: F=   72 one=0.0000 VPS= 324.2  scng: F=  222 one=0.0000 VPS= 333.2  full: F=  387 one=0.0000 VPS= 329.2
+alpha=0.10  ing: F=   55 one=0.0005 VPS=  62.7  self_lin: F=   72 one=0.0000 VPS= 183.0  scng: F=  222 one=0.0001 VPS= 148.0  full: F=  387 one=0.0000 VPS= 283.6
+alpha=0.25  ing: F=   55 one=0.0012 VPS=  77.1  self_lin: F=   72 one=0.0001 VPS= 448.1  scng: F=  222 one=0.0001 VPS= 368.3  full: F=  387 one=0.0000 VPS= 494.8
+alpha=0.50  ing: F=   55 one=0.0010 VPS=  65.5  self_lin: F=   72 one=0.0001 VPS= 489.3  scng: F=  222 one=0.0001 VPS= 467.7  full: F=  387 one=0.0000 VPS= 575.0
+alpha=0.75  ing: F=   55 one=0.0011 VPS= 193.4  self_lin: F=   72 one=0.0002 VPS= 451.4  scng: F=  222 one=0.0001 VPS= 447.8  full: F=  387 one=0.0000 VPS= 542.3
+alpha=1.00  ing: F=   55 one=0.0019 VPS=  66.0  self_lin: F=   72 one=0.0003 VPS= 335.1  scng: F=  222 one=0.0002 VPS= 373.0  full: F=  387 one=0.0000 VPS= 555.6
+done

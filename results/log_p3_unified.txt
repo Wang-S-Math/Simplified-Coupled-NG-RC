@@ -1,0 +1,15 @@
+E:\WorkBuddy\2026-12-08-03-23-42\exp\run_p3_unified.py:89: RuntimeWarning: overflow encountered in multiply
+  q *= V[:, idx[:, c]]
+E:\WorkBuddy\2026-12-08-03-23-42\exp\run_p3_unified.py:93: RuntimeWarning: invalid value encountered in matmul
+  nxt[:, i * d:(i + 1) * d] = F @ w[i]
+E:\WorkBuddy/2026-12-08-03-23-42/exp\wb\exp.py:113: RuntimeWarning: overflow encountered in square
+  rmse = np.sqrt(np.mean(err ** 2, axis=-1))          # (n,R)
+E:\WorkBuddy\2026-12-08-03-23-42\exp\run_p3_unified.py:93: RuntimeWarning: overflow encountered in matmul
+  nxt[:, i * d:(i + 1) * d] = F @ w[i]
+mask=scng  deg=2  F=  222  lam*=3.2e-08  val= 303.8  med= 367.0 mean= 356.1 [314,406]  nrmse(t<1)=0.0002 nrmse(t<7)=0.0769
+mask=scng  deg=3  F= 2620  lam*=3.2e-10  val= 463.4  med= 506.5 mean= 498.4 [465,549]  nrmse(t<1)=0.0000 nrmse(t<7)=0.0113
+E:\WorkBuddy/2026-12-08-03-23-42/exp\wb\exp.py:112: RuntimeWarning: overflow encountered in divide
+  err = (pred - truth) / sd
+mask=full  deg=2  F=  386  lam*=1.0e-07  val= 319.6  med= 345.0 mean= 338.9 [308,393]  nrmse(t<1)=0.0003 nrmse(t<7)=0.0885
+mask=full  deg=3  F= 4005  lam*=3.2e-09  val= 437.4  med= 460.0 mean= 448.6 [423,493]  nrmse(t<1)=0.0000 nrmse(t<7)=0.0307
+done

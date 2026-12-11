@@ -1,0 +1,19 @@
+  rossler eps=0.02 acng  F=   595 VPS= 2210.4 [2014,2406]
+  rossler eps=0.02 z     F=   261 VPS= 2990.0 [3000,3000]
+  rossler eps=0.02 j     F=   209 VPS=  704.5 [630,792]
+  rossler eps=0.02 r     F=   235 VPS=  387.0 [168,592]
+  rossler eps=0.03 acng  F=   595 VPS= 2940.0 [2931,3000]
+  rossler eps=0.03 z     F=   261 VPS= 2716.5 [2541,3000]
+  rossler eps=0.03 j     F=   209 VPS=  736.6 [570,904]
+  rossler eps=0.03 r     F=   235 VPS=  393.9 [250,503]
+  rossler eps=0.05 acng  F=   595 VPS= 2829.2 [2767,3000]
+  rossler eps=0.05 z     F=   261 VPS= 3000.0 [3000,3000]
+  rossler eps=0.05 j     F=   209 VPS=  551.2 [367,666]
+  rossler eps=0.05 r     F=   235 VPS=  315.5 [188,427]
+rossler done in 91 s
+  lin        eps=1.1151  acng: VPS= 516.8  z: VPS= 509.1  j: VPS= 194.1  r: VPS=  54.1  global: VPS= 480.9
+  quad_self  eps=0.1324  acng: VPS= 377.6  z: VPS= 400.7  j: VPS= 146.1  r: VPS=  98.7  global: VPS= 497.5
+  tgt_nbr    eps=0.1008  acng: VPS= 472.7  z: VPS= 510.3  j: VPS= 202.2  r: VPS=  85.8  global: VPS= 397.1
+  nbr_sq     eps=0.1451  acng: VPS=  19.6  z: VPS=  19.8  j: VPS=  19.1  r: VPS=  19.6  global: VPS= 185.6
+  tanh       eps=14.2444  acng: VPS= 372.2  z: VPS= 372.8  j: VPS= 404.9  r: VPS= 404.9  global: VPS= 415.8
+families done in 62 s

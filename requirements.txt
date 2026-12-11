@@ -1,0 +1,6 @@
+# Tested with CPython 3.13 on Linux/Windows.
+# Older versions of each package will work for the reported results; the
+# version pins are the ones the numbers in the manuscript were produced with.
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7

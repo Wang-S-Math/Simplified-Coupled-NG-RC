@@ -1,0 +1,52 @@
+== triplet_cap2000: eps=0.00436 nsamp=20000
+  p3 ing       F=  220 lam*=3.2e-04 one=1.8900e-02 VPS=  25.4 [20,30] (18s)
+    dual gram+eigh 39s (n=9899, p=45760)
+    lam=1e-01 val VPS=    5.5
+    lam=3e-02 val VPS=   13.8
+    lam=1e-02 val VPS=   27.2
+    lam=3e-03 val VPS=   51.2
+    lam=1e-03 val VPS=   92.8
+    lam=3e-04 val VPS=  208.0
+    lam=1e-04 val VPS=  267.8
+    lam=3e-05 val VPS=  282.5
+    lam=1e-05 val VPS=  286.0
+    lam=3e-06 val VPS=  312.5
+    lam=1e-06 val VPS=  311.0
+    lam=3e-07 val VPS=  364.8
+    lam=1e-07 val VPS=  416.5
+    lam=3e-08 val VPS=  395.2
+    lam=1e-08 val VPS=  404.8
+    lam=3e-09 val VPS=  423.5
+    lam=1e-09 val VPS=  426.2
+    lam=3e-10 val VPS=  428.5
+    lam=1e-10 val VPS=  414.8
+    lam=3e-11 val VPS=  405.2
+    lam=1e-11 val VPS=  268.5
+  p3 ng        F=45760 lam*=3.2e-10 one=3.3569e-05 VPS= 420.4 [388,446] (118s)
+merged into out\families_cubic.json
+== nbr3local_cap2000: eps=0.00697 nsamp=20000
+  p3 ing       F=  220 lam*=3.2e-03 one=2.3444e-03 VPS=  42.9 [21,59] (15s)
+    dual gram+eigh 39s (n=9899, p=45760)
+    lam=1e-01 val VPS=   42.2
+    lam=3e-02 val VPS=   50.0
+    lam=1e-02 val VPS=   60.8
+    lam=3e-03 val VPS=   69.0
+    lam=1e-03 val VPS=   68.8
+    lam=3e-04 val VPS=   61.2
+    lam=1e-04 val VPS=   73.2
+    lam=3e-05 val VPS=   66.0
+    lam=1e-05 val VPS=   74.5
+    lam=3e-06 val VPS=   75.2
+    lam=1e-06 val VPS=   77.8
+    lam=3e-07 val VPS=   83.8
+    lam=1e-07 val VPS=   84.0
+    lam=3e-08 val VPS=   84.8
+    lam=1e-08 val VPS=   85.2
+    lam=3e-09 val VPS=   86.2
+    lam=1e-09 val VPS=   91.8
+    lam=3e-10 val VPS=   93.0
+    lam=1e-10 val VPS=   93.2
+    lam=3e-11 val VPS=   85.8
+    lam=1e-11 val VPS=   29.2
+  p3 ng        F=45760 lam*=1.0e-10 one=1.4756e-07 VPS= 118.5 [65,181] (118s)
+merged into out\families_cubic.json

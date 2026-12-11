@@ -1,0 +1,13 @@
+=== N=20: 56 edges, zero-indegree nodes [6, 14]
+  node  6 indeg=0 g_out in [-0.030,-0.003] all_negative=True rowmax(rho=0.1) forces 0 edges (0s)
+  node 14 indeg=0 g_out in [-0.037,-0.001] all_negative=True rowmax(rho=0.1) forces 0 edges (1s)
+  node  0 indeg=7 g_out in [-0.095,+0.081] all_negative=False rowmax(rho=0.1) forces 3 edges (2s)
+  node  2 indeg=2 g_out in [-0.079,+0.260] all_negative=False rowmax(rho=0.1) forces 2 edges (2s)
+=== N=50: 151 edges, zero-indegree nodes [14, 27, 39, 48]
+  node 14 indeg=0 g_out in [-0.066,+0.006] all_negative=False rowmax(rho=0.1) forces 3 edges (2s)
+  node 27 indeg=0 g_out in [-0.052,-0.001] all_negative=True rowmax(rho=0.1) forces 0 edges (3s)
+  node 39 indeg=0 g_out in [-0.038,+0.002] all_negative=False rowmax(rho=0.1) forces 1 edges (5s)
+  node 48 indeg=0 g_out in [-0.063,+0.008] all_negative=False rowmax(rho=0.1) forces 1 edges (6s)
+  node  0 indeg=3 g_out in [-0.100,+0.156] all_negative=False rowmax(rho=0.1) forces 3 edges (7s)
+  node  1 indeg=4 g_out in [-0.084,+0.054] all_negative=False rowmax(rho=0.1) forces 5 edges (8s)
+wrote out/gap_zerodeg.json

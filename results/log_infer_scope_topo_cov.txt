@@ -1,0 +1,13 @@
+ba7      s0 AUC=1.000  cov@0=1.00 (10 edges positive)  cov@rho=1.00 (10 edges)
+ba7      s1 AUC=1.000  cov@0=1.00 (12 edges positive)  cov@rho=1.00 (12 edges)
+ba7      s2 AUC=1.000  cov@0=1.00 (11 edges positive)  cov@rho=1.00 (10 edges)
+ba10     s0 AUC=1.000  cov@0=1.00 (20 edges positive)  cov@rho=1.00 (15 edges)
+ba10     s1 AUC=1.000  cov@0=1.00 (17 edges positive)  cov@rho=1.00 (15 edges)
+ba10     s2 AUC=1.000  cov@0=1.00 (18 edges positive)  cov@rho=1.00 (16 edges)
+dense7   s0 AUC=0.781  cov@0=0.68 (17 edges positive)  cov@rho=0.68 (17 edges)
+dense7   s1 AUC=0.878  cov@0=0.84 (22 edges positive)  cov@rho=0.80 (20 edges)
+dense7   s2 AUC=0.821  cov@0=0.80 (24 edges positive)  cov@rho=0.76 (21 edges)
+
+ba7      AUC 1.00-1.00  cov@0 1.00-1.00  cov@rho 1.00-1.00
+ba10     AUC 1.00-1.00  cov@0 1.00-1.00  cov@rho 1.00-1.00
+dense7   AUC 0.78-0.88  cov@0 0.68-0.84  cov@rho 0.68-0.80

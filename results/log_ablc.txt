@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "E:\WorkBuddy\2026-12-08-03-23-42\exp\run_ablation_curves.py", line 76, in <module>
+    r = curves(**kw)
+  File "E:\WorkBuddy\2026-12-08-03-23-42\exp\run_ablation_curves.py", line 47, in curves
+    pred = exp.rollout_multi(wouts, ts, te, n_roll, CC7, iil, jjl, D, K,
+                             masks=[mask] * 7)
+  File "E:\WorkBuddy/2026-12-08-03-23-42/exp\wb\exp.py", line 65, in rollout_multi
+    H = np.stack([hist_src[starts - s] for s in range(k)], axis=1)   # (R,k,N*d)
+                  ~~~~~~~~^^^^^^^^^^^^
+IndexError: index 3 is out of bounds for axis 0 with size 0

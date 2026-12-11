@@ -1,0 +1,263 @@
+[
+ {
+  "tag": "rossler_eps0.02",
+  "seed": 0,
+  "lam_true": 3.162277660168379e-06,
+  "lam_all": 1e-08,
+  "vps_true": 1804.85,
+  "vps_all": 1999.0,
+  "same": true
+ },
+ {
+  "tag": "rossler_eps0.02",
+  "seed": 1,
+  "lam_true": 3.162277660168379e-06,
+  "lam_all": 3.162277660168379e-07,
+  "vps_true": 1995.4,
+  "vps_all": 1981.15,
+  "same": true
+ },
+ {
+  "tag": "rossler_eps0.02",
+  "seed": 2,
+  "lam_true": 3.1622776601683795e-05,
+  "lam_all": 1e-06,
+  "vps_true": 1904.4,
+  "vps_all": 1943.45,
+  "same": true
+ },
+ {
+  "tag": "rossler_eps0.05",
+  "seed": 0,
+  "lam_true": 3.162277660168379e-06,
+  "lam_all": 3.162277660168379e-07,
+  "vps_true": 1568.5,
+  "vps_all": 1367.3,
+  "same": true
+ },
+ {
+  "tag": "rossler_eps0.05",
+  "seed": 1,
+  "lam_true": 1e-06,
+  "lam_all": 3.162277660168379e-07,
+  "vps_true": 1915.35,
+  "vps_all": 1782.55,
+  "same": true
+ },
+ {
+  "tag": "rossler_eps0.05",
+  "seed": 2,
+  "lam_true": 1e-06,
+  "lam_all": 3.162277660168379e-08,
+  "vps_true": 1993.15,
+  "vps_all": 1941.35,
+  "same": true
+ },
+ {
+  "tag": "fam_diffusive",
+  "seed": 0,
+  "lam_true": 3.1622776601683795e-09,
+  "lam_all": 1e-08,
+  "vps_true": 587.05,
+  "vps_all": 542.4,
+  "same": true
+ },
+ {
+  "tag": "fam_diffusive",
+  "seed": 1,
+  "lam_true": 1e-07,
+  "lam_all": 1e-07,
+  "vps_true": 762.55,
+  "vps_all": 716.85,
+  "same": true
+ },
+ {
+  "tag": "fam_diffusive",
+  "seed": 2,
+  "lam_true": 1e-08,
+  "lam_all": 1e-08,
+  "vps_true": 505.65,
+  "vps_all": 462.3,
+  "same": true
+ },
+ {
+  "tag": "fam_quad_diffusive",
+  "seed": 0,
+  "lam_true": 1e-06,
+  "lam_all": 3.162277660168379e-06,
+  "vps_true": 471.4,
+  "vps_all": 407.3,
+  "same": true
+ },
+ {
+  "tag": "fam_quad_diffusive",
+  "seed": 1,
+  "lam_true": 3.162277660168379e-07,
+  "lam_all": 3.162277660168379e-07,
+  "vps_true": 673.7,
+  "vps_all": 676.35,
+  "same": true
+ },
+ {
+  "tag": "fam_quad_diffusive",
+  "seed": 2,
+  "lam_true": 3.162277660168379e-07,
+  "lam_all": 3.162277660168379e-07,
+  "vps_true": 588.35,
+  "vps_all": 486.3,
+  "same": true
+ },
+ {
+  "tag": "fam_multiplicative",
+  "seed": 0,
+  "lam_true": 3.1622776601683795e-09,
+  "lam_all": 1e-09,
+  "vps_true": 643.65,
+  "vps_all": 602.9,
+  "same": true
+ },
+ {
+  "tag": "fam_multiplicative",
+  "seed": 1,
+  "lam_true": 1e-09,
+  "lam_all": 3.162277660168379e-08,
+  "vps_true": 540.2,
+  "vps_all": 469.35,
+  "same": true
+ },
+ {
+  "tag": "fam_multiplicative",
+  "seed": 2,
+  "lam_true": 1e-08,
+  "lam_all": 1e-09,
+  "vps_true": 683.35,
+  "vps_all": 647.75,
+  "same": true
+ },
+ {
+  "tag": "fam_cubic",
+  "seed": 0,
+  "lam_true": 1e-05,
+  "lam_all": 1e-05,
+  "vps_true": 103.45,
+  "vps_all": 102.75,
+  "same": true
+ },
+ {
+  "tag": "fam_cubic",
+  "seed": 1,
+  "lam_true": 0.001,
+  "lam_all": 0.00031622776601683794,
+  "vps_true": 60.2,
+  "vps_all": 66.15,
+  "same": true
+ },
+ {
+  "tag": "fam_cubic",
+  "seed": 2,
+  "lam_true": 0.0031622776601683794,
+  "lam_all": 1e-08,
+  "vps_true": 50.95,
+  "vps_all": 21.9,
+  "same": true
+ },
+ {
+  "tag": "fam_saturating_tanh",
+  "seed": 0,
+  "lam_true": 3.162277660168379e-07,
+  "lam_all": 1e-06,
+  "vps_true": 390.3,
+  "vps_all": 394.1,
+  "same": true
+ },
+ {
+  "tag": "fam_saturating_tanh",
+  "seed": 1,
+  "lam_true": 3.162277660168379e-08,
+  "lam_all": 1e-07,
+  "vps_true": 457.35,
+  "vps_all": 459.9,
+  "same": true
+ },
+ {
+  "tag": "fam_saturating_tanh",
+  "seed": 2,
+  "lam_true": 3.162277660168379e-08,
+  "lam_all": 1e-07,
+  "vps_true": 450.2,
+  "vps_all": 459.45,
+  "same": true
+ },
+ {
+  "tag": "lorenz_eps0.30",
+  "seed": 0,
+  "lam_true": 1e-08,
+  "lam_all": 3.162277660168379e-08,
+  "vps_true": 349.55,
+  "vps_all": 347.7,
+  "same": true
+ },
+ {
+  "tag": "lorenz_eps0.30",
+  "seed": 1,
+  "lam_true": 1e-08,
+  "lam_all": 1e-08,
+  "vps_true": 349.55,
+  "vps_all": 350.05,
+  "same": true
+ },
+ {
+  "tag": "ba7",
+  "seed": 0,
+  "lam_true": 1e-08,
+  "lam_all": 3.162277660168379e-08,
+  "vps_true": 372.95,
+  "vps_all": 364.05,
+  "same": true
+ },
+ {
+  "tag": "ba7",
+  "seed": 1,
+  "lam_true": 3.162277660168379e-08,
+  "lam_all": 3.162277660168379e-08,
+  "vps_true": 359.25,
+  "vps_all": 345.3,
+  "same": true
+ },
+ {
+  "tag": "ba7",
+  "seed": 2,
+  "lam_true": 1e-08,
+  "lam_all": 1e-08,
+  "vps_true": 340.35,
+  "vps_all": 345.55,
+  "same": true
+ },
+ {
+  "tag": "dense7",
+  "seed": 0,
+  "lam_true": 1e-08,
+  "lam_all": 1e-08,
+  "vps_true": 370.25,
+  "vps_all": 367.0,
+  "same": true
+ },
+ {
+  "tag": "dense7",
+  "seed": 1,
+  "lam_true": 3.162277660168379e-08,
+  "lam_all": 3.162277660168379e-08,
+  "vps_true": 326.2,
+  "vps_all": 312.9,
+  "same": true
+ },
+ {
+  "tag": "dense7",
+  "seed": 2,
+  "lam_true": 1e-08,
+  "lam_all": 1e-08,
+  "vps_true": 392.85,
+  "vps_all": 370.1,
+  "same": true
+ }
+]

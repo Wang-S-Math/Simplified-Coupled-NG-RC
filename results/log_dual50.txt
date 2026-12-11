@@ -1,0 +1,8 @@
+E:\WorkBuddy\2026-12-08-03-23-42\exp\run_dual.py:82: RuntimeWarning: overflow encountered in multiply
+  Fm[:, L:-1] = V[:, d["iu"][0]] * V[:, d["iu"][1]]
+E:\WorkBuddy\2026-12-08-03-23-42\exp\run_dual.py:84: RuntimeWarning: invalid value encountered in matmul
+  nx = Fm @ W.T
+E:\WorkBuddy\2026-12-08-03-23-42\exp\wb\exp.py:113: RuntimeWarning: overflow encountered in square
+  rmse = np.sqrt(np.mean(err ** 2, axis=-1))          # (n,R)
+N=50 F=101926 n=13899  gram=66.3s solve=5.8s back=11.4s total=83.4s  VPS=5.0 [7 5 4 5 4]
+done

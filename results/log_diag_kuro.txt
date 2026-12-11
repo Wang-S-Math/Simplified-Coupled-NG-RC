@@ -1,0 +1,6 @@
+s0 true  feat=   106 rank=    89 lam*=1e-01(idx 0/20) val@lam*= 667.0 val@1e-4= 264.2 val@1e-6= 236.5 | test@lam*= 455.5( 0%cap) test@1e-4= 341.9 test@1e-6= 231.4 test@1e-8=  71.6
+s0 all   feat=   280 rank=   244 lam*=1e-01(idx 0/20) val@lam*= 525.5 val@1e-4= 195.2 val@1e-6= 155.2 | test@lam*= 339.1( 0%cap) test@1e-4= 218.8 test@1e-6= 163.3 test@1e-8=  70.0
+s1 true  feat=   106 rank=    89 lam*=1e-01(idx 0/20) val@lam*= 422.8 val@1e-4= 263.8 val@1e-6= 219.0 | test@lam*= 309.6( 0%cap) test@1e-4= 264.2 test@1e-6= 228.6 test@1e-8=  76.9
+s1 all   feat=   280 rank=   244 lam*=1e-01(idx 0/20) val@lam*= 232.8 val@1e-4= 176.0 val@1e-6= 161.8 | test@lam*= 225.6( 0%cap) test@1e-4= 145.1 test@1e-6= 135.3 test@1e-8=  71.0
+s2 true  feat=   106 rank=    89 lam*=3e-04(idx 5/20) val@lam*= 527.5 val@1e-4= 434.2 val@1e-6= 278.2 | test@lam*= 410.6( 0%cap) test@1e-4= 309.9 test@1e-6= 258.6 test@1e-8=  82.5
+s2 all   feat=   280 rank=   244 lam*=1e-01(idx 0/20) val@lam*= 396.5 val@1e-4= 197.2 val@1e-6= 169.8 | test@lam*= 274.9( 0%cap) test@1e-4= 204.9 test@1e-6= 173.1 test@1e-8=  82.6

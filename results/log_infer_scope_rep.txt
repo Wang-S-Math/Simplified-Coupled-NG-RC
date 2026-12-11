@@ -1,0 +1,41 @@
+--- Rossler network, three records per coupling ---
+rossler_eps0.02      s0 AUC=0.796 r=0.17 cov=0.77 VPS true=1804.8( 50%) all=1999.0( 95%) ratio=1.11
+rossler_eps0.02      s1 AUC=0.605 r=0.21 cov=0.46 VPS true=1995.4( 95%) all=1981.2( 90%) ratio=0.99
+rossler_eps0.02      s2 AUC=0.523 r=0.20 cov=0.38 VPS true=1904.4( 60%) all=1943.5( 80%) ratio=1.02
+rossler_eps0.05      s0 AUC=0.403 r=0.30 cov=0.31 VPS true=1568.5( 15%) all=1367.3( 15%) ratio=0.87
+rossler_eps0.05      s1 AUC=0.552 r=0.33 cov=0.23 VPS true=1915.3( 80%) all=1782.5( 50%) ratio=0.93
+rossler_eps0.05      s2 AUC=0.578 r=0.30 cov=0.38 VPS true=1993.2( 90%) all=1941.3( 70%) ratio=0.97
+--- coupling families of Table VIII, matched rms strength 0.2 ---
+fam_diffusive        s0 AUC=0.546 r=0.79 cov=0.31 VPS true= 587.0(  0%) all= 542.4(  0%) ratio=0.92
+fam_diffusive        s1 AUC=0.538 r=0.67 cov=0.31 VPS true= 762.5(  0%) all= 716.9(  0%) ratio=0.94
+fam_diffusive        s2 AUC=0.602 r=0.81 cov=0.62 VPS true= 505.6(  0%) all= 462.3(  0%) ratio=0.91
+fam_quad_diffusive   s0 AUC=0.743 r=0.70 cov=0.69 VPS true= 471.4(  0%) all= 407.3(  0%) ratio=0.86
+fam_quad_diffusive   s1 AUC=0.424 r=0.79 cov=0.46 VPS true= 673.7(  0%) all= 676.4(  0%) ratio=1.00
+fam_quad_diffusive   s2 AUC=0.401 r=0.82 cov=0.08 VPS true= 588.4(  0%) all= 486.3(  0%) ratio=0.83
+fam_multiplicative   s0 AUC=0.573 r=0.59 cov=0.46 VPS true= 643.6(  0%) all= 602.9(  0%) ratio=0.94
+fam_multiplicative   s1 AUC=0.467 r=0.61 cov=0.23 VPS true= 540.2(  0%) all= 469.4(  0%) ratio=0.87
+fam_multiplicative   s2 AUC=0.772 r=0.60 cov=0.85 VPS true= 683.4(  0%) all= 647.8(  0%) ratio=0.95
+fam_cubic            s0 AUC=0.790 r=0.39 cov=1.00 VPS true= 103.5(  0%) all= 102.8(  0%) ratio=0.99
+fam_cubic            s1 AUC=0.700 r=0.27 cov=0.92 VPS true=  60.2(  0%) all=  66.2(  0%) ratio=1.10
+fam_cubic            s2 AUC=0.642 r=0.30 cov=0.92 VPS true=  51.0(  0%) all=  21.9(  0%) ratio=0.43
+fam_saturating_tanh  s0 AUC=0.500 r=1.00 cov=1.00 VPS true= 390.3(  0%) all= 394.1(  0%) ratio=1.01
+fam_saturating_tanh  s1 AUC=0.500 r=1.00 cov=1.00 VPS true= 457.4(  0%) all= 459.9(  0%) ratio=1.01
+fam_saturating_tanh  s2 AUC=0.500 r=1.00 cov=1.00 VPS true= 450.2(  0%) all= 459.4(  0%) ratio=1.02
+--- Kuramoto, (sin,cos), d = 2 ---
+kuramoto             s0 AUC=0.589 r=0.36 cov=0.62 VPS true= 455.5(  0%) all= 339.1(  0%) ratio=0.74
+kuramoto             s1 AUC=0.769 r=0.37 cov=0.77 VPS true= 309.6(  0%) all= 225.6(  0%) ratio=0.73
+kuramoto             s2 AUC=0.721 r=0.37 cov=0.62 VPS true= 410.6(  0%) all= 274.9(  0%) ratio=0.67
+--- baseline control (the paper's regime) ---
+lorenz_eps0.30       s0 AUC=0.997 r=0.37 cov=1.00 VPS true= 349.6(  0%) all= 347.7(  0%) ratio=0.99
+lorenz_eps0.30       s1 AUC=0.984 r=0.37 cov=0.92 VPS true= 349.6(  0%) all= 350.1(  0%) ratio=1.00
+
+--- summary over seeds (min..max) ---
+rossler_eps0.02        AUC 0.52-0.80 (mean 0.64)  ratio 0.99-1.11  capped true 95%
+rossler_eps0.05        AUC 0.40-0.58 (mean 0.51)  ratio 0.87-0.97  capped true 90%
+fam_diffusive          AUC 0.54-0.60 (mean 0.56)  ratio 0.91-0.94  capped true 0%
+fam_quad_diffusive     AUC 0.40-0.74 (mean 0.52)  ratio 0.83-1.00  capped true 0%
+fam_multiplicative     AUC 0.47-0.77 (mean 0.60)  ratio 0.87-0.95  capped true 0%
+fam_cubic              AUC 0.64-0.79 (mean 0.71)  ratio 0.43-1.10  capped true 0%
+fam_saturating_tanh    AUC 0.50-0.50 (mean 0.50)  ratio 1.01-1.02  capped true 0%
+kuramoto               AUC 0.59-0.77 (mean 0.69)  ratio 0.67-0.74  capped true 0%
+lorenz_eps0.30         AUC 0.98-1.00 (mean 0.99)  ratio 0.99-1.00  capped true 0%
