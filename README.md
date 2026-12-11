@@ -28,8 +28,9 @@ published code it reproduces.
 ├── data/                   coupled-Lorenz networks: trajectory + adjacency matrix
 │   ├── llzc7.npz           (N = 7, 10, 20, 50)   arr_0 = W (N×N), arr_1 = traj (42000×3N)
 │   ├── llzc10.npz          NOTE: llzc100.npz (N = 100, 101 MB) exceeds the 100 MB
-│   ├── llzc20.npz          Git limit and is published as a GitHub Release asset;
-│   └── llzc50.npz          regenerate it with scripts/make_n100.py instead.
+│   ├── llzc20.npz          Git limit; it is published as a Release asset:
+│   └── llzc50.npz          https://github.com/Wang-S-Math/Simplified-Coupled-NG-RC/releases/tag/dataset-n100
+│                           or regenerate it with scripts/make_n100.py.
 ├── scripts/                one driver per experiment (103 scripts, see below)
 ├── results/                JSON / npz dumps the manuscript numbers are read from
 │   └── trainscale/         per-method training-time measurements
@@ -191,10 +192,12 @@ OMP_NUM_THREADS=1 python scripts/run_base_table.py       # baseline comparison t
 OMP_NUM_THREADS=1 python scripts/timing.py               # per-method training times (Table II / Figs. 7-14)
 ```
 
-### 6. Regenerate the N = 100 dataset (Release asset)
+### 6. Regenerate / obtain the N = 100 dataset (Release asset)
 
 ```bash
 python scripts/make_n100.py        # writes data/llzc100.npz (101 MB), prints self-checks
+# or download the published file instead of regenerating:
+#   https://github.com/Wang-S-Math/Simplified-Coupled-NG-RC/releases/download/dataset-n100/llzc100.npz
 ```
 
 `figures/` already contains the rendered PDFs.  `draw_data_figs.py`,
