@@ -616,12 +616,14 @@ n_quad_self = int((n_lin_self + 1) * n_lin_self / 2)
 n_lin_nei = n_lin_self
 n_quad_nei = n_quad_self
 n_cross = n_lin_self * n_lin_self
+n_cross_nei = n_lin_self * n_lin_nei   # between distinct neighbours: u_j*u_j' (j != j')
 
 n_total_cng = []
 for ii in range(Sm):
     num_nei = len(cc_cng[ii])
     n_terms = (n_lin_self + n_quad_self +
-            num_nei * (n_lin_nei + n_quad_nei + n_cross) + 1)
+            num_nei * (n_lin_nei + n_quad_nei + n_cross) +
+            num_nei * (num_nei - 1) // 2 * n_cross_nei + 1)   # fix: add the distinct-neighbour cross terms
     n_total_cng.append(n_terms)
 
 RR_cng = []
@@ -659,6 +661,20 @@ for zz in range(Sm):
             for j in range(n_lin_nei):
                 RR_cng[zz][start:, xu] = olin_self[:, i] * olin_nei[:, j]
                 xu += 1
+    # fix: cross terms between distinct neighbours u_j*u_j' (j < j'); previously
+    # missing -- exactly 81 features at the benchmark in-degree M = 2
+    for a in range(len(cc_cng[zz])):
+        for b in range(a + 1, len(cc_cng[zz])):
+            oa = np.c_[xh1_rs[cc_cng[zz][a]][start:,:],
+                       xh1_rs[cc_cng[zz][a]][start-dt:-dt,:],
+                       xh1_rs[cc_cng[zz][a]][start-2*dt:-2*dt,:]]
+            ob = np.c_[xh1_rs[cc_cng[zz][b]][start:,:],
+                       xh1_rs[cc_cng[zz][b]][start-dt:-dt,:],
+                       xh1_rs[cc_cng[zz][b]][start-2*dt:-2*dt,:]]
+            for i in range(n_lin_self):
+                for j in range(n_lin_nei):
+                    RR_cng[zz][start:, xu] = oa[:, i] * ob[:, j]
+                    xu += 1
     # bias
     RR_cng[zz][start:, xu] = 1
 
@@ -709,6 +725,16 @@ for alw in alwhen:
                     for jj in range(n_lin_nei):
                         rrzhong[zz][xu] = rrzhong[zz][i1] * rrzhong[ij][jj]
                         xu += 1
+            # fix: cross terms between distinct neighbours (same column order
+            # as on the fit side)
+            for a in range(len(cc_cng[zz])):
+                for b in range(a + 1, len(cc_cng[zz])):
+                    ia = cc_cng[zz][a]
+                    ib = cc_cng[zz][b]
+                    for i1 in range(n_lin_self):
+                        for jj in range(n_lin_nei):
+                            rrzhong[zz][xu] = rrzhong[ia][i1] * rrzhong[ib][jj]
+                            xu += 1
             # bias
             rrzhong[zz][xu] = 1
     yct = reshape_features(yc)
