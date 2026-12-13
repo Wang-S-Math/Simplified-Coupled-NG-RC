@@ -38,7 +38,7 @@ published code it reproduces.
 │                           (20 are \includegraphics'd; fig15/16 without `_oos`
 │                            are their in-sample predecessors, kept for history)
 └── legacy/                 English translation of the reference-[40] code,
-    │                       at its *defective* commit (see below)
+    │                       at its *fixed* commit (its parent cad0058 is the defect)
     ├── ngrc_lib/           utils / next_gen_rc / validpt / lorenz
     ├── coupled_lorenz_vps_time.py            N = 7 / 10 / 20, six-method VPS + timing
     ├── fifty_oscillators_six_methods.py      N = 50, six-method VPS + timing
@@ -48,8 +48,9 @@ published code it reproduces.
 ```
 
 The four drivers `coupled_lorenz_vps_time.py` and `fifty_oscillators_six_methods.py`
-are the reference-[40] comparison as originally run.  `legacy/` holds the state
-that contains the CNG-RC library defect; the fix is the **next commit**.
+are the reference-[40] comparison as originally run.  `legacy/` is checked out at
+its **fixed** commit; the defective state it was translated from is the *parent*
+commit `cad0058`, and the CNG-RC cross-term fix is commit `cffdf14` (see below).
 
 ---
 
@@ -121,8 +122,8 @@ corrected so the comparison is honest.
 **How to audit this in the git history (the Data-Availability promise):**
 
 ```bash
-git log --oneline -- legacy/         # two commits touch legacy/
-git show HEAD -- legacy/             # the FIX commit: adds the u_j·u_j' block
+git log --oneline -- legacy/         # exactly two commits touch legacy/
+git show cffdf14 -- legacy/          # the FIX commit: adds the u_j·u_j' block
 ```
 
 * The **parent** commit is the English translation of the published
@@ -132,7 +133,7 @@ git show HEAD -- legacy/             # the FIX commit: adds the u_j·u_j' block
   *rollout* side, the missing `Σ_{j<j'} u_j ⊗ u_j'` columns and adds the term
   `num_nei·(num_nei−1)/2 · n_cross_nei` to the feature-count formula.  The
   original column order is otherwise untouched, so
-  `git show HEAD -- legacy/` is exactly the recovered cross terms — nothing else.
+  `git show cffdf14 -- legacy/` is exactly the recovered cross terms — nothing else.
 * In `scngrc/core.py`, `index_pairs(..., mask=...)` exposes the ladder side by
   side: `"...local_nn"` is the reference-[40] (defective) mask — annotated
   *"as coded in ref.[40]: no neighbour-neighbour"* — and `"full"` is the
