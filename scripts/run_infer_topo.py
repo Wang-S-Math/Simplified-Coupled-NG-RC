@@ -9,6 +9,7 @@ volume, same out-of-sample criterion, ROC-AUC and best-F1 reported.
 # Drivers live in scripts/; the package `scngrc` and the datasets in `data/`
 # live at the repository root, so paths are resolved against it and both
 # directories go on sys.path (the drivers also import each other by name).
+import os
 import os as _os, sys as _sys
 _ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 for _p in (_ROOT, _os.path.dirname(_os.path.abspath(__file__))):
@@ -112,5 +113,5 @@ if __name__ == "__main__":
         print(f"{kind:5s} N={r['N']}  in-deg mean {r['mean_deg']:.2f} max {r['max_deg']}  "
               f"edges {r['edges']}  AUC={r['auc']:.3f}  F1={r['f1']:.2f} "
               f"(TP/FP/FN={r['tp']}/{r['fp']}/{r['fn']})  {r['t']:.0f}s", flush=True)
-        json.dump(rows, open("out/infer_topo.json", "w"), indent=1)
+        json.dump(rows, open(os.path.join(_ROOT, "results", "infer_topo.json"), "w"), indent=1)
     print("done")

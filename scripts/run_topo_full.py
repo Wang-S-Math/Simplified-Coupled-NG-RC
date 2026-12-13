@@ -38,7 +38,7 @@ Protocol (single-threaded, as the manuscript states)
 Memory: designs are built one node at a time (425 MB for dense N = 100) while
 the lagged embedding, which is shared, is computed once.
 
-Output: out/topo_full.json  (incremental; completed cells are skipped)
+Output: results/topo_full.json  (incremental; completed cells are skipped)
 """
 from __future__ import annotations
 

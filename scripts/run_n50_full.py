@@ -42,7 +42,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scngrc import core, exp
 from redraw_all import variants, ORDER8, LAMS, Q0, N_START, N_DRAW, CAP
 
-OUT = "out"
+OUT = os.path.join(_ROOT, "results")
 N = 50
 N_ROLL = CAP[N]
 

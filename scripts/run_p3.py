@@ -11,6 +11,7 @@ so the p=2 numbers must reproduce the ladder experiment.
 # Drivers live in scripts/; the package `scngrc` and the datasets in `data/`
 # live at the repository root, so paths are resolved against it and both
 # directories go on sys.path (the drivers also import each other by name).
+import os
 import os as _os, sys as _sys
 _ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 for _p in (_ROOT, _os.path.dirname(_os.path.abspath(__file__))):
@@ -165,5 +166,5 @@ if __name__ == "__main__":
               f"val={r['val']:6.1f}  TEST={r['vps']:6.1f} "
               f"[{r['q1']:.0f},{r['q3']:.0f}]  nrmse(t<1)={r['nrmse_1']:.4f} "
               f"nrmse(t<7)={r['nrmse_2']:.4f}", flush=True)
-        json.dump(out, open("out/p3.json", "w"), indent=1)
+        json.dump(out, open(os.path.join(_ROOT, "results", "p3.json"), "w"), indent=1)
     print("done")

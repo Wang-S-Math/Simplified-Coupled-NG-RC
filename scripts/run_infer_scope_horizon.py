@@ -43,7 +43,7 @@ sys.path.insert(0, HERE)
 from scngrc import core, exp
 import run_infer_scope as S
 
-OUT = f"{HERE}/out"
+OUT = f"{_ROOT}/results"
 K, Q0 = 3, 100
 N_ROLL, N_STARTS, LAM_PRED, CAP = 600, 20, 1e-8, 600
 

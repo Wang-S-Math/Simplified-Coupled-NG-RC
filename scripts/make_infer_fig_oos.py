@@ -9,14 +9,14 @@ the figure still shows the leaked one, so a reader who looks at the figure
 sees the optimistic edge sets.
 
 This script produces *alternative* panels from the out-of-sample score stored
-in out/infer.json (key "G_out"), classifying with
+in results/infer.json (key "G_out"), classifying with
 
   (a) the same absolute threshold that TABLE XII's FPR<=5% row uses, and
   (b) the row-maximum rule applied to the honest score,
 
 so that a replacement figure would agree with the honest rows of TABLE XII
 rather than with Tables XIII/XIV.  Nothing is overwritten: the files are
-written as fig15_infer_N7_oos.* / fig16_infer_N10_oos.* in figs_paper/paper.
+written as fig15_infer_N7_oos.* / fig16_infer_N10_oos.* in figures/.
 
 Style is imported from draw_data_figs.py so the glyphs and colours are
 literally the ones the manuscript legend describes.
@@ -48,8 +48,8 @@ sys.path.insert(0, HERE)
 import draw_data_figs as dd
 from draw_data_figs import panel, classify, _FNLegend, C_TP, C_FP, C_FN
 
-OUT = os.path.join(HERE, "out")
-FIGDIR = os.path.join(HERE, "figs_paper", "paper")
+OUT = os.path.join(_ROOT, "results")
+FIGDIR = os.path.join(_ROOT, "figures")
 
 TH = json.load(open(os.path.join(OUT, "infer_table.json")))
 

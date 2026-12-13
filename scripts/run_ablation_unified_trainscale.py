@@ -10,7 +10,7 @@ receives scale=<component-wise std of the training block>.
 
 Usage:
     python run_ablation_unified_trainscale.py
-Writes out/ablation_unified_trainscale.json.
+Writes results/ablation_unified_trainscale.json.
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ from scngrc import core, exp
 D, K, Q0 = 3, 3, 100
 N_TR, N_ROLL, N_ST, N_VS = 10000, 600, 20, 5
 LAMS = [10.0 ** e for e in np.arange(-1, -10.01, -0.5)]
-OUT = os.path.join("out", "ablation_unified_trainscale.json")
+OUT = os.path.join(_ROOT, "results", "ablation_unified_trainscale.json")
 DRAWS = {"ZCNG-RC": 3, "JCNG-RC": 3, "RCNG-RC": 3}
 
 
@@ -152,16 +152,17 @@ def main():
     store = {}
     for m in order:
         t0 = time.perf_counter()
-        acc = None
-        for d in range(DRAWS.get(m, 1)):
-            r = evaluate(Xtr, Xte, specs(N, cc, draw=d)[m])
-            if acc is None:
-                acc = dict(r)
-            else:
-                for key in ("vps", "vps_mean", "q1", "q3", "e1"):
-                    acc[key] = 0.5 * (acc[key] + r[key])
-                for key in ("t_build", "t_gram", "t_solve", "t_fit"):
-                    acc[key] = min(acc[key], r[key])
+        per = [evaluate(Xtr, Xte, specs(N, cc, draw=d)[m])
+               for d in range(DRAWS.get(m, 1))]
+        acc = dict(per[0])
+        if len(per) > 1:
+            # equal-weight average over the perturbation draws (see
+            # run_ablation_unified.py --- an incremental 0.5*(acc+new)
+            # would weight three draws 1/4, 1/4, 1/2)
+            for key in ("vps", "vps_mean", "q1", "q3", "e1"):
+                acc[key] = sum(p[key] for p in per) / len(per)
+            for key in ("t_build", "t_gram", "t_solve", "t_fit"):
+                acc[key] = min(p[key] for p in per)
         store[m] = acc
         print(f"  {m:17s} F={acc['nfeat']:7.1f} lam*={acc['lam']:.0e} "
               f"VPS={acc['vps']:6.1f} [{acc['q1']:.0f},{acc['q3']:.0f}] "

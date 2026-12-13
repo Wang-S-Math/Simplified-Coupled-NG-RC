@@ -23,7 +23,7 @@ readout energy per candidate, while removing a true edge changes the horizon
 materially.  If that fails, the sentence in Sec. IV.H must be weakened rather
 than repeated.
 
-Output: out/gap_norm.json
+Output: results/gap_norm.json
 """
 from __future__ import annotations
 
@@ -192,7 +192,7 @@ def main():
         res[str(N)] = dict(edges=int((Wm > 0.01).sum()), base_vps=base,
                            cases=rows)
         json.dump(res, open(f"{OUT}/gap_norm.json", "w"), indent=1)
-    log("wrote out/gap_norm.json")
+    log("wrote results/gap_norm.json")
 
 
 if __name__ == "__main__":

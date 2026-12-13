@@ -19,7 +19,7 @@ horizon, same 3 000-step cap, 12 test starts, single-threaded BLAS):
         *concentrated*; the point is to separate "bounded degree" from
         "random topology".
 
-The two graphs are added to out/topo_full.json under the keys f"{N}_er2" and
+The two graphs are added to results/topo_full.json under the keys f"{N}_er2" and
 f"{N}_ws", so the existing figure code can pick them up if the author decides
 to extend the panel.  Nothing is written into the manuscript by this script.
 """

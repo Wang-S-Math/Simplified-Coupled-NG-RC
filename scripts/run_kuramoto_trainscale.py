@@ -155,5 +155,5 @@ if __name__ == "__main__":
                   f"med={out['med']:7.1f} IQR=[{out['q1']:.0f},{out['q3']:.0f}] "
                   f"E1={out['e1']:.2e} ({out['secs']:.0f}s)", flush=True)
         res[tag] = dict(r=r, rows=rows, control=raw_phase_control(th, cc))
-        json.dump(res, open("out/trainscale/kuramoto.json", "w"), indent=1)
+        json.dump(res, open(os.path.join(_ROOT, "results", "trainscale/kuramoto.json"), "w"), indent=1)
     print("done")

@@ -70,7 +70,7 @@ def main():
               f"gram={d['t_gram']*1e3:8.1f}ms  solve={d['t_solve']*1e3:8.1f}ms  "
               f"total={(d['t_build']+d['t_gram']+d['t_solve'])*1e3:8.1f}ms",
               flush=True)
-        json.dump(rows, open("out/threads.json", "w"), indent=1)
+        json.dump(rows, open(os.path.join(_ROOT, "results", "threads.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

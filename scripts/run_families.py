@@ -21,6 +21,7 @@ Feature tiers: ing / self_lin / scng / full (see run_alpha.py).
 # Drivers live in scripts/; the package `scngrc` and the datasets in `data/`
 # live at the repository root, so paths are resolved against it and both
 # directories go on sys.path (the drivers also import each other by name).
+import os
 import os as _os, sys as _sys
 _ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 for _p in (_ROOT, _os.path.dirname(_os.path.abspath(__file__))):
@@ -131,5 +132,5 @@ if __name__ == "__main__":
             f"{m}: one={r['res'][m]['onestep']:.4f} "
             f"(x{r['res'][m]['onestep']/base:.2f}) VPS={r['res'][m]['vps']:6.1f} "
             f"n2={r['res'][m]['n2']:.4f}" for m in TIERS), flush=True)
-        json.dump(rows, open("out/families.json", "w"), indent=1)
+        json.dump(rows, open(os.path.join(_ROOT, "results", "families.json"), "w"), indent=1)
     print("done")

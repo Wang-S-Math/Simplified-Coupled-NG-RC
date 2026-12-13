@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Redraw the eight VPS / timing figures at single-column size.
 
-The wide versions in figs_paper/paper are left untouched; the narrow PDFs go to
-figs_paper/narrow and are then copied into the LaTeX build tree.
+The wide versions in figures/ are left untouched; the narrow PDFs go to
+figures/narrow and are then copied into the LaTeX build tree.
 """
 
 # --- repository layout -------------------------------------------------------
@@ -22,7 +22,7 @@ sys.path.insert(0, HERE)
 
 import draw_data_figs as d
 
-OUTDIR = os.path.join(HERE, "figs_paper", "narrow")
+OUTDIR = os.path.join(_ROOT, "figures", "narrow")
 os.makedirs(OUTDIR, exist_ok=True)
 d.FIG = OUTDIR
 

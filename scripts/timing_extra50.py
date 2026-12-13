@@ -10,7 +10,7 @@ model actually needs at N=50:
   NG-RC    the exact dual form, whose kernel accumulation replaces both the
            feature construction and the Gram accumulation of the primal route.
 
-Writes out/timing_extra50.json.
+Writes results/timing_extra50.json.
 """
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ sys.path.insert(0, HERE)
 from scngrc import core, exp
 from redraw_all import variants, Q0
 
-OUT = os.path.join(HERE, "out")
+OUT = os.path.join(_ROOT, "results")
 N, D, K = 50, 3, 3
 LAM = 1e-6
 BLK = 4000

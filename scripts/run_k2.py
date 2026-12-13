@@ -9,6 +9,7 @@ starts), only the delay depth changes.
 # Drivers live in scripts/; the package `scngrc` and the datasets in `data/`
 # live at the repository root, so paths are resolved against it and both
 # directories go on sys.path (the drivers also import each other by name).
+import os
 import os as _os, sys as _sys
 _ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 for _p in (_ROOT, _os.path.dirname(_os.path.abspath(__file__))):
@@ -96,5 +97,5 @@ if __name__ == "__main__":
               f"build={r['t_build']:.1f}s gram={r['t_gram']:.1f}s "
               f"solve={r['t_solve']:.1f}s total={r['t_build']+r['t_gram']+r['t_solve']:.1f}s",
               flush=True)
-        json.dump(out, open("out/k2.json", "w"), indent=1)
+        json.dump(out, open(os.path.join(_ROOT, "results", "k2.json"), "w"), indent=1)
     print("done")

@@ -13,6 +13,7 @@ from __future__ import annotations
 # Drivers live in scripts/; the package `scngrc` and the datasets in `data/`
 # live at the repository root, so paths are resolved against it and both
 # directories go on sys.path (the drivers also import each other by name).
+import os
 import os as _os, sys as _sys
 _ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 for _p in (_ROOT, _os.path.dirname(_os.path.abspath(__file__))):
@@ -88,5 +89,5 @@ if __name__ == "__main__":
                   f'lam*={r["lam"]:.0e} med={r["med"]:7.1f} IQR=[{r["q1"]:.0f},{r["q3"]:.0f}]', flush=True)
         except Exception as e:
             print(kind, "ERR", type(e).__name__, e, flush=True)
-    json.dump(out, open("out/kuramoto_pruned.json", "w"), indent=1)
+    json.dump(out, open(os.path.join(_ROOT, "results", "kuramoto_pruned.json"), "w"), indent=1)
     print("done")

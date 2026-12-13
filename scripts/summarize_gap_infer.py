@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Gap 1 / W-2 (heavy half): recompute the inference tables honestly.
 
-What run_infer_table.py already produced (out/infer_table.json) is the honest
+What run_infer_table.py already produced (results/infer_table.json) is the honest
 counterpart of TABLES XIII/XIV: same estimator, same protocol as TABLE IV
 (fit 10 000, lambda on validation rollouts as long as the horizon, median over
 20 test starts, 600-step cap), for the in-sample row-maximum rules of the two
@@ -32,7 +32,7 @@ import os
 
 import numpy as np
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
+OUT = os.path.join(_ROOT, "results")
 
 
 def main():

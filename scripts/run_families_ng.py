@@ -40,7 +40,7 @@ N_ROLL, N_ST = 600, 20
 NL = {"lin": 0, "quad_self": 1, "tgt_nbr": 4, "nbr_sq": 5, "tanh": 7}
 EPS = {"lin": 1.1151, "quad_self": 0.1324, "tgt_nbr": 0.1008,
        "nbr_sq": 0.1451, "tanh": 14.2444}
-OUT = os.path.join("out", "families_ng.json")
+OUT = os.path.join(_ROOT, "results", "families_ng.json")
 
 
 def global_fit_score(tr, va, te):

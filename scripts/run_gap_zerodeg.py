@@ -19,7 +19,7 @@ out-of-sample score row g_i. and report
 Fit block = first 10 000 samples of the training record, validation block =
 the next 3 000 (the split used by run_infer.py / TABLE XII).
 
-Output: out/gap_zerodeg.json
+Output: results/gap_zerodeg.json
 """
 from __future__ import annotations
 
@@ -131,7 +131,7 @@ def main():
                            lam=LAM, n_tr=N_TR, n_va=N_VA,
                            seconds=time.perf_counter() - t0)
         json.dump(res, open(f"{OUT}/gap_zerodeg.json", "w"), indent=1)
-    print("wrote out/gap_zerodeg.json")
+    print("wrote results/gap_zerodeg.json")
 
 
 if __name__ == "__main__":

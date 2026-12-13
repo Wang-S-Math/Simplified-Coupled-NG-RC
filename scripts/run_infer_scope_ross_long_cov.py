@@ -38,7 +38,7 @@ sys.path.insert(0, HERE)
 from scngrc import core, exp
 import run_infer_scope as S
 
-OUT = f"{HERE}/out"
+OUT = f"{_ROOT}/results"
 SEEDS = (0, 1, 2)
 EPS = 0.05
 RHO = 0.10

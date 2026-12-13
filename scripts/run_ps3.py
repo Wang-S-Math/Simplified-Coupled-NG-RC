@@ -9,6 +9,7 @@ r = 0.96) and 8 (complete sync, transverse exponent negative).
 # Drivers live in scripts/; the package `scngrc` and the datasets in `data/`
 # live at the repository root, so paths are resolved against it and both
 # directories go on sys.path (the drivers also import each other by name).
+import os
 import os as _os, sys as _sys
 _ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 for _p in (_ROOT, _os.path.dirname(_os.path.abspath(__file__))):
@@ -45,7 +46,7 @@ def run(eps_list=(1.0, 3.0, 8.0), N=7, nsteps=40000):
                   f"{m}: F={rec[m]['nfeat']:5.0f} one={rec[m]['onestep']:.4f} "
                   f"VPS={rec[m]['vps']:6.1f} n2={rec[m]['n2']:.4f}" for m in TIERS),
               flush=True)
-        json.dump(rows, open("out/ps_tiers.json", "w"), indent=1)
+        json.dump(rows, open(os.path.join(_ROOT, "results", "ps_tiers.json"), "w"), indent=1)
     print("done")
 
 

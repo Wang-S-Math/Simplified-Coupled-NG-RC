@@ -31,7 +31,7 @@ published code it reproduces.
 │   ├── llzc20.npz          Git limit; it is published as a Release asset:
 │   └── llzc50.npz          https://github.com/Wang-S-Math/Simplified-Coupled-NG-RC/releases/tag/dataset-n100
 │                           or regenerate it with scripts/make_n100.py.
-├── scripts/                one driver per experiment (103 scripts, see below)
+├── scripts/                one driver per experiment (111 scripts, see below)
 ├── results/                JSON / npz dumps the manuscript numbers are read from
 │   └── trainscale/         per-method training-time measurements
 ├── figures/                PDF/PNG of every figure produced for the manuscript
@@ -172,8 +172,42 @@ python scripts/run_fam_cubic.py ; python scripts/run_fam_cubic_p3extra.py   # cu
 python scripts/run_infer.py ; python scripts/run_infer2.py          # inference matrices (N=7/10) + noise/short-data robustness (E8b)
 python scripts/run_infer_scope_final.py                             # three-axis scope probe (Rössler / coupling / topology)
 python scripts/run_infer_topo.py                                        # inference on ER / WS / BA topologies
+python scripts/run_sindy_infer.py                                     # E9a: SINDy (STLSQ) topology baseline -> the SINDy row of tab:basecomp
+python scripts/run_te_fullstate.py                                    # E9b: transfer entropy with no y-component restriction -> results/te_fullstate.json
+python scripts/run_auc_bootstrap.py                                   # E9e: node-bootstrap 95% CIs on every tab:basecomp AUC (post-processing of the stored score matrices)
 python scripts/make_infer_fig_oos.py                                # renders fig15/16_*_oos from results/infer*.json
 ```
+
+`run_sindy_infer.py` builds the SINDy dictionary `[1, x, quad(x)]` (constant +
+linear + all degree-2 monomials), fits each target block with STLSQ
+(threshold-and-refit, τ chosen on the validation block) and scores an edge
+`i←j` by the L2 norm of the coefficients on the dictionary columns that touch
+node `j`; `run_auc_bootstrap.py` resamples whole *nodes* (not lone ordered
+pairs) so the CI reflects which oscillators were drawn — it is pure
+post-processing of the `S` matrices that `run_infer.py`, `run_base_best.py`,
+`run_te_fullstate.py` and `run_sindy_infer.py` store.
+
+### 3b. Supplementary checks requested by the reviewer (tab:solvers, tab:ks, training length)
+
+```bash
+OMP_NUM_THREADS=1 python scripts/run_solver_compare.py 7            # ridge vs LASSO vs OMP vs elastic-net on one library -> results/solver_compare_n7_*.json
+OMP_NUM_THREADS=1 python scripts/run_solver_compare.py 10           # same at N = 10
+python scripts/run_solver_n10_consistency.py                        # E9c: resolve the ridge N=10 row of tab:solvers -> results/solver_n10_consistency.json
+python scripts/run_ks_stepfix.py                                     # audit of tab:ks: closed-loop rollout honouring the delay step -> results/ks_stepfix_full.json
+python scripts/run_trainlength.py                                    # E9d: horizon vs the NUMBER of training samples (N=7) -> results/trainlength_n7.json
+```
+
+`run_solver_compare.py` answers "does a sparse readout buy a longer horizon?":
+ridge, LASSO (FISTA, checked against an exact cyclic-descent solve), OMP and
+elastic-net all fit the *same* library under the main protocol, so the only
+thing that varies is the solver.  The sparse rows do not beat ridge on the
+horizon, which is why the manuscript keeps ridge.  `run_solver_n10_consistency.py`
+re-derives the one row where two stored dumps disagreed by half a λ grid step
+(340.0 vs 338.5 at `N = 10`), and `run_ks_stepfix.py` re-runs the `tab:ks`
+delay-basis sweep with the closed-loop rollout honouring the integer delay step.
+`run_trainlength.py` fixes the network and protocol of `tab:ablation` and only
+shortens the *fit block* (`2{,}000 / 5{,}000 / 10{,}000` samples) — the horizon
+barely moves, so the method is not data-starved at the record lengths used here.
 
 ### 4. Generality checks (§IV.D–E)
 
@@ -212,7 +246,8 @@ them from `results/`.  The three schematic figures (fig01–03) come from
 | fig | script producing it | needs |
 |-----|---------------------|-------|
 | fig01–03 | `draw_schematics.py` | — |
-| fig04 errheat, fig05 true-pred, fig08 p2/p3, fig15/16 infer | `draw_data_figs.py` | `results/redraw_vps_N.json`, `results/infer.json` |
+| fig04 errheat, fig05 true-pred, fig15/16 infer | `draw_data_figs.py` | `results/redraw_vps_N.json`, `results/infer.json` |
+| fig08 p2/p3 | `draw_data_figs.py` (`fig_p2p3`) | `results/p2p3_curves.json` (median over 8 starts), `results/p3_unified.json` (the `tab:p2p3` selected λ) |
 | fig06/09/11/13 VPS(N), fig07/10/12/14 time(N) | `draw_data_figs.py` (via `redraw_all.py`, `run_n50_full.py`) | same |
 | fig15/16 `*_oos` | `make_infer_fig_oos.py` | `results/infer*.json` |
 | fig17–20 (validity, Rössler, topology, Lyapunov) | `make_new_figs.py`, `make_fig19_full.py` | `results/*.json` |

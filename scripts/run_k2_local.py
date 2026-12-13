@@ -5,6 +5,7 @@
 # Drivers live in scripts/; the package `scngrc` and the datasets in `data/`
 # live at the repository root, so paths are resolved against it and both
 # directories go on sys.path (the drivers also import each other by name).
+import os
 import os as _os, sys as _sys
 _ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 for _p in (_ROOT, _os.path.dirname(_os.path.abspath(__file__))):
@@ -76,4 +77,4 @@ if __name__ == "__main__":
           f"[{r['q1']:.0f},{r['q3']:.0f}]  build={r['t_build']:.2f}s "
           f"gram={r['t_gram']:.2f}s solve={r['t_solve']:.2f}s total={tot:.2f}s",
           flush=True)
-    json.dump(r, open("out/k2_local.json", "w"), indent=1)
+    json.dump(r, open(os.path.join(_ROOT, "results", "k2_local.json"), "w"), indent=1)

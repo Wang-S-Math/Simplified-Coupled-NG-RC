@@ -59,7 +59,7 @@ from run_infer_scope_rep import lorenz                    # E8k's generator
 from run_p3_unified import make_idx, design, rollout, solve_all
 from run_infer_scope_final import true_cc, all_cc
 
-OUT = f"{HERE}/out"
+OUT = f"{_ROOT}/results"
 EPS_CUBIC = 0.00436          # Table VIII / E8k
 NL_TRIPLET = 6
 D, K, Q0 = 3, 3, 100

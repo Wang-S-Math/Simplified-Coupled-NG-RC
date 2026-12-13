@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""FIG. 19 redrawn from the complete topology grid (out/topo_full.json).
+"""FIG. 19 redrawn from the complete topology grid (results/topo_full.json).
 
 Three panels, one protocol, 3 topologies x 4 sizes:
   (a) fitting time per network against N, log-log, with a slope-1 guideline
@@ -31,8 +31,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "out")
-FIG = os.path.join(HERE, "figs_paper", "paper")
+OUT = os.path.join(_ROOT, "results")
+FIG = os.path.join(_ROOT, "figures")
 os.makedirs(FIG, exist_ok=True)
 
 plt.rcParams.update({

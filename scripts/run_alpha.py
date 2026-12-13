@@ -98,7 +98,7 @@ def run(alpha_list=(0.0, 0.1, 0.25, 0.5, 0.75, 1.0), eps=0.3, N=7):
         print(f"alpha={a:4.2f}  " + "  ".join(
             f"{m}: F={rec[m]['nfeat']:5.0f} one={rec[m]['onestep']:.4f} "
             f"VPS={rec[m]['vps']:6.1f}" for m in TIERS), flush=True)
-        json.dump(rows, open(f"out/alpha_eps{eps:.1f}.json", "w"), indent=1)
+        json.dump(rows, open(f"{_ROOT}/results/alpha_eps{eps:.1f}.json", "w"), indent=1)
     return rows
 
 

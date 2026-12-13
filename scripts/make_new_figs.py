@@ -30,8 +30,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "out")
-FIG = os.path.join(HERE, "figs_paper", "paper")
+OUT = os.path.join(_ROOT, "results")
+FIG = os.path.join(_ROOT, "figures")
 os.makedirs(FIG, exist_ok=True)
 
 plt.rcParams.update({

@@ -47,7 +47,7 @@ for lam in LAMS:
           f"min={v.min():4d} max={v.max():4d} n600={int((v >= 600).sum())} "
           f"sd={v.std():6.1f}", flush=True)
 json.dump({str(k): [int(x) for x in v] for k, v in rows.items()},
-          open(os.path.join("out", "oracle_ng_perstart.json"), "w"), indent=1)
+          open(os.path.join(_ROOT, "results", "oracle_ng_perstart.json"), "w"), indent=1)
 
 base = rows[1e-08]
 for lam in rows:

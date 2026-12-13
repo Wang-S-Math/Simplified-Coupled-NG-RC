@@ -13,7 +13,7 @@ both sizes, and the numbers reported are whatever that setting gives:
              mass                        (stored: grid to 10^-5, L1 mass)
 
 Threads are pinned to one before numpy loads, so the wall-clock columns are
-single-threaded exactly like the stored ones.  Writes out/base_best.json.
+single-threaded exactly like the stored ones.  Writes results/base_best.json.
 """
 
 # --- repository layout -------------------------------------------------------

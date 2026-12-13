@@ -45,7 +45,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from scngrc import core, exp
 
-OUT = f"{HERE}/out"
+OUT = f"{_ROOT}/results"
 K, Q0 = 3, 100
 N, N_TR, N_VA, LAM = 7, 10000, 2000, 1e-4
 W0 = exp.load_repo(N)[0]                       # graph of every Sec. IV.F result

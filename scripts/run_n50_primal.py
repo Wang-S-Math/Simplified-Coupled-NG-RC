@@ -13,7 +13,7 @@ dual (kernel) form instead.  Here the primal matrix is formed explicitly:
     obtained from the Schur complement, which avoids a second 83 GB copy.
 
 Reported: allocation, per-stage wall time, peak RSS, VPS.  Compare with
-out/dual50_k.json and out/n50_full.json.
+results/dual50_k.json and results/n50_full.json.
 
 Usage:  python run_n50_primal.py 20 1e-6      # validation
         python run_n50_primal.py 50 1e-6
@@ -42,7 +42,7 @@ from scipy.linalg.blas import dsyrk
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scngrc import exp
 
-OUT = "out"
+OUT = os.path.join(_ROOT, "results")
 Q0 = 100
 N_START = 8
 CAP = {7: 600, 10: 500, 20: 400, 50: 350}

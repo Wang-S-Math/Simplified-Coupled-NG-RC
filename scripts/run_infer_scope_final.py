@@ -45,7 +45,7 @@ sys.path.insert(0, HERE)
 from scngrc import core, exp
 import run_infer_scope as S
 
-OUT = f"{HERE}/out"
+OUT = f"{_ROOT}/results"
 D, K, Q0 = 3, 3, 100
 LAMS = [10.0 ** e for e in np.arange(-1, -11.01, -0.5)]
 N_ST = 20

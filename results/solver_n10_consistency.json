@@ -1,0 +1,15 @@
+{
+ "lam_sel": 3.162277660168379e-08,
+ "k": 13,
+ "vps_joint": 340.0,
+ "vps_fresh": 337.5,
+ "vps_fresh_mean": 335.35,
+ "vps_fresh_q1": 318.5,
+ "vps_fresh_q3": 373.75,
+ "oracle_fresh": 338.5,
+ "t_fit_single": 0.37696850000020277,
+ "vps_joint_iqr": [
+  326.5,
+  374.0
+ ]
+}

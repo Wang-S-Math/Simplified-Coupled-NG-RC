@@ -25,7 +25,7 @@ unchanged (lam = 1e-4 for the score, lam = 1e-8 for prediction, 600-step cap,
 
 Usage:  python run_infer_coverage.py <N> <kind> [<seed> ...]
         kind = dep | rewire | fresh
-Writes: out/cov<N>_<kind>[_<seed>].json
+Writes: results/cov<N>_<kind>[_<seed>].json
 """
 from __future__ import annotations
 

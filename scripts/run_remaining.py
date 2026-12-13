@@ -15,6 +15,7 @@ Usage:  python run_remaining.py e1 | e2 | e3 | all
 # Drivers live in scripts/; the package `scngrc` and the datasets in `data/`
 # live at the repository root, so paths are resolved against it and both
 # directories go on sys.path (the drivers also import each other by name).
+import os
 import os as _os, sys as _sys
 _ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 for _p in (_ROOT, _os.path.dirname(_os.path.abspath(__file__))):
@@ -32,7 +33,7 @@ from scngrc import core, exp
 
 D, Q0 = 3, 100
 LAMS = [10.0 ** e for e in np.arange(-1, -11.01, -0.5)]
-OUT = "out"
+OUT = os.path.join(_ROOT, "results")
 
 
 def order_parameter(X, d=D):

@@ -72,7 +72,7 @@ def main():
         del ds, Gs, Bs
       except Exception as e:
         print(f"{m:9s} skipped: {type(e).__name__}", flush=True)
-    json.dump(res, open("out/timing_spread7.json","w"), indent=1)
+    json.dump(res, open(os.path.join(_ROOT, "results", "timing_spread7.json"),"w"), indent=1)
     print("done")
 if __name__ == "__main__":
     main()

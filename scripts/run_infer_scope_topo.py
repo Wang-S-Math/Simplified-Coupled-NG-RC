@@ -41,7 +41,7 @@ import run_infer_scope as S
 from run_infer_scope_final import fit_score, true_cc, all_cc
 from run_infer_topo import ba_network, dense_network
 
-OUT = f"{HERE}/out"
+OUT = f"{_ROOT}/results"
 SEEDS = (0, 1, 2)
 N_ROLL = 2000
 RHO = 0.10

@@ -40,7 +40,7 @@ from scngrc import core, exp
 import run_infer_scope as S
 from run_infer_scope_final import fit_score, order_param, true_cc, all_cc
 
-OUT = f"{HERE}/out"
+OUT = f"{_ROOT}/results"
 SEEDS = (0, 1, 2)
 N_ROLL = 2000
 EPS_CUBIC = 0.00436                 # the value printed in Table VIII

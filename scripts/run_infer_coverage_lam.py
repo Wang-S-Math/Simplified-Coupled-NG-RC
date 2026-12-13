@@ -18,7 +18,7 @@ Both are swept over the penalty grid; the reported horizon is the median over
 test starts at the penalty that maximises that median (the ladder rule).
 
 Usage:  python run_infer_coverage_lam.py <N> <kind> [<seed> ...]
-Writes: out/covlam<N>_<kind>[_<seed>].json
+Writes: results/covlam<N>_<kind>[_<seed>].json
 """
 from __future__ import annotations
 

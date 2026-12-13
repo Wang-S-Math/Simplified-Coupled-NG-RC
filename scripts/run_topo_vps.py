@@ -10,7 +10,7 @@ normalisation, same fit) and adds the missing test rollouts.  Node designs are
 built one at a time so that the dense N = 100 case (4465 features per node)
 does not need 43 GB of resident memory.
 
-Output: out/topo_vps.json
+Output: results/topo_vps.json
 """
 from __future__ import annotations
 

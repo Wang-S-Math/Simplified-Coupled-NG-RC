@@ -24,7 +24,7 @@ Scoring is run_infer.infer() untouched, through a load_repo stub that applies
 the same [::2] decimation and the same train/test split as the real loader.
 
 Usage:  python run_infer_rewire.py <N> <seed> [<seed> ...]
-Writes: out/rewireN<N>_seed<seed>.json   (one file per seed, safe in parallel)
+Writes: results/rewireN<N>_seed<seed>.json   (one file per seed, safe in parallel)
 """
 from __future__ import annotations
 

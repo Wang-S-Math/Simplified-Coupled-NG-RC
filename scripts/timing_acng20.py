@@ -30,7 +30,7 @@ sys.path.insert(0, HERE)
 from scngrc import core, exp
 import redraw_all as R
 
-OUT = os.path.join(HERE, "out")
+OUT = os.path.join(_ROOT, "results")
 Q0, D, K, LAM, REP = 100, 3, 3, 1e-6, 5
 
 

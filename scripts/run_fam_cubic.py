@@ -56,7 +56,7 @@ N_ROLL, N_ST = 600, 20
 # A VPS equal to the cap is a lower bound, not a measurement (the manuscript
 # says so explicitly), so entries that sit on the 600-step cap are re-run at a
 # higher cap with run_fam_cubic.py --cap=2000 and stored under "<fam>_cap2000".
-OUT = os.path.join("out", "families_cubic.json")
+OUT = os.path.join(_ROOT, "results", "families_cubic.json")
 NL = {"lin": 0, "triplet": 6, "nbr_cubic": 8, "nbr3local": 9}
 
 

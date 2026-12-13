@@ -20,7 +20,7 @@ for _p in (_ROOT, _os.path.dirname(_os.path.abspath(__file__))):
 import json
 import os
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
+OUT = os.path.join(_ROOT, "results")
 NLAM = 19
 
 

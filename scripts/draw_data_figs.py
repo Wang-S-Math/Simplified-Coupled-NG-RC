@@ -2,11 +2,11 @@
 """Draw every data figure of the manuscript from the recomputed results.
 
 Inputs (all produced by the scripts in this directory)
-    out/redraw_vps_<N>.json     VPS(lambda) medians + IQR, three timing stages
-    out/p3.json                 p = 2 / p = 3 comparison (lambda chosen on val.)
+    results/redraw_vps_<N>.json     VPS(lambda) medians + IQR, three timing stages
+    results/p3.json                 p = 2 / p = 3 comparison (lambda chosen on val.)
     (computed here)             per-component prediction error, traces, inference
 
-Outputs -> figs_paper/paper/fig*.pdf, one file per figure of the manuscript.
+Outputs -> figures/fig*.pdf, one file per figure of the manuscript.
 Every panel is meant to be inserted at \\textwidth (two-column floats) or
 \\columnwidth (single-column floats); the sizes below are chosen so that the
 scaled text never drops below 5 pt.
@@ -47,8 +47,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from scngrc import core, exp
 
-OUT = os.path.join(HERE, "out")
-FIG = os.path.join(HERE, "figs_paper", "paper")
+OUT = os.path.join(_ROOT, "results")
+FIG = os.path.join(_ROOT, "figures")
 os.makedirs(FIG, exist_ok=True)
 
 D, K, Q0 = 3, 3, 100
@@ -441,13 +441,18 @@ def fig_p2p3():
         v = []
         for lam in LAMS2:
             pr = P.rollout([b[lam] for b in bank], st, Xte, 700, cc, idl_all)
-            v.append(exp.vps_multi(pr, tt, 0.5).mean())
+            # median over the eight starts, the same statistic run_p3_unified
+            # reports as "vps" in the table this figure accompanies (a mean over
+            # starts sits up to ~25 steps off it wherever one rollout collapses)
+            v.append(float(np.median(exp.vps_multi(pr, tt, 0.5))))
         cur[deg] = dict(nfeat=int(np.mean(nf)), vps=[float(x) for x in v])
         print(f"    degree {deg}: F={np.mean(nf):5.0f}  peak={max(v):5.0f}")
     json.dump({str(k): v for k, v in cur.items()},
               open(f"{OUT}/p2p3_curves.json", "w"), indent=1)
 
-    rec = json.load(open(f"{OUT}/p3.json"))
+    # selected lambdas must be the ones printed in tab:p2p3 (the unified
+    # protocol), not the older results/p3.json scan they differ by half a grid step
+    rec = json.load(open(f"{OUT}/p3_unified.json"))
     lamv = {r["deg"]: r["lam"] for r in rec if r["mask"] == "scng"}
     x = np.log10(LAMS2)
     fig, ax = plt.subplots(figsize=(3.4, 2.45))

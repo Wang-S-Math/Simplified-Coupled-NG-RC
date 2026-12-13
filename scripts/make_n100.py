@@ -20,7 +20,7 @@ Everything below is copied from the protocol of the four deposited networks
 
 Self-checks printed at the end:
   * no NaN / divergence
-  * epsilon recovered from the stored data by scripts/estimate_epsilon.py
+  * epsilon recovered from the stored data by en/estimate_epsilon.py
   * Kuramoto-type order parameter (a synchronised network would make the
     prediction task trivially easy, and Sec. IV.F says so explicitly)
 """

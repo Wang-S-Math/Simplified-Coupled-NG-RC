@@ -20,7 +20,7 @@ Protocol is the cap2000 one already used for the p=3 rows of the table: same
 split (train 10 000, validation 3 000, test remainder, Q0 = 100 burn-in),
 same lambda grid, lambda chosen on four validation starts at the reporting
 cap, VPS over twenty test starts, threshold 0.5, one-step error on the
-training segment.  Results are merged into out/families_cubic.json under
+training segment.  Results are merged into results/families_cubic.json under
 "<fam>_cap2000" as res["p3_ing"] and res["p3_ng"].
 
 Usage:  python run_fam_cubic_p3extra.py            # both families
@@ -52,7 +52,7 @@ from run_p3_unified import LAMS, Q0
 
 D, K = 3, 3
 N_ST = 20
-OUT = os.path.join("out", "families_cubic.json")
+OUT = os.path.join(_ROOT, "results", "families_cubic.json")
 
 
 # ------------------------------------------------------------ p3 ING

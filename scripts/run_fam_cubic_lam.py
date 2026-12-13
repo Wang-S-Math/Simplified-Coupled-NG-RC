@@ -43,7 +43,7 @@ D, K, Q0 = 3, 3, 100
 # in the reported range approaches either cap.
 LAMS = [10.0 ** e for e in range(-6, -12, -1)]
 N_ROLL, N_ST = 800, 20
-OUT = os.path.join("out", "families_cubic_lam.json")
+OUT = os.path.join(_ROOT, "results", "families_cubic_lam.json")
 
 
 def curve(tr, va, te, cc, deg, mask, cap=N_ROLL):

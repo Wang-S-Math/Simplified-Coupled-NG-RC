@@ -36,7 +36,7 @@ sys.path.insert(0, HERE)
 from scngrc import core, exp
 import run_infer_scope as S
 
-OUT = f"{HERE}/out"
+OUT = f"{_ROOT}/results"
 LAMS = [10.0 ** e for e in (-2, -3, -4, -5, -6)]
 
 

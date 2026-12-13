@@ -11,6 +11,7 @@ test starts under the same 600-step cap --- the protocol of TABLE III.
 # Drivers live in scripts/; the package `scngrc` and the datasets in `data/`
 # live at the repository root, so paths are resolved against it and both
 # directories go on sys.path (the drivers also import each other by name).
+import os
 import os as _os, sys as _sys
 _ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 for _p in (_ROOT, _os.path.dirname(_os.path.abspath(__file__))):
@@ -76,5 +77,5 @@ if __name__ == "__main__":
             print(f"k={k} s={s}  F={r['F']:5.0f} lam*={r['lam']:.0e}  "
                   f"med={r['median']:6.1f} IQR=[{r['q1']:.0f},{r['q3']:.0f}] "
                   f"mean={r['mean']:6.1f} max={r['nmax']}", flush=True)
-            json.dump(out, open("out/ks_unified.json", "w"), indent=1)
+            json.dump(out, open(os.path.join(_ROOT, "results", "ks_unified.json"), "w"), indent=1)
     print("done")

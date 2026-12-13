@@ -35,7 +35,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Rectangle
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FIG = os.path.join(HERE, "figs_paper", "paper")
+FIG = os.path.join(_ROOT, "figures")
 os.makedirs(FIG, exist_ok=True)
 
 plt.rcParams.update({

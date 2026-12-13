@@ -12,7 +12,7 @@ dt = 0.01, 42 000 rows), same scorer (run_infer.infer, untouched), same
 protocol.  One output file per seed so seeds can run in parallel.
 
 Usage:  python run_infer_sweepN.py <N> <seed>
-Writes: out/sweepN<N>_seed<seed>.json
+Writes: results/sweepN<N>_seed<seed>.json
 """
 from __future__ import annotations
 

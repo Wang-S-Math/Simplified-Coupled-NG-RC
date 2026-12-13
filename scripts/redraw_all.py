@@ -5,7 +5,7 @@ Eight methods, four network sizes, the manuscript's lambda grid, the same
 training/test split, and 8 test starts per point so that a median and an
 interquartile range can be quoted instead of a single trajectory.
 
-Everything is written to out/redraw_<kind>_<N>.json so that the plotting
+Everything is written to results/redraw_<kind>_<N>.json so that the plotting
 scripts do not have to recompute.
 
 Usage
@@ -37,7 +37,7 @@ from scngrc import core, exp
 
 D, K, Q0 = 3, 3, 100
 LAMS = 10 ** np.arange(-1, -9.5, -0.5)
-OUT = "out"
+OUT = os.path.join(_ROOT, "results")
 N_START = 8          # test starts per lambda
 N_DRAW = 3           # random draws for the perturbed-graph variants
 CAP = {7: 600, 10: 500, 20: 400, 50: 350}
@@ -146,20 +146,23 @@ def run(N, cap=None):
     store = {}
     for m in methods:
         draws = N_DRAW if m in ("ZCNG-RC", "JCNG-RC", "RCNG-RC") else 1
-        acc = None
+        runs = []
         for d in range(draws):
             _, Xtr_d, Xte_d, spec_all = variants(N, draw=d)
             t = time.perf_counter()
             r = one_method(N, Xtr_d, Xte_d, spec_all[m], n_roll)
-            if acc is None:
-                acc = {k: (list(v) if isinstance(v, list) else v) for k, v in r.items()}
-            else:
-                for k in ("vps", "q1", "q3", "vps_one"):
-                    acc[k] = list(np.mean([acc[k], r[k]], axis=0))
-                acc["t_solve"] = list(np.mean([acc["t_solve"], r["t_solve"]], axis=0))
+            runs.append(r)
             print(f"  {N:3d} {m:8s} draw {d + 1}/{draws} "
                   f"F={r['nfeat']:7.0f} peak={max(r['vps']):5.0f} "
                   f"({time.perf_counter() - t:5.1f} s)", flush=True)
+        acc = {k: (list(v) if isinstance(v, list) else v)
+               for k, v in runs[0].items()}
+        if len(runs) > 1:
+            # equal-weight average over the perturbation draws; the earlier
+            # incremental np.mean([acc, new]) weighted three draws (1/4,1/4,1/2)
+            for k in ("vps", "q1", "q3", "vps_one", "t_solve"):
+                acc[k] = list(np.mean([np.asarray(r[k], float) for r in runs],
+                                      axis=0))
         store[m] = acc
         json.dump(store, open(f"{OUT}/redraw_vps_{N}.json", "w"), indent=1)
     json.dump(store, open(f"{OUT}/redraw_vps_{N}.json", "w"), indent=1)

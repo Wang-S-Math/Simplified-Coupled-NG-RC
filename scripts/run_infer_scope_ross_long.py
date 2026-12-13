@@ -37,7 +37,7 @@ from scngrc import core, exp
 import run_infer_scope as S
 from run_infer_scope_final import fit_score, true_cc, all_cc
 
-OUT = f"{HERE}/out"
+OUT = f"{_ROOT}/results"
 SEEDS = (0, 1, 2)
 N_ROLL = 6000
 EPS = 0.05

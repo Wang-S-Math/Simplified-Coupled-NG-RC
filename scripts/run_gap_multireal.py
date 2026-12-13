@@ -19,7 +19,7 @@ The global NG-RC baseline is included at N = 7 and dropped at N = 20, where a
 single realisation already costs ~150 s of solve time and five would buy
 nothing the manuscript does not already say.
 
-Output: out/gap_multireal.json   (incremental, completed cases are skipped)
+Output: results/gap_multireal.json   (incremental, completed cases are skipped)
 """
 from __future__ import annotations
 
@@ -137,7 +137,7 @@ def main():
                 indeg_mean=float(deg.mean()), indeg_max=int(deg.max()),
                 zero_indegree=int((deg == 0).sum()), methods=row)
             json.dump(res, open(path, "w"), indent=1)
-    log("wrote out/gap_multireal.json")
+    log("wrote results/gap_multireal.json")
 
 
 if __name__ == "__main__":

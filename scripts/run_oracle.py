@@ -48,7 +48,7 @@ from scngrc import core, exp
 from run_ablation_unified import LAMS, N_ROLL, N_ST, N_TR, Q0, specs
 
 D, K = 3, 3
-OUT = os.path.join("out", "oracle_lam.json")
+OUT = os.path.join(_ROOT, "results", "oracle_lam.json")
 METHODS = ["NG-RC", "ING-RC", "T1", "SCNG-RC", "CNG-RC, reduced", "CNG-RC"]
 
 

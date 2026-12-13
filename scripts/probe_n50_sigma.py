@@ -79,5 +79,5 @@ for s in sel:
     print(f"{s:5s} test  max={max(r['test']):6.1f} @lam1e{np.log10(LAMS[int(np.argmax(r['test']))]):+.1f}"
           f" | train max={max(r['train']):6.1f} @lam1e{np.log10(LAMS[int(np.argmax(r['train']))]):+.1f}"
           f"  ({time.perf_counter()-t0:.0f}s)", flush=True)
-json.dump(res, open("out/n50_sigma_probe.json", "w"), indent=1)
-print("wrote out/n50_sigma_probe.json")
+json.dump(res, open(os.path.join(_ROOT, "results", "n50_sigma_probe.json"), "w"), indent=1)
+print("wrote results/n50_sigma_probe.json")

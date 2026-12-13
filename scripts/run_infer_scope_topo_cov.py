@@ -32,7 +32,7 @@ import run_infer_scope as S
 from run_infer_scope_topo import record, cc_rho
 from run_infer_topo import ba_network, dense_network
 
-OUT = f"{HERE}/out"
+OUT = f"{_ROOT}/results"
 SEEDS = (0, 1, 2)
 RHO = 0.10
 

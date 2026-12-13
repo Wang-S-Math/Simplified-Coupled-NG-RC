@@ -15,6 +15,7 @@ Schemes: Gamma_21 (the manuscript), Gamma = I, symmetric normalised Laplacian.
 # Drivers live in scripts/; the package `scngrc` and the datasets in `data/`
 # live at the repository root, so paths are resolved against it and both
 # directories go on sys.path (the drivers also import each other by name).
+import os
 import os as _os, sys as _sys
 _ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 for _p in (_ROOT, _os.path.dirname(_os.path.abspath(__file__))):
@@ -106,7 +107,7 @@ def run(kind, eps_list, N=7):
         rows.append(dict(kind=kind, eps=eps, r=r, sync=s, lam_t=lam))
         print(f"{kind:9s} eps={eps:5.2f}  r={r:.3f}  sync_err={s:.4f}  "
               f"lambda_perp={lam:+.3f}", flush=True)
-        json.dump(rows, open("out/ps.json", "w"), indent=1)
+        json.dump(rows, open(os.path.join(_ROOT, "results", "ps.json"), "w"), indent=1)
     return rows
 
 

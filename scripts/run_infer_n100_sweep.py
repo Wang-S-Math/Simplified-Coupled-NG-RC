@@ -18,7 +18,7 @@ realisations rather than being a function of N, the sentence in the manuscript
 has to talk about redundancy, not about size.
 
 Usage:  python run_infer_n100_sweep.py <seed> [<seed> ...]
-Writes: out/n100_sweep.json (merged; one entry per seed)
+Writes: results/n100_sweep.json (merged; one entry per seed)
 """
 from __future__ import annotations
 

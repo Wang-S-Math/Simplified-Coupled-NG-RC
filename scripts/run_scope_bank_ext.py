@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """E8s : the Kuramoto scope row under an upward-extended penalty bank.
 
-Diagnostic (out/log_diag_kuro.txt): on the E8k Kuramoto records the
+Diagnostic (results/log_diag_kuro.txt): on the E8k Kuramoto records the
 validation-selected penalty sits at the TOP edge of the shared bank
 (1e-1) on five of the six fits --- the validation curve is still rising
 when the grid runs out, so E8k's horizon (and with it the 0.67--0.74
@@ -55,7 +55,7 @@ import run_infer_scope as S
 import run_infer_scope_final as F
 from run_infer_scope_rep import (kuramoto, lorenz, rossler, one, EPS_CUBIC)
 
-OUT = f"{HERE}/out"
+OUT = f"{_ROOT}/results"
 BANK_EXT = [10.0 ** e for e in np.arange(2, -11.01, -0.5)]   # 1e2 .. 1e-11
 N_ROLL = 2000
 

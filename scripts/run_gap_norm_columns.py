@@ -130,7 +130,7 @@ def main():
               f"  max {r['gram_eig_max_median']:.2e}"
               f"   lambda/eigmax = {r['lam_over_eigmax_median']:.1e}")
     json.dump(res, open(f"{OUT}/gap_norm_columns.json", "w"), indent=1)
-    print("wrote out/gap_norm_columns.json")
+    print("wrote results/gap_norm_columns.json")
 
 
 if __name__ == "__main__":

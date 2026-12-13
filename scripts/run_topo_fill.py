@@ -10,8 +10,8 @@ recomputed.
 
 Outputs
 -------
-out/topo_rossler.json   3 coupling strengths x (acng, z, j, r)
-out/topo_families.json  5 coupling families   x (acng, z, j, r, global)
+results/topo_rossler.json   3 coupling strengths x (acng, z, j, r)
+results/topo_families.json  5 coupling families   x (acng, z, j, r, global)
 """
 from __future__ import annotations
 
@@ -95,7 +95,7 @@ def fit_global(tr, va, te, n_roll=N_ROLL, n_st=N_ST):
 def rossler_fill():
     from run_rossler_ladder2 import EPS, LAMS as RLAMS, N_ROLL as RR, N_STARTS as RS
 
-    old = json.load(open("out/rossler_ladder2.json"))
+    old = json.load(open(os.path.join(_ROOT, "results", "rossler_ladder2.json")))
     out = {}
     for eps in EPS:
         W = core.random_digraph(7, 2, seed=5)
@@ -140,7 +140,7 @@ def rossler_fill():
                   f"VPS={rec[key]['vps']:7.1f} "
                   f"[{rec[key]['q1']:.0f},{rec[key]['q3']:.0f}]", flush=True)
         out[str(eps)] = rec
-        json.dump(out, open("out/topo_rossler.json", "w"), indent=1)
+        json.dump(out, open(os.path.join(_ROOT, "results", "topo_rossler.json"), "w"), indent=1)
     return out
 
 
@@ -170,7 +170,7 @@ def families_fill():
         out[fam] = dict(eps=float(eps), c_rms=c_rms, res=rec)
         print(f"  {fam:10s} eps={eps:.4f}  " + "  ".join(
             f"{k}: VPS={v['vps']:6.1f}" for k, v in rec.items()), flush=True)
-        json.dump(out, open("out/topo_families.json", "w"), indent=1)
+        json.dump(out, open(os.path.join(_ROOT, "results", "topo_families.json"), "w"), indent=1)
     return out
 
 
