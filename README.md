@@ -31,12 +31,13 @@ published code it reproduces.
 │   ├── llzc20.npz          Git limit; it is published as a Release asset:
 │   └── llzc50.npz          https://github.com/Wang-S-Math/Simplified-Coupled-NG-RC/releases/tag/dataset-n100
 │                           or regenerate it with scripts/make_n100.py.
-├── scripts/                one driver per experiment (111 scripts, see below)
+├── scripts/                one driver per experiment (113 scripts, see below)
 ├── results/                JSON / npz dumps the manuscript numbers are read from
 │   └── trainscale/         per-method training-time measurements
-├── figures/                PDF/PNG of every figure produced for the manuscript
-│                           (20 are \includegraphics'd; fig15/16 without `_oos`
-│                            are their in-sample predecessors, kept for history)
+├── figures/                PDF of every figure produced for the manuscript
+│                           (18 are \includegraphics'd by the manuscript; the kept
+│                            extras are earlier variants: fig04/05, fig15/16
+│                            without `_oos`, and fig20_lyap)
 └── legacy/                 English translation of the reference-[40] code,
     │                       at its *fixed* commit (its parent cad0058 is the defect)
     ├── ngrc_lib/           utils / next_gen_rc / validpt / lorenz
@@ -64,11 +65,14 @@ Numbers were produced with CPython 3.13, numpy 2.5.5, scipy 1.18.1,
 matplotlib 3.9.4.  Any recent versions reproduce them; the ridge solves are
 exact (no iterative solver whose tolerance would move the answer).
 
-**Threading note.**  Every experiment except the *training-time* measurements
-runs on multiple threads (BLAS).  The timing runs are pinned to a single thread
-on a 128 GB machine — set `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`
-before any `timing*.py` or `run_*_trainscale.py` driver, otherwise the seconds
-in Table II / Figs. 7–14 will not match.
+**Threading note.**  The ridge solves are exact, but every reported VPS comes
+from a closed-loop rollout of a chaotic system: BLAS threading perturbs only the
+last bits of the assembled readout, which a 3000-step rollout amplifies into a
+horizon shift of tens of steps.  Every dump in `results/` was produced with a
+single-threaded BLAS — set `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1` — and the timing runs use the same
+setting.  Re-running a driver in that environment reproduces its dump bit-for-bit;
+multi-threaded runs give statistically equivalent but not bit-identical horizons.
 
 ---
 
@@ -113,11 +117,11 @@ neighbour pairs) but bites from `M = 2` onward:
 | 2 | **325** | **406** | **81** |
 | 3 | **460** | **703** | **243** |
 
-So CNG-RC, as coded, was a *smaller* library than the one the manuscript's
-Table I describes — an unfair (too weak) baseline.  The paper's headline claim
-(SCNG-RC reaches the complete library's horizon with far fewer features) was
-unaffected, because it does not rest on CNG-RC; but the baseline had to be
-corrected so the comparison is honest.
+So CNG-RC, as coded, built a *smaller* library than the complete local polynomial
+its description specifies — the baseline was not the library it is meant to be.
+The headline result (SCNG-RC reaches the complete library's horizon with far fewer
+features) does not rest on CNG-RC and is unaffected; the baseline was corrected so
+the comparison uses the complete library.
 
 **How to audit this in the git history (the Data-Availability promise):**
 
@@ -188,7 +192,7 @@ pairs) so the CI reflects which oscillators were drawn — it is pure
 post-processing of the `S` matrices that `run_infer.py`, `run_base_best.py`,
 `run_te_fullstate.py` and `run_sindy_infer.py` store.
 
-### 3b. Supplementary checks requested by the reviewer (tab:solvers, tab:ks, training length)
+### 3b. Supplementary checks (tab:solvers, tab:ks, training length)
 
 ```bash
 OMP_NUM_THREADS=1 python scripts/run_solver_compare.py 7            # ridge vs LASSO vs OMP vs elastic-net on one library -> results/solver_compare_n7_*.json
@@ -217,6 +221,8 @@ python scripts/run_rossler.py ; python scripts/run_rossler_ladder2.py   # Rössl
 python scripts/run_kuramoto.py                                          # phase oscillators (ambient cubic)
 python scripts/run_topo_full.py ; python scripts/run_topo_vps.py        # ER / Watts-Strogatz / BA
 python scripts/run_attractor.py                                         # attractor-dimension / Lyapunov checks
+python scripts/run_lyap_model.py          # Lyapunov spectrum of the learned closed-loop map -> results/lyap_model.json
+python scripts/make_fig_lyap_overlay.py   # fig20 overlay (learned vs true spectrum) from lyap_model.json + ks.json
 ```
 
 ### 5. External baselines (PCMCI / TE / LASSO) and timings
@@ -251,14 +257,15 @@ them from `results/`.  The three schematic figures (fig01–03) come from
 | fig08 p2/p3 | `draw_data_figs.py` (`fig_p2p3`) | `results/p2p3_curves.json` (median over 8 starts), `results/p3_unified.json` (the `tab:p2p3` selected λ) |
 | fig06/09/11/13 VPS(N), fig07/10/12/14 time(N) | `draw_data_figs.py` (via `redraw_all.py`, `run_n50_full.py`) | same |
 | fig15/16 `*_oos` | `make_infer_fig_oos.py` | `results/infer*.json` |
-| fig17–20 (validity, Rössler, topology, Lyapunov) | `make_new_figs.py`, `make_fig19_full.py` | `results/*.json` |
+| fig17–19 (validity, Rössler, topology) | `make_new_figs.py`, `make_fig19_full.py` | `results/*.json` |
+| fig20 overlay (learned-map Lyapunov spectrum) | `make_fig_lyap_overlay.py` | `results/lyap_model.json`, `results/ks.json` |
 
 ---
 
 ## Notes on faithfulness
 
-* `scngrc/` is a clean re-implementation written for the reviewer-driven
-  protocol (validation-selected λ, out-of-sample inference); `legacy/` is the
+* `scngrc/` is a clean re-implementation written for the validation-selection
+  protocol (λ chosen on a held-out validation block, out-of-sample inference); `legacy/` is the
   reference-[40] code kept as-is except for the two English-ification passes and
   the CNG-RC fix.  The two are cross-checked to agree on identical feature
   layouts (`core.index_pairs` vs. the legacy assembly).
