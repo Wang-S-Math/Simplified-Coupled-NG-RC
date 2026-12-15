@@ -61,13 +61,13 @@ def fit(X, cc, kind):
     for lam in LAMS:
         wo = [b[lam] for b in bank]
         pv = exp.rollout_multi(wo, vs, va, CAP, cc, iil, jjl, D, K, masks=[kind] * N)
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv: bv, best = v, lam
     wo = [core.solve_from_gram(Gs[i], Bs[i], best) for i in range(N)]
     ts = np.linspace(5, len(te) - CAP - 5, NST).astype(int)
     tt = np.stack([te[s:s + CAP] for s in ts], axis=1)
     pt = exp.rollout_multi(wo, ts, te, CAP, cc, iil, jjl, D, K, masks=[kind] * N)
-    v = exp.vps_multi(pt, tt, 0.5)
+    v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     return dict(kind=kind, F_before=float(np.mean(nfb)), F_after=float(np.mean(nfa)),
                 rank=float(np.mean(ranks)), lam=best,
                 med=float(np.median(v)), q1=float(np.percentile(v, 25)),

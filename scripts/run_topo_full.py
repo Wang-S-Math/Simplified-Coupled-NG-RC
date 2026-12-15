@@ -151,7 +151,7 @@ def fit_nodes(Xtr, cc):
     return wouts, iil, jjl, feats, (t_emb, t_b, t_g, t_s, t_w)
 
 
-def select_lambda(wouts, iil, jjl, cc, va):
+def select_lambda(wouts, iil, jjl, cc, va, scale=None):
     """Closed-loop validation rollout at the reported length; largest lambda wins ties."""
     nv = VAL_ROLL
     vv = np.arange(2 * K + 2, len(va) - nv - 2,
@@ -161,7 +161,7 @@ def select_lambda(wouts, iil, jjl, cc, va):
     for lam in LAMS:
         wo = [w[lam] for w in wouts]
         pv = exp.rollout_multi(wo, vv, va, nv, cc, iil, jjl, D, K)
-        table.append((float(np.mean(exp.vps_multi(pv, tv, 0.5))), lam))
+        table.append((float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=scale))), lam))
         log(f"      lam={lam:.1e} valVPS={table[-1][0]:8.1f}")
     best = max(v for v, _ in table)
     lam = max(l for v, l in table if v >= best - 1e-12)
@@ -187,7 +187,7 @@ def cell(N, topo, res, path):
         f"solve={t_s:.2f} => {t_fit:.2f}s  sweep={t_w:.2f}s "
         f"({time.perf_counter() - t0:.0f}s)")
 
-    lam, valv, curve = select_lambda(wouts, iil, jjl, cc, va)
+    lam, valv, curve = select_lambda(wouts, iil, jjl, cc, va, scale=np.std(tr, axis=0))
     log(f"[{key}] lambda*={lam:.1e} valVPS={valv:.0f} "
         f"({time.perf_counter() - t0:.0f}s)")
     wo = [w[lam] for w in wouts]
@@ -195,7 +195,7 @@ def cell(N, topo, res, path):
     ts = np.linspace(2 * K + 2, len(te) - CAP - 2, N_STARTS).astype(int)
     pt = exp.rollout_multi(wo, ts, te, CAP, cc, iil, jjl, D, K)
     truth = np.stack([te[s:s + CAP] for s in ts], axis=1)
-    vps = exp.vps_multi(pt, truth, 0.5)
+    vps = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))
     hit = int(np.sum(vps >= CAP))
     log(f"[{key}] VPS={[int(x) for x in vps]} mean={vps.mean():.0f} "
         f"med={np.median(vps):.0f} caphits={hit}/{N_STARTS} "

@@ -58,14 +58,14 @@ def case(eps, seed=5, n_starts=12):
         for lam in LAMS:
             pv = exp.rollout_multi([b[lam] for b in bank], vs, va, N_ROLL, cc,
                                    iil, jjl, D, K, masks=[mask] * 7)
-            v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+            v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
             if v > bv:
                 bv, best = v, lam
         ts = np.linspace(2 * K + 2, len(te) - N_ROLL - 2, n_starts).astype(int)
         pt = exp.rollout_multi([b[best] for b in bank], ts, te, N_ROLL, cc, iil,
                                jjl, D, K, masks=[mask] * 7)
         truth = np.stack([te[s:s + N_ROLL] for s in ts], axis=1)
-        v = exp.vps_multi(pt, truth, 0.5)
+        v = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))
         sd = truth.reshape(-1, 21).std(0)
         err = np.sqrt(np.mean(((pt - truth) / sd) ** 2, axis=2))
         res[mask] = dict(lam=best, vps=float(np.mean(v)),

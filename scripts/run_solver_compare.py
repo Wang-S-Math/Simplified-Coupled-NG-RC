@@ -238,21 +238,21 @@ def evaluate(Xtr, Xte, cc, N, mask="scng"):
         the tuning parameter.
         """
         curve = [(g, float(np.mean(exp.vps_multi(
-            rollout(banks[k], vs, va), tv, 0.5)))) for k, g in enumerate(grid)]
+            rollout(banks[k], vs, va), tv, 0.5, scale=np.std(tr, axis=0))))) for k, g in enumerate(grid)]
         k = int(np.argmax([c[1] for c in curve]))
         # Per-start oracle, implemented exactly as run_oracle.py does it for
         # Table~tab:oracle: every start is rolled out on its own, at the grid
         # value that maximises its own horizon (a fresh rollout per start, not
         # a max over the joint multi-start matrix, whose GEMM blocking changes
         # the last digits on a badly-conditioned Gram).
-        mat = np.stack([exp.vps_multi(rollout(banks[j], ts, Xte), tt, 0.5)
+        mat = np.stack([exp.vps_multi(rollout(banks[j], ts, Xte), tt, 0.5, scale=np.std(tr, axis=0))
                         for j in range(len(grid))], axis=0)      # (G, R)
         arg = mat.argmax(axis=0)
         v_ps = np.empty(len(ts))
         for s in range(len(ts)):
             one = np.array([ts[s]])
             v_ps[s] = exp.vps_multi(rollout(banks[int(arg[s])], one, Xte),
-                                    tt[:, s:s + 1], 0.5)[0]
+                                    tt[:, s:s + 1], 0.5, scale=np.std(tr, axis=0))[0]
         vps = mat[k]
         row = dict(g=float(grid[k]), val=curve[k][1],
                    interior=bool(0 < k < len(grid) - 1),

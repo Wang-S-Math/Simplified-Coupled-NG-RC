@@ -96,7 +96,7 @@ def fit_eval(X, cc, kind, lam_grid=LAMS):
         best, bv = None, -1.0
         for lam in lam_grid:
             pv = exp.rollout_global_multi(bank[lam], vs, va, CAP, D, K)
-            v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+            v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
             if v > bv: bv, best = v, lam
         wo = core.solve_from_gram(G, B, best)
         pt = exp.rollout_global_multi(bank[best], ts, te, CAP, D, K)
@@ -113,12 +113,12 @@ def fit_eval(X, cc, kind, lam_grid=LAMS):
         for lam in lam_grid:
             wo = [b[lam] for b in bank]
             pv = exp.rollout_multi(wo, vs, va, CAP, cc, iil, jjl, D, K, masks=[kind] * N)
-            v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+            v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
             if v > bv: bv, best = v, lam
         wo = [core.solve_from_gram(Gs[i], Bs[i], best) for i in range(N)]
         pt = exp.rollout_multi(wo, ts, te, CAP, cc, iil, jjl, D, K, masks=[kind] * N)
         nf = float(np.mean(nfs))
-    v = exp.vps_multi(pt, tt, 0.5)
+    v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     e1 = float(np.sqrt(np.mean((((pt[0] - tt[0])) ** 2))))
     return dict(kind=kind, F=nf, lam=best, med=float(np.median(v)),
                 q1=float(np.percentile(v, 25)), q3=float(np.percentile(v, 75)),

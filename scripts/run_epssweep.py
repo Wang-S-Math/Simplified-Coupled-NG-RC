@@ -84,7 +84,7 @@ def config(X, sub, dt, mask):
         pv = exp.rollout_multi(wo, vv, va, N_ROLL, CC, iil, jjl, D, K,
                                masks=[mask] * N)
         tv = np.stack([va[s:s + N_ROLL] for s in vv], axis=1)
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bestv:
             bestv, best = v, lam
     wo = [w[best] for w in wouts]
@@ -92,7 +92,7 @@ def config(X, sub, dt, mask):
     pt = exp.rollout_multi(wo, ts, te, N_ROLL, CC, iil, jjl, D, K,
                            masks=[mask] * N)
     truth = np.stack([te[s:s + N_ROLL] for s in ts], axis=1)
-    vps = exp.vps_multi(pt, truth, 0.5)
+    vps = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))
     return dict(dt=dt, mask=mask, lam=best, n_tr=n_tr,
                 nfeat=int(np.mean([w.shape[1] for w in wo])),
                 vps=float(np.mean(vps)), vps_med=float(np.median(vps)),

@@ -106,7 +106,7 @@ def evaluate(Xtr, Xte, spec):
         best, bv = None, -1.0
         for lam in LAMS:
             pv = exp.rollout_global_multi(bank[lam], vs, va, N_ROLL, D, K)
-            v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+            v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
             if v > bv:
                 bv, best = v, lam
         t2 = time.perf_counter()
@@ -138,7 +138,7 @@ def evaluate(Xtr, Xte, spec):
             wo = [b[lam] for b in bank]
             pv = exp.rollout_multi(wo, vs, va, N_ROLL, cc, iil, jjl, D, K,
                                    masks=[kind] * N)
-            v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+            v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
             if v > bv:
                 bv, best = v, lam
         t2 = time.perf_counter()
@@ -154,7 +154,7 @@ def evaluate(Xtr, Xte, spec):
                                         / tgt.std(0)) ** 2)))
         e1 /= N
 
-    vps = exp.vps_multi(pt, tt, 0.5)
+    vps = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     return dict(kind=kind, nfeat=nfeat, lam=best, val=bv,
                 vps=float(np.median(vps)), vps_mean=float(np.mean(vps)),
                 q1=float(np.percentile(vps, 25)),

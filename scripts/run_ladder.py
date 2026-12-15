@@ -78,7 +78,7 @@ def run(N, methods=METHODS, n_roll=600, n_starts=20, seed=0, verbose=True):
                 w = bank["all"][lam]
                 vs = np.arange(200, len(va) - 400, 200)
                 pv = exp.rollout_global_multi(w, vs, va, n_roll, d, k)
-                v_val = exp.vps_multi(pv, np.stack([va[s:s + n_roll] for s in vs], axis=1), 0.5)
+                v_val = exp.vps_multi(pv, np.stack([va[s:s + n_roll] for s in vs], axis=1), 0.5, scale=np.std(tr, axis=0))
                 ts = np.linspace(5, len(te) - n_roll - 5, n_starts).astype(int)
                 pt = exp.rollout_global_multi(w, ts, te, n_roll, d, k)
                 truth = np.stack([te[s:s + n_roll] for s in ts], axis=1)
@@ -88,11 +88,11 @@ def run(N, methods=METHODS, n_roll=600, n_starts=20, seed=0, verbose=True):
                 jjl = [bank[i][2] for i in range(N)]
                 vs = np.arange(200, len(va) - 400, 200)
                 pv = exp.rollout_multi(wouts, vs, va, n_roll, cc, iil, jjl, d, k, masks=[mask]*N)
-                v_val = exp.vps_multi(pv, np.stack([va[s:s + n_roll] for s in vs], axis=1), 0.5)
+                v_val = exp.vps_multi(pv, np.stack([va[s:s + n_roll] for s in vs], axis=1), 0.5, scale=np.std(tr, axis=0))
                 ts = np.linspace(5, len(te) - n_roll - 5, n_starts).astype(int)
                 pt = exp.rollout_multi(wouts, ts, te, n_roll, cc, iil, jjl, d, k, masks=[mask]*N)
                 truth = np.stack([te[s:s + n_roll] for s in ts], axis=1)
-            v_te = exp.vps_multi(pt, truth, 0.5)
+            v_te = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))
             rows.append(dict(lam=lam, val=float(np.mean(v_val)),
                              test=float(np.mean(v_te)),
                              test_med=float(np.median(v_te)),

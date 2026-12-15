@@ -75,7 +75,7 @@ def run(eps, seed=5):
             else:
                 pv = exp.rollout_multi([b[lam_] for b in bank], vs, va, N_ROLL,
                                        cc, iil, jjl, D, K, masks=[mask] * 7)
-            v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+            v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
             if v > bv:
                 bv, best = v, lam_
         if mask == "global":
@@ -83,7 +83,7 @@ def run(eps, seed=5):
         else:
             pt = exp.rollout_multi([b[best] for b in bank], ts, te, N_ROLL,
                                    cc, iil, jjl, D, K, masks=[mask] * 7)
-        v = exp.vps_multi(pt, truth, 0.5)
+        v = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))
         rec[mask] = dict(nfeat=nf, lam=best, val=bv, vps=float(np.mean(v)),
                          q1=float(np.percentile(v, 25)), q3=float(np.percentile(v, 75)),
                          lyap=float(np.mean(v) * 0.02 * lam),

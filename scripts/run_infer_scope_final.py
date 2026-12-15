@@ -68,14 +68,14 @@ def fit_score(tr, va, te, cc, mask="scng", d=3, n_roll=600, n_st=N_ST):
     for l in LAMS:
         pv = exp.rollout_multi([b[l] for b in bank], vs, va, n_roll, cc,
                                iil, jjl, d, K, masks=[mask] * len(cc))
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, l
     ts = np.linspace(2 * K + 2, len(te) - n_roll - 3, n_st).astype(int)
     tt = np.stack([te[s + 1:s + 1 + n_roll] for s in ts], axis=1)
     pt = exp.rollout_multi([b[best] for b in bank], ts, te, n_roll, cc,
                            iil, jjl, d, K, masks=[mask] * len(cc))
-    v = exp.vps_multi(pt, tt, 0.5)
+    v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     return dict(vps=float(v.mean()), med=float(np.median(v)), lam=best,
                 nfeat=float(np.mean(nf)),
                 capped=float(np.mean(v >= n_roll - 1)))

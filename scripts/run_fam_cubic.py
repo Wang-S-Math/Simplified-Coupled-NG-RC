@@ -118,13 +118,13 @@ def fit_cubic(tr, va, te, cc, deg, mask):
     for lam in LAMS:
         pv = rollout([b[lam] for b in bank], vs, va, N_ROLL, cc, idxs_list)
         # a diverging rollout yields NaN; those penalties are not candidates
-        v = float(np.nanmean(np.nan_to_num(exp.vps_multi(pv, tv, 0.5), nan=0.0)))
+        v = float(np.nanmean(np.nan_to_num(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0)), nan=0.0)))
         if v > bv:
             bv, best = v, lam
     ts = np.linspace(2 * K + 2, len(te) - N_ROLL - 3, N_ST).astype(int)
     tt = np.stack([te[s + 1:s + 1 + N_ROLL] for s in ts], axis=1)
     pt = rollout([b[best] for b in bank], ts, te, N_ROLL, cc, idxs_list)
-    v = np.nan_to_num(exp.vps_multi(pt, tt, 0.5), nan=0.0)
+    v = np.nan_to_num(exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0)), nan=0.0)
     # teacher-forced one-step error on the training segment (as in fit_score):
     # solve_all returns (F, n_x) already, so no transpose here
     one = 0.0
@@ -152,13 +152,13 @@ def fit_global(tr, va, te):
     best, bv = None, -1.0
     for l in LAMS:
         pv = exp.rollout_global_multi(bank[l], vs, va, N_ROLL, D, K)
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, l
     ts = np.linspace(2 * K + 2, len(te) - N_ROLL - 3, N_ST).astype(int)
     tt = np.stack([te[s + 1:s + 1 + N_ROLL] for s in ts], axis=1)
     pt = exp.rollout_global_multi(bank[best], ts, te, N_ROLL, D, K)
-    v = exp.vps_multi(pt, tt, 0.5)
+    v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     sd = tr[Q0 + 1:, :].std(0)
     one = float(np.sqrt(np.mean(((F[Q0:-1] @ bank[best].T - tr[Q0 + 1:, :]) / sd) ** 2)))
     del F, G, B, bank

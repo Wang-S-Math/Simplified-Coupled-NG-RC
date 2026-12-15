@@ -68,14 +68,14 @@ def eval_ks(X, mask, k, s, cc=CC7, d=D, n_tr=12000, n_va=4000, n_roll=400):
         wo = [w[lam] for w in wouts]
         pv = exp.rollout_multi(wo, vv, va, n_roll, cc, iil, jjl, d, k, masks=[mask] * N)
         tv = np.stack([va[s2:s2 + n_roll] for s2 in vv], axis=1)
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bestv:
             bestv, best = v, lam
     wo = [w[best] for w in wouts]
     ts = np.linspace(2 * k * s + 2, len(te) - n_roll - 2, 20).astype(int)
     pt = exp.rollout_multi(wo, ts, te, n_roll, cc, iil, jjl, d, k, masks=[mask] * N)
     truth = np.stack([te[s2:s2 + n_roll] for s2 in ts], axis=1)
-    vps = exp.vps_multi(pt, truth, 0.5)
+    vps = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))
     return dict(k=k, s=s, mask=mask, vps=float(np.mean(vps)),
                 q1=float(np.percentile(vps, 25)), q3=float(np.percentile(vps, 75)),
                 nfeat=int(np.mean([w.shape[1] for w in wo])), lam=best)

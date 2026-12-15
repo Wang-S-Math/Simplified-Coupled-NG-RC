@@ -126,14 +126,14 @@ def run(k, s, cc, trf, va, te, hist_full, mode):
     best, bv = None, -1.0
     for lam in LAMS:
         pv = call([b[lam] for b in bank], vs, "v")
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(trf, axis=0))))
         if v > bv:
             bv, best = v, lam
     wo = [core.solve_from_gram(Gs[i], Bs[i], best) for i in range(N)]
 
     tt = np.stack([te[z:z + CAP] for z in ts], axis=1)
     pt = call(wo, ts, "t")
-    v = exp.vps_multi(pt, tt, 0.5)
+    v = exp.vps_multi(pt, tt, 0.5, scale=np.std(trf, axis=0))
     return dict(k=k, s=s, mode=mode, lam=best, val=bv, median=float(np.median(v)),
                 q1=float(np.percentile(v, 25)), q3=float(np.percentile(v, 75)),
                 mean=float(v.mean()), nmax=int(v.max()), F=float(np.mean(nf)))

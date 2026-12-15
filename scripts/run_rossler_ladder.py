@@ -57,7 +57,7 @@ def run(eps, net_seed=5):
             for lam_ in pipe.LAMS:
                 pv = exp.rollout_global_multi(bank[lam_], vv, va, nv, D, K)
                 tv = np.stack([va[s:s + nv] for s in vv], axis=1)
-                v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+                v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
                 if v > bestv:
                     bestv, best = v, lam_
             w = bank[best]
@@ -81,7 +81,7 @@ def run(eps, net_seed=5):
                 pv = exp.rollout_multi(wo, vv, va, nv, cc, iil, jjl, D, K,
                                        masks=[mask] * 7)
                 tv = np.stack([va[s:s + nv] for s in vv], axis=1)
-                v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+                v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
                 if v > bestv:
                     bestv, best = v, lam_
             wo = [b[best] for b in bank]
@@ -89,7 +89,7 @@ def run(eps, net_seed=5):
             pt = exp.rollout_multi(wo, ts, te, N_ROLL, cc, iil, jjl, D, K,
                                    masks=[mask] * 7)
         truth = np.stack([te[s:s + N_ROLL] for s in ts], axis=1)
-        v = exp.vps_multi(pt, truth, 0.5)
+        v = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))
         rec[mask] = dict(mask=mask, nfeat=float(nf), vps=float(np.mean(v)),
                          q1=float(np.percentile(v, 25)),
                          q3=float(np.percentile(v, 75)),

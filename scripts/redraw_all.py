@@ -104,7 +104,7 @@ def one_method(N, Xtr, Xte, spec, n_roll):
             res["t_solve"].append(time.perf_counter() - t1)
             pred = exp.rollout_global_multi(w, starts, Xte, n_roll, D, K)
             truth = np.stack([Xte[s + 1:s + 1 + n_roll] for s in starts], axis=1)
-            v = exp.vps_multi(pred, truth, 0.5)
+            v = exp.vps_multi(pred, truth, 0.5, scale=np.std(Xtr, axis=0))
             res["vps"].append(float(np.median(v)))
             res["q1"].append(float(np.percentile(v, 25)))
             res["q3"].append(float(np.percentile(v, 75)))
@@ -131,7 +131,7 @@ def one_method(N, Xtr, Xte, spec, n_roll):
         pred = exp.rollout_multi(wouts, starts, Xte, n_roll, cc, iil, jjl,
                                  D, K, masks=[kind] * N)
         truth = np.stack([Xte[s + 1:s + 1 + n_roll] for s in starts], axis=1)
-        v = exp.vps_multi(pred, truth, 0.5)
+        v = exp.vps_multi(pred, truth, 0.5, scale=np.std(Xtr, axis=0))
         res["vps"].append(float(np.median(v)))
         res["q1"].append(float(np.percentile(v, 25)))
         res["q3"].append(float(np.percentile(v, 75)))

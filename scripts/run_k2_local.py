@@ -57,12 +57,12 @@ def run(N=20, k=2, mask="scng"):
     for lam in LAMS:
         pv = exp.rollout_multi([b[lam] for b in bank], vs, va, N_ROLL, cc,
                                iil, jjl, D, k, masks=[mask] * N)
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(Xtr, axis=0))))
         if v > bv:
             bv, best = v, lam
     pt = exp.rollout_multi([b[best] for b in bank], ts, Xte, N_ROLL, cc,
                            iil, jjl, D, k, masks=[mask] * N)
-    v = exp.vps_multi(pt, tt, 0.5)
+    v = exp.vps_multi(pt, tt, 0.5, scale=np.std(Xtr, axis=0))
     return dict(N=N, k=k, mask=mask, nfeat=float(np.mean(nf)), lam=best,
                 val=float(bv), vps=float(v.mean()),
                 q1=float(np.percentile(v, 25)), q3=float(np.percentile(v, 75)),

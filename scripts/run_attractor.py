@@ -48,14 +48,14 @@ def fit_local(Xf, cc, lam=None):
     return out, iil, jjl
 
 
-def pick_lam(bank, va, cc, iil, jjl, n_roll=300):
+def pick_lam(bank, va, cc, iil, jjl, n_roll=300, scale=None):
     best, bestv = None, -1
     vv = np.arange(2 * K + 2, len(va) - n_roll - 2, max(1, (len(va) - n_roll) // 6))
     for lam in LAMS:
         wo = [b[lam] for b in bank]
         pv = exp.rollout_multi(wo, vv, va, n_roll, cc, iil, jjl, D, K)
         tv = np.stack([va[s:s + n_roll] for s in vv], axis=1)
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=scale)))
         if v > bestv:
             bestv, best = v, lam
     return best, bestv
@@ -106,7 +106,7 @@ def main():
     for sig in (0.0, 0.01, 0.05):
         Xf = tr + rng.normal(0, 1, tr.shape) * tr.std(0) * sig
         bank, iil, jjl = fit_local(Xf, cc)
-        lam, val = pick_lam(bank, va, cc, iil, jjl)
+        lam, val = pick_lam(bank, va, cc, iil, jjl, scale=np.std(tr, axis=0))
         wo = [b[lam] for b in bank]
         starts = np.linspace(2 * K + 2, len(Xte) - T_LONG - 2, 10).astype(int)
         pred = exp.rollout_multi(wo, starts, Xte, T_LONG, cc, iil, jjl, D, K)

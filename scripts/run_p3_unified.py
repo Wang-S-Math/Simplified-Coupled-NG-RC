@@ -142,13 +142,13 @@ def run(N=7, deg=2, mask="scng"):
     for lam in LAMS:
         wo = [b[lam] for b in bank]
         pv = rollout(wo, vs, va, N_ROLL, cc, idxs_list)
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, lam
     ts = np.linspace(2 * K + 2, len(te) - N_ROLL - 3, N_ST).astype(int)
     tt = np.stack([te[s + 1:s + 1 + N_ROLL] for s in ts], axis=1)
     pt = rollout([b[best] for b in bank], ts, te, N_ROLL, cc, idxs_list)
-    v = exp.vps_multi(pt, tt, 0.5)
+    v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     sd = tt.reshape(-1, tt.shape[-1]).std(0)
     err = np.sqrt(np.mean(((pt - tt) / sd) ** 2, axis=2)).mean(1)
     return dict(N=N, deg=deg, mask=mask, nfeat=int(np.mean(nf)), lam=best,

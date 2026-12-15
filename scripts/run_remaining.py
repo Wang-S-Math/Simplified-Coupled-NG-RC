@@ -94,14 +94,14 @@ def pipe_eval(tr, va, te, cc, mask, n_roll=600, n_st=20):
     for lam in LAMS:
         pv = exp.rollout_multi([b[lam] for b in bank], vs, va, n_roll, cc,
                                iil, jjl, D, k, masks=[mask] * len(cc))
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, lam
     ts = np.linspace(2 * k + 2, len(te) - n_roll - 3, n_st).astype(int)
     tt = np.stack([te[s + 1:s + 1 + n_roll] for s in ts], axis=1)
     pt = exp.rollout_multi([b[best] for b in bank], ts, te, n_roll, cc,
                            iil, jjl, D, k, masks=[mask] * len(cc))
-    v = exp.vps_multi(pt, tt, 0.5)
+    v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     sd = tt.reshape(-1, tt.shape[-1]).std(0)
     e = np.sqrt(np.mean(((pt - tt) / sd) ** 2, axis=2))
     n5 = float(np.median(e[:250]))

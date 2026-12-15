@@ -53,13 +53,13 @@ def global_fit_score(tr, va, te):
     best, bv = None, -1.0
     for l in LAMS:
         pv = exp.rollout_global_multi(bank[l], vs, va, N_ROLL, D, K)
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, l
     ts = np.linspace(2 * K + 2, len(te) - N_ROLL - 3, N_ST).astype(int)
     tt = np.stack([te[s + 1:s + 1 + N_ROLL] for s in ts], axis=1)
     pt = exp.rollout_global_multi(bank[best], ts, te, N_ROLL, D, K)
-    v = exp.vps_multi(pt, tt, 0.5)
+    v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     w = bank[best].T
     sd = tr[Q0 + 1:, :].std(0)
     one = float(np.sqrt(np.mean(((F[Q0:-1] @ w - tr[Q0 + 1:, :]) / sd) ** 2)))

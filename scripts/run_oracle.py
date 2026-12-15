@@ -103,18 +103,18 @@ def sweep(Xtr, Xte, spec):
     for lam in LAMS:
         w = solve(lam)
         pv = rollout(w, vs, va)
-        val_scores[lam] = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        val_scores[lam] = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
     lam_val = max(LAMS, key=lambda l: val_scores[l])
-    v_val = exp.vps_multi(rollout(solve(lam_val), ts, Xte), tt, 0.5)
+    v_val = exp.vps_multi(rollout(solve(lam_val), ts, Xte), tt, 0.5, scale=np.std(tr, axis=0))
 
     # --- test-block VPS at every lambda (for the two oracle policies) -----
     M = np.empty((len(LAMS), N_ST))
     for a, lam in enumerate(LAMS):
         w = solve(lam)
-        M[a] = exp.vps_multi(rollout(w, ts, Xte), tt, 0.5)
+        M[a] = exp.vps_multi(rollout(w, ts, Xte), tt, 0.5, scale=np.std(tr, axis=0))
 
     lam_glob = LAMS[int(np.argmax(np.median(M, axis=1)))]
-    v_glob = exp.vps_multi(rollout(solve(lam_glob), ts, Xte), tt, 0.5)
+    v_glob = exp.vps_multi(rollout(solve(lam_glob), ts, Xte), tt, 0.5, scale=np.std(tr, axis=0))
 
     # per-start oracle: roll each start at its own best lambda, re-solved
     v_ps = np.empty(N_ST)
@@ -123,7 +123,7 @@ def sweep(Xtr, Xte, spec):
         w = solve(LAMS[int(arg[s])])
         one = np.array([ts[s]])
         pred = rollout(w, one, Xte)
-        v_ps[s] = exp.vps_multi(pred, tt[:, s:s + 1], 0.5)[0]
+        v_ps[s] = exp.vps_multi(pred, tt[:, s:s + 1], 0.5, scale=np.std(tr, axis=0))[0]
 
     return dict(lam_val=float(lam_val), lam_glob=float(lam_glob),
                 v_val=v_val, v_glob=v_glob, v_ps=v_ps,

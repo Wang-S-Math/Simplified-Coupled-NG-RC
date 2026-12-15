@@ -114,13 +114,13 @@ def fit_ing_cubic(tr, va, te, N, cap):
     best, bv = None, -1.0
     for lam in LAMS:
         pv = rollout_ing(bank, lam, vs, va, cap, N)
-        v = float(np.nanmean(np.nan_to_num(exp.vps_multi(pv, tv, 0.5), nan=0.0)))
+        v = float(np.nanmean(np.nan_to_num(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0)), nan=0.0)))
         if v > bv:
             bv, best = v, lam
     ts = np.linspace(2 * K + 2, len(te) - cap - 3, N_ST).astype(int)
     tt = np.stack([te[s + 1:s + 1 + cap] for s in ts], axis=1)
     pt = rollout_ing(bank, best, ts, te, cap, N)
-    v = np.nan_to_num(exp.vps_multi(pt, tt, 0.5), nan=0.0)
+    v = np.nan_to_num(exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0)), nan=0.0)
     one = 0.0
     for i in range(N):
         F = ing_design(tr_l[:, i * D * K:(i + 1) * D * K])
@@ -208,14 +208,14 @@ def fit_global_cubic(tr, va, te, cap):
     best, bv = None, -1.0
     for lam in LAMS:
         pv = rollout_global_cubic(bank[lam], vs, va, cap)
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, lam
         print(f"    lam={lam:.0e} val VPS={v:7.1f}", flush=True)
     ts = np.linspace(2 * K + 2, len(te) - cap - 3, N_ST).astype(int)
     tt = np.stack([te[s + 1:s + 1 + cap] for s in ts], axis=1)
     pt = rollout_global_cubic(bank[best], ts, te, cap)
-    v = exp.vps_multi(pt, tt, 0.5)
+    v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     sd = tr[Q0 + 1:, :].std(0)
     one = float(np.sqrt(np.mean(((F[Q0:-1] @ bank[best].T - Y) / sd) ** 2)))
     del F, bank

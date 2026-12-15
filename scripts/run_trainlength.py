@@ -67,10 +67,10 @@ for n_train in NS:
         banks.append(bk)
     t_fit = time.perf_counter() - t0
 
-    curve = [float(np.mean(exp.vps_multi(rollout(b, vs, va), tv, 0.5)))
+    curve = [float(np.mean(exp.vps_multi(rollout(b, vs, va), tv, 0.5, scale=np.std(tr, axis=0))))
              for b in banks]
     k = int(np.argmax(curve))
-    vps = exp.vps_multi(rollout(banks[k], ts, Xte), tt, 0.5)
+    vps = exp.vps_multi(rollout(banks[k], ts, Xte), tt, 0.5, scale=np.std(tr, axis=0))
     res[str(n_train)] = dict(lam=LAMS[k], val=curve[k],
                              vps=float(np.median(vps)),
                              q1=float(np.percentile(vps, 25)),

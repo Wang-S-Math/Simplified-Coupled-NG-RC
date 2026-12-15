@@ -88,14 +88,14 @@ def vps_for(Winf, Xtr, Xte, N, tag):
         wo = [w[lam] for w in wouts]
         pv = exp.rollout_multi(wo, vv, va, nv, cc, iil, jjl, D, K)
         tv = np.stack([va[s:s + nv] for s in vv], axis=1)
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bestv:
             bestv, best = v, lam
     wo = [w[best] for w in wouts]
     ts = np.linspace(2 * K + 2, len(Xte) - N_ROLL - 2, N_STARTS).astype(int)
     pt = exp.rollout_multi(wo, ts, Xte, N_ROLL, cc, iil, jjl, D, K)
     truth = np.stack([Xte[s:s + N_ROLL] for s in ts], axis=1)
-    v = exp.vps_multi(pt, truth, 0.5)
+    v = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))
     med, q1, q3 = (float(np.median(v)), float(np.percentile(v, 25)),
                    float(np.percentile(v, 75)))
     print(f"  {tag:38s} lam={best:.0e} VPS={med:6.1f} [{q1:.0f},{q3:.0f}]",

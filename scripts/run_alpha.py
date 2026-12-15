@@ -49,14 +49,14 @@ def fit_score(tr, va, te, cc, mask, lam=None):
     for l in (LAMS if lam is None else [lam]):
         pv = exp.rollout_multi([b[l] for b in bank], vs, va, N_ROLL, cc,
                                iil, jjl, D, K, masks=[mask] * len(cc))
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, l
     ts = np.linspace(2 * K + 2, len(te) - N_ROLL - 3, N_ST).astype(int)
     tt = np.stack([te[s + 1:s + 1 + N_ROLL] for s in ts], axis=1)
     pt = exp.rollout_multi([b[best] for b in bank], ts, te, N_ROLL, cc,
                            iil, jjl, D, K, masks=[mask] * len(cc))
-    v = exp.vps_multi(pt, tt, 0.5)
+    v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     sd = tt.reshape(-1, tt.shape[-1]).std(0)
     e = np.sqrt(np.mean(((pt - tt) / sd) ** 2, axis=2))
     # one-step (teacher-forced) error on the validation segment

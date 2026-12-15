@@ -73,13 +73,13 @@ def fit_global(tr, va, te, n_roll=N_ROLL, n_st=N_ST):
     best, bv = None, -1.0
     for lam in LAMS:
         pv = exp.rollout_global_multi(bank[lam], vs, va, n_roll, D, K)
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, lam
     ts = np.linspace(2 * K + 2, len(te) - n_roll - 3, n_st).astype(int)
     tt = np.stack([te[s + 1:s + 1 + n_roll] for s in ts], axis=1)
     pt = exp.rollout_global_multi(bank[best], ts, te, n_roll, D, K)
-    v = exp.vps_multi(pt, tt, 0.5)
+    v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     pr = F[Q0:-1] @ bank[best].T
     tgt = tr[Q0 + 1:, :]
     one = float(np.sqrt(np.mean(((pr - tgt) / tgt.std(0)) ** 2)))
@@ -126,12 +126,12 @@ def rossler_fill():
             for lam in RLAMS:
                 pv = exp.rollout_multi([b[lam] for b in bank], vs, va, RR, c,
                                        iil, jjl, D, K, masks=["scng"] * 7)
-                v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+                v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
                 if v > bv:
                     bv, best = v, lam
             pt = exp.rollout_multi([b[best] for b in bank], ts, te, RR, c,
                                    iil, jjl, D, K, masks=["scng"] * 7)
-            v = exp.vps_multi(pt, truth, 0.5)
+            v = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))
             rec[key] = dict(nfeat=nf, lam=best, val=bv, vps=float(np.mean(v)),
                             q1=float(np.percentile(v, 25)),
                             q3=float(np.percentile(v, 75)),

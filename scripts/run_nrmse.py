@@ -69,7 +69,7 @@ def nrmse_curves(Xtr, Xte, masks, n_tr=8000, n_va=1200, n_roll=N_ROLL,
         for lam in LAMS:
             pv = exp.rollout_multi([b[lam] for b in bank], vs, va, n_roll, cc,
                                    iil, jjl, D, K, masks=[mask] * 7)
-            v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+            v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
             if v > bv:
                 bv, best = v, lam
         ts = np.linspace(2 * K + 2, len(te) - n_roll - 3, n_starts).astype(int)
@@ -83,7 +83,7 @@ def nrmse_curves(Xtr, Xte, masks, n_tr=8000, n_va=1200, n_roll=N_ROLL,
         lo = np.percentile(e_all, 25, axis=1)
         hi = np.percentile(e_all, 75, axis=1)
         out[mask] = dict(err=err.tolist(), lo=lo.tolist(), hi=hi.tolist(),
-                         vps=float(np.mean(exp.vps_multi(pt, truth, 0.5))),
+                         vps=float(np.mean(exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0)))),
                          lam=best, nfeat=int(np.mean([b[LAMS[0]].shape[1] for b in bank])))
     return out
 

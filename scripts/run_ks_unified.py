@@ -54,14 +54,14 @@ def run(k, s, W, tr, te, cc):
     for lam in LAMS:
         wo = [b[lam] for b in bank]
         pv = exp.rollout_multi(wo, vs, va, CAP, cc, iil, jjl, D, k, masks=["scng"] * N)
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(trf, axis=0))))
         if v > bv:
             bv, best = v, lam
     wo = [core.solve_from_gram(Gs[i], Bs[i], best) for i in range(N)]
     ts = np.linspace(5, len(te) - CAP - 5, N_ST).astype(int)
     tt = np.stack([te[z:z + CAP] for z in ts], axis=1)
     pt = exp.rollout_multi(wo, ts, te, CAP, cc, iil, jjl, D, k, masks=["scng"] * N)
-    v = exp.vps_multi(pt, tt, 0.5)
+    v = exp.vps_multi(pt, tt, 0.5, scale=np.std(trf, axis=0))
     return dict(k=k, s=s, lam=best, median=float(np.median(v)),
                 q1=float(np.percentile(v, 25)), q3=float(np.percentile(v, 75)),
                 mean=float(v.mean()), nmax=int(v.max()), F=float(np.mean(nf)))

@@ -74,13 +74,13 @@ def run(N=20, k=3):
     tv = np.stack([va[s + 1:s + 1 + N_ROLL] for s in vs], axis=1)
     for lam in LAMS:
         pv = exp.rollout_global_multi(Ws[lam].T, vs, va, N_ROLL, D, k)
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, lam
     ts = np.linspace(2 * k + 2, len(Xte) - N_ROLL - 3, N_ST).astype(int)
     tt = np.stack([Xte[s + 1:s + 1 + N_ROLL] for s in ts], axis=1)
     pt = exp.rollout_global_multi(Ws[best].T, ts, Xte, N_ROLL, D, k)
-    v = exp.vps_multi(pt, tt, 0.5)
+    v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     return dict(N=N, k=k, F=int(L + len(ii) + 1), lam=best, val=float(bv),
                 vps=float(v.mean()), q1=float(np.percentile(v, 25)),
                 q3=float(np.percentile(v, 75)),

@@ -96,7 +96,7 @@ def fit_eval(Xtr, Xte, cc, kind="scng"):
         wo = [b[lam] for b in bank]
         pv = exp.rollout_multi(wo, vs, va, N_ROLL, cc, iil, jjl, D, K,
                                masks=[kind] * N)
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, lam
     wo = [core.solve_from_gram(Gs[i], Bs[i], best) for i in range(N)]
@@ -104,7 +104,7 @@ def fit_eval(Xtr, Xte, cc, kind="scng"):
     pt = exp.rollout_multi(wo, ts, Xte, N_ROLL, cc, iil, jjl, D, K,
                            masks=[kind] * N)
     tt = np.stack([Xte[s:s + N_ROLL] for s in ts], axis=1)
-    vps = exp.vps_multi(pt, tt, 0.5)
+    vps = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
 
     # ---- readout diagnostics ------------------------------------------------
     # Column layout of core.design: (1+M)*Ls linear columns, then the retained
