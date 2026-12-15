@@ -119,7 +119,7 @@ def row(tag, W, X, d, axis, n_roll, extra=None, phase_r=None):
     cov = float((pred & lab).sum() / max(1, lab.sum()))
     cov_cc = [list(np.nonzero(pred[i])[0]) for i in range(N_)]
     # zero-in-degree rows would make a node unrepresentable; give it its own
-    # history only, which is what an honest empty row means
+    # history only, which is what an empty predicted row means in practice
     cov_cc = [c if c else [] for c in cov_cc]
 
     va_end = min(len(X) - n_roll - 2000, 10000 + max(3000, n_roll + 1000))

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Was lambda chosen honestly, and what would cheating have bought?
+"""How much does validation-selected lambda lose against a test-block oracle?
 
 For every method the manuscript reports, this script keeps the test-block VPS
 of *every* lambda in the grid (20 starting points each) and then compares three
@@ -10,7 +10,7 @@ ways of using the grid:
   oracle-glob  a single lambda that maximises the *test-block median* (a global
                oracle that peeks at the test block);
   oracle-ps    for each test start, the lambda with the highest VPS for that
-               start --- a per-start oracle, an upper bound no honest protocol
+               start --- a per-start oracle, an upper bound no leakage-free protocol
                can reach.
 
 All three columns roll the *re-solved* weights out (core.solve_from_gram), the

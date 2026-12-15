@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Item 4 : evidence for the ill-conditioning claim at large in-degree.
+"""Evidence for the ill-conditioning claim at large in-degree.
 
 The manuscript attributes the instability of CNG-RC at N=50 to
 "ill-conditioning / overfitting" without evidence.  We measure the condition

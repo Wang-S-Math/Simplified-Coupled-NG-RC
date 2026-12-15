@@ -2,7 +2,7 @@
 """E9d : how the horizon depends on the NUMBER of training samples.
 
 The robustness section varies the training WINDOW (which part of the record)
-and the network realisation; a reviewer can ask the complementary question:
+and the network realisation; the complementary question is:
 how does the method degrade when the training record is merely SHORTER?
 Run the main protocol of tab:ablation on N=7 SCNG-RC with the fit block cut
 to n_train in {2000, 5000, 10000} (the stored value), validation and test

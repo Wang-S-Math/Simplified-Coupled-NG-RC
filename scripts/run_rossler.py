@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Item 1 : Rössler network at small coupling (the network diverges for eps>=0.1
+"""Rössler network at small coupling (the network diverges for eps>=0.1
 because the z component is unbounded once x>c; keep eps small)."""
 
 # --- repository layout -------------------------------------------------------

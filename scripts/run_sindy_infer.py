@@ -3,7 +3,7 @@
 
 Why
 ---
-Reviewer 3 named SINDy explicitly ("PCMCI, transfer entropy, SINDy/LASSO").
+SINDy is the standard sparse baseline for this task.
 Table XV so far has PCMCI, transfer entropy and LASSO-Granger; the OMP row of
 Table VI is a READOUT SOLVER on the prediction task and is not a substitute.
 This script runs the real thing: sparse identification of the node dynamics

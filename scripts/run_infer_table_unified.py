@@ -6,7 +6,7 @@ from the main comparison tables (validation starts linspace(2K+2, ...) and test
 starts linspace(2K+2, ...) instead of the main arange(200, ..., 200) /
 linspace(5, ..., 5)), and its lambda grid began at 1e-2 instead of 1e-1.  The
 ground-truth row therefore printed 347 steps where Table III/IV print 371.5 for
-the same model on the same data, which is what a reviewer will notice first.
+the same model on the same data -- the first inconsistency to resolve.
 
 This script re-runs every candidate graph of the inference table through
 exactly the estimator of run_ablation_unified.evaluate():

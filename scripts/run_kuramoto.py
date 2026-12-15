@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Kuramoto control at N = 7, as requested by Reviewer 1.
+"""Kuramoto control at N = 7.
 
     theta_i' = omega_i + eps * sum_j W_ij sin(theta_j - theta_i)
 
 Integrated with RK4 at dt = 1e-3, stored every 50 steps (dt_eff = 0.05, the
-sampling the reviewer proposed) and every 20 steps (dt_eff = 0.02, the sampling
+sampling at a coarser stride) and every 20 steps (dt_eff = 0.02, the sampling
 used for the Lorenz networks).
 
 The predicted state of each node is (sin theta_i, cos theta_i), d = 2: in these

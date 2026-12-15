@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Item 3: does the inference criterion survive on non-random topologies?
+"""Does the inference criterion survive on non-random topologies?
 
 Barabasi-Albert (m = 2, hubs) and a dense network (M = N-1), same data
 volume, same out-of-sample criterion, ROC-AUC and best-F1 reported.

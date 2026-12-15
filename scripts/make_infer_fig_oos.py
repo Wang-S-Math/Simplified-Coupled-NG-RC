@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Gap 1 / W-2: inference panels drawn from the *out-of-sample* score.
+"""Inference panels drawn from the *out-of-sample* score.
 
 FIG 19 and FIG 20 as they stand are drawn from the in-sample g_ij, which is
 the optimistic statistic identified as a defect in Sec. IV.H point (i); their
 captions say so explicitly ("computed in sample ... so that the panels
-reproduce Tables XIII/XIV").  TABLE XII already carries the honest rule, but
+reproduce Tables XIII/XIV").  TABLE XII already carries the out-of-sample rule, but
 the figure still shows the leaked one, so a reader who looks at the figure
 sees the optimistic edge sets.
 
@@ -12,9 +12,9 @@ This script produces *alternative* panels from the out-of-sample score stored
 in results/infer.json (key "G_out"), classifying with
 
   (a) the same absolute threshold that TABLE XII's FPR<=5% row uses, and
-  (b) the row-maximum rule applied to the honest score,
+  (b) the row-maximum rule applied to the out-of-sample score,
 
-so that a replacement figure would agree with the honest rows of TABLE XII
+so that a replacement figure would agree with the out-of-sample rows of TABLE XII
 rather than with Tables XIII/XIV.  Nothing is overwritten: the files are
 written as fig15_infer_N7_oos.* / fig16_infer_N10_oos.* in figures/.
 
@@ -86,13 +86,13 @@ def main():
         fig, axes = plt_subplots(1, 4, figsize=(6.9, 2.45))
         panel(axes[0], Wm, truth, np.zeros_like(truth), np.zeros_like(truth),
               r"(a) ground truth $W_{%d}$ (%d edges)" % (N, int(truth.sum())))
-        # (b) honest score, calibrated absolute threshold (TABLE XII row)
+        # (b) out-of-sample score, calibrated absolute threshold (TABLE XII row)
         tp, fp, fn, f1 = classify_abs(G_out, Wm, rho_abs)
         panel(axes[1], Wm, tp, fp, fn,
               rf"(b) out of sample, $\theta={rho_abs:.4f}$" "\n"
               rf"$F_1={f1:.2f}$",
               show_y=True)
-        # (c) honest score, row-maximum rule at rho = 0.10
+        # (c) out-of-sample score, row-maximum rule at rho = 0.10
         tp, fp, fn, f1 = classify(G_out, Wm, rho=0.10)
         panel(axes[2], Wm, tp, fp, fn,
               rf"(c) out of sample, row max" "\n"

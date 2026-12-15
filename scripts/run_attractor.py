@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""E11 : attractor-level validation of the closed loop (Reviewer 3).
+"""E11 : attractor-level validation of the closed loop.
 
 The manuscript reports only VPS.  Here the loop is closed for 3000 steps
 (60 time units, ~60 Lyapunov times) and we ask whether the surrogate

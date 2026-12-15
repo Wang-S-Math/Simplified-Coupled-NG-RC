@@ -3,7 +3,7 @@
 
 Table X and Fig. 17 currently hold three families: a fixed-in-degree random
 directed graph (written "random, M = 2"), a Barabasi-Albert graph and a dense
-random graph.  A reviewer can object that the first is not Erdos-Renyi (its
+random graph.  Note that the first is not Erdos-Renyi (its
 degree is fixed by construction, so it cannot show what a *fluctuating* but
 bounded mean degree does) and that no small-world lattice is represented,
 which is the classical counterexample to "random is fine".

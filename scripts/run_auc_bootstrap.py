@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """E9e : bootstrap 95% CIs on the tab:basecomp AUCs (and the SINDy row).
 
-The reviewer notes that a single AUC over 42 (N=7) or 90 (N=10) ordered pairs
+A single AUC over 42 (N=7) or 90 (N=10) ordered pairs
 carries sampling uncertainty.  We bootstrap the NODES: resample N nodes with
 replacement, rebuild the ordered-pair scores/labels from the stored score
 matrices, recompute the AUC, repeat 1000x.  Resampling whole nodes (not lone

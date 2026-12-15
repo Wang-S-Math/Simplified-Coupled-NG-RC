@@ -2,7 +2,7 @@
 """Gap 4: does every conclusion survive a *different network realisation*?
 
 Every headline number in the manuscript comes from one adjacency matrix per
-size (the deposited W_7, W_10, W_20, W_50).  A reviewer can therefore ask
+size (the deposited W_7, W_10, W_20, W_50).  It is therefore worth asking
 whether the tier ordering T0 << T1 ~ T2 ~ T3 and the "topology matters, library
 does not" statement are properties of the method or properties of those four
 particular graphs.

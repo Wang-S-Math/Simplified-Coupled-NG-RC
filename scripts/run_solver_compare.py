@@ -3,8 +3,8 @@
 
 Why
 ---
-Answers the reviewer comment "the readout is never compared against a sparse
-solver" with a measurement instead of a scope statement.
+Compares the ridge readout against sparse solvers with a measurement
+instead of a scope statement.
 
 Protocol -- identical to run_ablation_unified.py, SCNG-RC column of Table
 tab:ablation, so the ridge row must reproduce that row (F=222.1,

@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""E8t : best-effort sweep of the three external baselines of point (iii).
+"""E8t : best-effort sweep of the three external topology baselines.
 
-Question this answers: is the Table XV comparison a straw man?  Every baseline is
+Question this answers: is the Table XV comparison fair to the baselines?  Every baseline is
 re-scored under a small grid of legitimate settings (significance level, predictor
 lags, embedding width, estimator k, penalty grid, block-score norm).  The DEFAULT
 variant of each reproduces the stored number bit for bit; the BEST AUC per method
-per size is what a reviewer could legitimately demand.  No resimulation: the same
+per size is the best any legitimate setting of that baseline achieves.  No resimulation: the same
 records from exp.load_repo, same labels, same AUC function.
 """
 

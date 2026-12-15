@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Clean re-implementation of the SCNG-RC pipeline (reviewer-driven protocol).
+"""Clean re-implementation of the SCNG-RC pipeline (validation-selection protocol).
 
 Conventions (identical to ref.40 / commit 603a9b8):
   sampling step 1 == dt_eff, delay k, the feature vector of node i is the

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Gap 1 / W-2 (heavy half): recompute the inference tables honestly.
+"""Gap 1 (heavy half): recompute the inference tables out of sample.
 
-What run_infer_table.py already produced (results/infer_table.json) is the honest
+What run_infer_table.py already produced (results/infer_table.json) is the out-of-sample
 counterpart of TABLES XIII/XIV: same estimator, same protocol as TABLE IV
 (fit 10 000, lambda on validation rollouts as long as the horizon, median over
 20 test starts, 600-step cap), for the in-sample row-maximum rules of the two
@@ -9,7 +9,7 @@ tables and for the two calibrated out-of-sample rules.
 
 TABLES XIII/XIV themselves, however, still report the *released script*:
 lambda selected on the test block, which is why they print 446 and 353 where
-the honest protocol prints 347 and 336.  Whether to swap them is an author
+the out-of-sample protocol prints 347 and 336.  Whether to swap them is an author
 decision -- it moves FIG 19/20's captions with it -- so this script only
 formats the comparison so the decision can be made from one block of numbers.
 

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""E13 : full Lyapunov spectrum of the LEARNED closed-loop map (Reviewer 3 follow-up).
+"""E13 : full Lyapunov spectrum of the LEARNED closed-loop map.
 
 Benettin QR on the window map of the fitted SCNG-RC closed loop:
     state S = [h_t, h_{t-1}, h_{t-2}] in R^{63}  (k=3 lags of the 21-dim network)

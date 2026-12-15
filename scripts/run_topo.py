@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Item 2 : heterogeneous topologies and the degree dependence of the cost.
+"""Heterogeneous topologies and the degree dependence of the fit cost.
 
-Two questions from Reviewer 3:
+Two questions:
   (a) does the method work on other topologies (ER / scale-free)?
   (b) is the O(N) claim really "O(N) at bounded degree"?  We measure the fit
       time at fixed mean in-degree and at in-degree proportional to N.

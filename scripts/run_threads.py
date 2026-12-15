@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Item 5: does the reported speed-up depend on BLAS threading?
+"""Does the reported speed-up depend on BLAS threading?
 
 Runs the SCNG-RC training at N = 20 in subprocesses pinned to 1, 4 and 16
 threads and reports the three stages separately.

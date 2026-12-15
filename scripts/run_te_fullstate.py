@@ -2,12 +2,12 @@
 """E9b : transfer entropy WITHOUT the y-component restriction.
 
 The stored TE row of tab:basecomp scores j -> i on (y_j -> y_i), while PCMCI
-uses all three components.  A reviewer can ask why.  This control recomputes
+uses all three components.  This asymmetry deserves a control.  The script recomputes
 the TE matrix with the FULL state: for every ordered pair the score is the
 MAXIMUM KSG transfer entropy over the nine component pairs x_j^a -> x_i^b
 (k=4, lag 1, whole training block -- every other choice as stored).  If the
 full-state score is no better, the caption's restriction to the directly
-driven y channel is defended by measurement, not by preference.
+driven y channel is supported by measurement, not by preference.
 
 Writes results/te_fullstate.json.  Single-threaded like the stored timing.
 """

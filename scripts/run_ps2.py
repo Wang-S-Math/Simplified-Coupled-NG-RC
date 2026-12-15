@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Item 1: can this network be driven into (partial) synchronisation at all?
+"""Can this network be driven into (partial) synchronisation at all?
 
 Two fixes relative to the first attempt:
   * the order parameter is averaged over NODES first and only then over time

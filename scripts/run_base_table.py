@@ -4,7 +4,7 @@
 Pure post-processing of the score matrices already stored by run_baselines.py and
 run_infer.py -- no re-simulation.  For every method and size it reports
   * the ROC-AUC over the N(N-1) ordered pairs (the number the text quotes),
-  * the operating point of point (iv): the highest threshold whose false-positive
+  * the operating point: the highest threshold whose false-positive
     rate is at most 5%, and the edges covered / true edges missed there,
   * the wall-clock seconds the screening took in that same run.
 The operating-point rule is stated in the table caption; it is the rule the
@@ -44,7 +44,7 @@ def operating_point(S, W, alpha=0.05):
     n_neg, n_pos = int((~y).sum()), int(y.sum())
     allow = int(np.floor(alpha * n_neg))
     # lower the threshold from the top; keep the LARGEST admitted set that still
-    # respects the false-positive budget (this is the rule of point (iv): the
+    # respects the false-positive budget (this is the rule stated in the table caption:
     # threshold is the most permissive one the budget allows, theta = 0.0058 and
     # -0.0115 in the manuscript)
     order = np.argsort(-s, kind="mergesort")

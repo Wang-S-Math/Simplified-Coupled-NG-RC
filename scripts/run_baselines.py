@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Item 3 : three external baselines for the connectivity inference.
+"""Three external baselines for the connectivity inference.
 
   * LASSO-Granger  (Arnold et al. 2007): L1-regularised one-step regression,
     score = L1 mass of the candidate's coefficient block (same 3-lag library,
