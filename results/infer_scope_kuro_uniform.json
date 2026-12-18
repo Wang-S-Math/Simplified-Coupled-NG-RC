@@ -1,0 +1,47 @@
+[
+ {
+  "case": "kuramoto_uniform",
+  "axis": "oscillator",
+  "seed": 0,
+  "auc": 0.7295918367346939,
+  "cov_at_zero": 0.7857142857142857,
+  "r": 0.4163258517889297,
+  "vps_true": 218.55,
+  "vps_all": 95.5,
+  "cap_true": 0.0,
+  "cap_all": 0.0,
+  "ratio": 0.4369709448638755,
+  "kind": "kuramoto",
+  "r_phase": 0.3763305998037986
+ },
+ {
+  "case": "kuramoto_uniform",
+  "axis": "oscillator",
+  "seed": 1,
+  "auc": 0.7729591836734694,
+  "cov_at_zero": 0.7857142857142857,
+  "r": 0.4573926841586799,
+  "vps_true": 238.15,
+  "vps_all": 92.15,
+  "cap_true": 0.0,
+  "cap_all": 0.0,
+  "ratio": 0.3869410035691791,
+  "kind": "kuramoto",
+  "r_phase": 0.3811841060681543
+ },
+ {
+  "case": "kuramoto_uniform",
+  "axis": "oscillator",
+  "seed": 2,
+  "auc": 0.7117346938775511,
+  "cov_at_zero": 0.7142857142857143,
+  "r": 0.4059694676841503,
+  "vps_true": 237.55,
+  "vps_all": 117.9,
+  "cap_true": 0.0,
+  "cap_all": 0.0,
+  "ratio": 0.4963165649336982,
+  "kind": "kuramoto",
+  "r_phase": 0.3826993849688845
+ }
+]

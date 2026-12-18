@@ -1,0 +1,24 @@
+[
+ {
+  "case": "rossler_eps0.02_long",
+  "seed": 0,
+  "auc": null,
+  "cov_zero": 0.7692307692307693,
+  "n_screened": 23,
+  "edges_true": 13,
+  "vps_true": 3771.95,
+  "vps_all": 2897.3,
+  "vps_screened": 711.65,
+  "lam_s": 1e-05,
+  "cap_s": 0.0,
+  "ret_scr": 0.18866899084028155,
+  "ret_all": 0.7681172868145125,
+  "selfcheck": false,
+  "dev_true": -44.90000000000009,
+  "dev_all": 29.0,
+  "secs": 43.6
+ },
+ {
+  "selfchecks": "[('rossler_eps0.02_long', 0)]"
+ }
+]

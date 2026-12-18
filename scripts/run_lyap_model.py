@@ -9,7 +9,7 @@ shift blocks are exact; checked against central finite differences.
 
 Protocol matches run_attractor.py / Table XIV row sigma=0 exactly:
 same data (repo llzc7), same fit block, same validation lambda rule.
-True spectrum is NOT recomputed - read from out/ks.json (eps=0.3, lyap_rk4,
+True spectrum is NOT recomputed - read from results/ks.json (eps=0.3, lyap_rk4,
 n_iter=12000) which is what Fig. 10 already plots.
 """
 
@@ -191,7 +191,7 @@ def main():
                          spectrum=true_spec),
                runs=rows)
     json.dump(out, open(f"{OUT}/lyap_model.json", "w"), indent=1)
-    print("saved out/lyap_model.json  (%.1f s)" % (time.time() - t0))
+    print("saved results/lyap_model.json  (%.1f s)" % (time.time() - t0))
 
 
 if __name__ == "__main__":

@@ -31,8 +31,10 @@ published code it reproduces.
 │   ├── llzc20.npz          Git limit; it is published as a Release asset:
 │   └── llzc50.npz          https://github.com/Wang-S-Math/Simplified-Coupled-NG-RC/releases/tag/dataset-n100
 │                           or regenerate it with scripts/make_n100.py.
-├── scripts/                one driver per experiment (113 scripts, see below)
+├── scripts/                one driver per experiment (130 scripts, see below)
 ├── results/                JSON / npz dumps the manuscript numbers are read from
+│   │                       (280 files; the raised-cap, Kuramoto and screened
+│   │                        artifacts are listed in §4b)
 │   └── trainscale/         per-method training-time measurements
 ├── figures/                PDF of every figure produced for the manuscript
 │                           (18 are \includegraphics'd by the manuscript; the kept
@@ -226,6 +228,62 @@ python scripts/run_lyap_model.py          # Lyapunov spectrum of the learned clo
 python scripts/make_fig_lyap_overlay.py   # fig20 overlay (learned vs true spectrum) from lyap_model.json + ks.json
 ```
 
+### 4b. Raised-cap reruns, Kuramoto chain and the screened library (§IV.D–F)
+
+The experiments whose best starts had been censored by the 3000-step rollout
+cap were rerun with the cap raised above the observed horizons, so no test
+start is truncated.  These drivers back Tables VIII/X/XI/XVIII, the
+synchronised-regimes paragraph of §IV.D and Fig. 17.  Each writes its own
+dump under `results/`; the earlier dumps are left untouched.
+
+```bash
+# raised-cap reruns
+python scripts/run_epssweep_cap3000.py 0.30     # one eps per run -> results/epssweep_cap3000_0.30.json; summary: epssweep_cap3000.json
+python scripts/make_fig_validity_cap3000.py     # -> figures/fig17_validity.pdf
+python scripts/run_rossler_cap6000.py           # -> results/rossler_cap6000.json (+ _0.02 / _0.05 shards)
+python scripts/run_families_cap1200.py          # -> results/families_cap1200_{lin,quad_self,tanh,tgt_nbr}.json
+python scripts/run_tgt_strength_cap1200.py      # -> results/tgt_nbr_strength_cap1200.json
+python scripts/run_alpha_cap1500.py 0.30        # -> results/alpha_eps0.3_cap1500.json  (also 1.0)
+python scripts/run_ws7_cap5000.py               # -> results/topo_ws7_cap5000.json
+python scripts/run_noise_cap1000.py             # -> results/noise_cap1000.json
+
+# §IV.D synchronised regimes: the two evidence dumps quoted in the prose
+python scripts/run_ps_cap1200.py                # -> results/ps_tiers_cap1200.json
+python scripts/run_ps_transverse.py             # -> results/ps_transverse_gamma21.json
+```
+
+`ps_tiers_cap1200.json` holds the VPS mean / median / IQR `[q1,q3]` of the four
+feature tiers at ε = 1 / 3 / 8 on the γ₂₁ network, with the order parameter and
+synchronisation error of each record; `ps_transverse_gamma21.json` holds the
+transverse Lyapunov exponent and order parameter at ε = 0.3 / 1 / 3 / 8.
+`run_ps_transverse.py` measures the γ₂₁ rows separately because
+`results/ps.json` stores the laplacian block of `run_ps2.py`.
+
+The Kuramoto axis of Table XI and the Kuramoto row of Table XVIII come from
+four drivers plus one self-check; they share `run_kuramoto.py`'s record and the
+`cc_sets` construction of `run_kuramoto_graph.py`:
+
+```bash
+python scripts/run_kuramoto_uniform_scope.py    # -> results/infer_scope_kuro_uniform.json
+python scripts/run_kuramoto_final.py            # -> results/kuramoto_final.json
+python scripts/run_kuramoto_zj.py               # -> results/kuramoto_zj.json
+python scripts/run_kuramoto_graph.py            # -> results/kuramoto_graph.json
+python scripts/check_kuramoto_dt05.py           # -> results/kuramoto_zj_dt05.json
+```
+
+Table XVIII's screened-library column — the deployable zero-threshold graph
+`W_hat = {g_ij > 0}` of §IV.F.1 — comes from `run_scope_screened.py`.  Its
+`--only=` / `--seeds=` flags select row / seed shards (run from the repository
+root so `--out=results/...` resolves correctly); `collect_screened.py` folds
+the dump and its shards into one record per (case, seed), so the true, all and
+screened VPS columns are same-round and mutually comparable:
+
+```bash
+python scripts/run_scope_screened.py                                          # -> results/scope_screened.json
+python scripts/run_scope_screened.py --out=results/scope_scr_graph.json --only=ba7,dense7
+python scripts/collect_screened.py                                             # -> results/scope_screened_merged.json
+```
+
 ### 5. External baselines (PCMCI / TE / LASSO) and timings
 
 ```bash
@@ -258,7 +316,8 @@ them from `results/`.  The three schematic figures (fig01–03) come from
 | fig08 p2/p3 | `draw_data_figs.py` (`fig_p2p3`) | `results/p2p3_curves.json` (median over 8 starts), `results/p3_unified.json` (the `tab:p2p3` selected λ) |
 | fig06/09/11/13 VPS(N), fig07/10/12/14 time(N) | `draw_data_figs.py` (via `redraw_all.py`, `run_n50_full.py`) | same |
 | fig15/16 `*_oos` | `make_infer_fig_oos.py` | `results/infer*.json` |
-| fig17–19 (validity, Rössler, topology) | `make_new_figs.py`, `make_fig19_full.py` | `results/*.json` |
+| fig17 (validity boundary) | `make_fig_validity_cap3000.py` | `results/epssweep_cap3000.json` |
+| fig18/19 (Rössler, topology) | `make_new_figs.py`, `make_fig19_full.py` | `results/*.json` |
 | fig20 overlay (learned-map Lyapunov spectrum) | `make_fig_lyap_overlay.py` | `results/lyap_model.json`, `results/ks.json` |
 
 ---
@@ -272,3 +331,13 @@ them from `results/`.  The three schematic figures (fig01–03) come from
   layouts (`core.index_pairs` vs. the legacy assembly).
 * Random seeds are fixed (`np.random.seed(42)` in the legacy drivers, explicit
   RNG seeds in `scngrc/pipe.py`), so re-runs are bit-reproducible modulo BLAS.
+* `results/` holds dumps regenerated by the published drivers, not copies of
+  intermediate working files.  For instance `redraw_vps_20.json` and
+  `redraw_vps_50.json` include the `ACNG-RC` / `NG-RC` method keys, and no
+  raised-cap rerun overwrites them: every such rerun writes a new, separately
+  named dump.
+* The rollout cap was raised for the experiments listed in §4b so that no test
+  start is censored.  Diagnostic sweeps superseded by the τ=0 rewrite of
+  Table XVIII (VCS / score-λ / threshold-sweep) and print-only table
+  summarisers are deliberately not shipped: nothing in the current manuscript
+  is computed from them.

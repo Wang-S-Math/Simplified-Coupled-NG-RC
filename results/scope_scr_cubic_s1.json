@@ -1,0 +1,24 @@
+[
+ {
+  "case": "fam_cubic_p3",
+  "seed": 1,
+  "auc": null,
+  "cov_zero": 0.9230769230769231,
+  "n_screened": 39,
+  "edges_true": 13,
+  "vps_true": 671.7,
+  "vps_all": 465.75,
+  "vps_screened": 81.85,
+  "lam_s": 3.1622776601683795e-05,
+  "cap_s": 0.0,
+  "ret_scr": 0.12185499478934046,
+  "ret_all": 0.6933899062081286,
+  "selfcheck": false,
+  "dev_true": -36.549999999999955,
+  "dev_all": 3.6999999999999886,
+  "secs": 7963.8
+ },
+ {
+  "selfchecks": "[('fam_cubic_p3', 1)]"
+ }
+]
