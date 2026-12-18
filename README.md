@@ -218,6 +218,7 @@ barely moves, so the method is not data-starved at the record lengths used here.
 
 ```bash
 python scripts/run_rossler.py ; python scripts/run_rossler_ladder2.py   # Rössler network
+python scripts/run_extras.py                                          # E6/E7/E9/E10: Lyapunov spectrum, k-s sweep, second oscillator, observation noise -> results/{lyap,ks,systems,noise}.json
 python scripts/run_kuramoto.py                                          # phase oscillators (ambient cubic)
 python scripts/run_topo_full.py ; python scripts/run_topo_vps.py        # ER / Watts-Strogatz / BA
 python scripts/run_attractor.py                                         # attractor-dimension / Lyapunov checks
