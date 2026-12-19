@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Global (NG-RC) reference for the coupling families of Table VII.
+"""Global (NG-RC) reference for the auxiliary coupling families of Table VIII.
 
 run_families.py fitted the four *local* tiers only, so the NG column of the
 nbr_sq and tanh rows had no source in this protocol.  This script recomputes

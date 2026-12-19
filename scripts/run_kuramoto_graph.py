@@ -5,8 +5,7 @@ synchronisation / rank-degeneracy diagnostics on BOTH the uniform
 in-degree-2 graph of ``run_kuramoto.net`` and the repository graph W0, under
 the published Table XI protocol, so that the graph choice rests on data:
 does the tier ordering, the ~5x margin over the global readout, and the
-partial-synchronisation rank pattern survive on each graph?  The
-identity-pruned variant of Sec. IV.D.2 is recomputed too.  Writes
+phase-locking rank pattern survive on each graph?  Writes
 results/kuramoto_graph.json.
 """
 from __future__ import annotations

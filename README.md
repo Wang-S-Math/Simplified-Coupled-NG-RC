@@ -31,15 +31,15 @@ published code it reproduces.
 │   ├── llzc20.npz          Git limit; it is published as a Release asset:
 │   └── llzc50.npz          https://github.com/Wang-S-Math/Simplified-Coupled-NG-RC/releases/tag/dataset-n100
 │                           or regenerate it with scripts/make_n100.py.
-├── scripts/                one driver per experiment (130 scripts, see below)
+├── scripts/                one driver per experiment (131 scripts, see below)
 ├── results/                JSON / npz dumps the manuscript numbers are read from
-│   │                       (280 files; the raised-cap, Kuramoto and screened
+│   │                       (300 files; the raised-cap, Kuramoto and screened
 │   │                        artifacts are listed in §4b)
 │   └── trainscale/         per-method training-time measurements
 ├── figures/                PDF of every figure produced for the manuscript
 │                           (18 are \includegraphics'd by the manuscript; the kept
-│                            extras are earlier variants: fig04/05, fig15/16
-│                            without `_oos`, and fig20_lyap)
+│                            extras are earlier variants: fig04/05, fig18/19,
+│                            fig15/16 without `_oos`, and fig20_lyap)
 └── legacy/                 English translation of the reference-[40] code,
     │                       at its *fixed* commit (its parent cad0058 is the defect)
     ├── ngrc_lib/           utils / next_gen_rc / validpt / lorenz
@@ -167,9 +167,9 @@ python scripts/draw_data_figs.py                         # renders fig04/05/06-1
 
 ```bash
 python scripts/run_ablation_unified.py                   # unified ablation matrix, N = 7
-python scripts/run_ablation_curves.py                     # coupling-law / alpha sweeps
+python scripts/run_ablation_curves.py                     # one-step-error curves at fixed horizons (two degrading regimes)
 python scripts/run_ps2.py ; python scripts/run_ps3.py     # library-degree ladder (p = 2 vs p = 3)
-python scripts/run_families.py ; python scripts/run_families_ng.py   # four coupling families
+python scripts/run_families.py ; python scripts/run_families_ng.py   # Table VIII coupling rows (auxiliary nbr_sq/tanh controls included)
 python scripts/run_fam_cubic.py ; python scripts/run_fam_cubic_p3extra.py   # cubic family, p = 3 rows
 ```
 
@@ -241,9 +241,8 @@ dump under `results/`; the earlier dumps are left untouched.
 python scripts/run_epssweep_cap3000.py 0.30     # one eps per run -> results/epssweep_cap3000_0.30.json; summary: epssweep_cap3000.json
 python scripts/make_fig_validity_cap3000.py     # -> figures/fig17_validity.pdf
 python scripts/run_rossler_cap6000.py           # -> results/rossler_cap6000.json (+ _0.02 / _0.05 shards)
-python scripts/run_families_cap1200.py          # -> results/families_cap1200_{lin,quad_self,tanh,tgt_nbr}.json
+python scripts/run_families_cap1200.py          # -> results/families_cap1200_{lin,quad_self,tanh,tgt_nbr}.json (tanh auxiliary)
 python scripts/run_tgt_strength_cap1200.py      # -> results/tgt_nbr_strength_cap1200.json
-python scripts/run_alpha_cap1500.py 0.30        # -> results/alpha_eps0.3_cap1500.json  (also 1.0)
 python scripts/run_ws7_cap5000.py               # -> results/topo_ws7_cap5000.json
 python scripts/run_noise_cap1000.py             # -> results/noise_cap1000.json
 
@@ -260,8 +259,9 @@ transverse Lyapunov exponent and order parameter at ε = 0.3 / 1 / 3 / 8.
 `results/ps.json` stores the laplacian block of `run_ps2.py`.
 
 The Kuramoto axis of Table XI and the Kuramoto row of Table XVIII come from
-four drivers plus one self-check; they share `run_kuramoto.py`'s record and the
-`cc_sets` construction of `run_kuramoto_graph.py`:
+four drivers, one self-check and one design-rank audit; they share
+`run_kuramoto.py`'s record and the `cc_sets` construction of
+`run_kuramoto_graph.py`:
 
 ```bash
 python scripts/run_kuramoto_uniform_scope.py    # -> results/infer_scope_kuro_uniform.json
@@ -269,7 +269,12 @@ python scripts/run_kuramoto_final.py            # -> results/kuramoto_final.json
 python scripts/run_kuramoto_zj.py               # -> results/kuramoto_zj.json
 python scripts/run_kuramoto_graph.py            # -> results/kuramoto_graph.json
 python scripts/check_kuramoto_dt05.py           # -> results/kuramoto_zj_dt05.json
+python scripts/check_kuramoto_ranks.py          # -> results/kuramoto_ranks.json (per-node design ranks, T2/T3)
 ```
+
+`kuramoto_ranks.json` holds the per-node feature counts and numerical ranks of
+the T2 and T3 designs at ε = 0.20 quoted in §IV.D.2 (rank 55/54/55 at nodes
+0, 4, 5 for T2 and 65 for T3, against 93–94 elsewhere).
 
 Table XVIII's screened-library column — the deployable zero-threshold graph
 `W_hat = {g_ij > 0}` of §IV.F.1 — comes from `run_scope_screened.py`.  Its
@@ -341,3 +346,12 @@ them from `results/`.  The three schematic figures (fig01–03) come from
   Table XVIII (VCS / score-λ / threshold-sweep) and print-only table
   summarisers are deliberately not shipped: nothing in the current manuscript
   is computed from them.
+* Two controls of the earlier draft were removed from the manuscript during
+  revision: the saturating (`tanh`) coupling row of Table VIII and the
+  α-interpolation scan of §IV.B. Their drivers (`run_families*.py`,
+  `run_families_ng.py`, `run_alpha_cap1500.py`), the shared `run_alpha.py`
+  helper and the corresponding dumps remain in the tree as auxiliary material
+  only; nothing reported in the current manuscript is computed from them. The
+  non-redundant Kuramoto dictionary (`run_kuramoto_pruned.py`,
+  `results/kuramoto_pruned.json`) is likewise an auxiliary control no longer
+  used in §IV.D.2.

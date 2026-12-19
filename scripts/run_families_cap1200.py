@@ -10,6 +10,9 @@ class into the vector field:
   nbr_sq      (sum_j w_ij x_j)^2 - mean         neighbour x neighbour
   tanh        sum_j w_ij tanh(x_j - x_i)        non-polynomial (approximation test)
 
+Table VIII of the manuscript reports the lin, quad_self and tgt_nbr rows;
+the nbr_sq and tanh branches are auxiliary controls and are not reported.
+
 The perturbation size is equalised across families: eps is chosen so that
 rms(eps*c) = 0.2 * rms(f) on an uncoupled trajectory.  Without this, a
 family comparison would just measure coupling strength.
