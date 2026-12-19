@@ -1,4 +1,4 @@
-"""Per-row summary for the restructured Table XVIII.
+"""Per-row summary for the restructured Table XVII.
 
 Folds results/scope_screened.json and the results/scope_scr_*.json shards
 into one record per (case, seed), so that the true, all and screened VPS

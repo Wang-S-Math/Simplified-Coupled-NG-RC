@@ -232,7 +232,7 @@ python scripts/make_fig_lyap_overlay.py   # fig20 overlay (learned vs true spect
 
 The experiments whose best starts had been censored by the 3000-step rollout
 cap were rerun with the cap raised above the observed horizons, so no test
-start is truncated.  These drivers back Tables VIII/X/XI/XVIII, the
+start is truncated.  These drivers back Tables VIII/X/XI/XVII, the
 synchronised-regimes paragraph of §IV.D and Fig. 17.  Each writes its own
 dump under `results/`; the earlier dumps are left untouched.
 
@@ -258,7 +258,7 @@ transverse Lyapunov exponent and order parameter at ε = 0.3 / 1 / 3 / 8.
 `run_ps_transverse.py` measures the γ₂₁ rows separately because
 `results/ps.json` stores the laplacian block of `run_ps2.py`.
 
-The Kuramoto axis of Table XI and the Kuramoto row of Table XVIII come from
+The Kuramoto axis of Table XI comes from
 four drivers, one self-check and one design-rank audit; they share
 `run_kuramoto.py`'s record and the `cc_sets` construction of
 `run_kuramoto_graph.py`:
@@ -276,7 +276,7 @@ python scripts/check_kuramoto_ranks.py          # -> results/kuramoto_ranks.json
 the T2 and T3 designs at ε = 0.20 quoted in §IV.D.2 (rank 55/54/55 at nodes
 0, 4, 5 for T2 and 65 for T3, against 93–94 elsewhere).
 
-Table XVIII's screened-library column — the deployable zero-threshold graph
+Table XVII's screened-library column — the deployable zero-threshold graph
 `W_hat = {g_ij > 0}` of §IV.F.1 — comes from `run_scope_screened.py`.  Its
 `--only=` / `--seeds=` flags select row / seed shards (run from the repository
 root so `--out=results/...` resolves correctly); `collect_screened.py` folds
@@ -343,7 +343,7 @@ them from `results/`.  The three schematic figures (fig01–03) come from
   named dump.
 * The rollout cap was raised for the experiments listed in §4b so that no test
   start is censored.  Diagnostic sweeps superseded by the τ=0 rewrite of
-  Table XVIII (VCS / score-λ / threshold-sweep) and print-only table
+  Table XVII (VCS / score-λ / threshold-sweep) and print-only table
   summarisers are deliberately not shipped: nothing in the current manuscript
   is computed from them.
 * Two controls of the earlier draft were removed from the manuscript during

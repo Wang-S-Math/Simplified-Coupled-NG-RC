@@ -1,6 +1,6 @@
-"""Screened-library (g_ij > 0) VPS for every row of Table XVIII.
+"""Screened-library (g_ij > 0) VPS for every row of Table XVII.
 
-Table XVIII contrasts the ground-truth library with the permissive
+Table XVII contrasts the ground-truth library with the permissive
 all-neighbour library, but no column reports what the criterion's own
 selected graph is worth for forecasting.  This adds it: the deployable
 zero-threshold graph ``W_hat = {g_ij > 0}`` (Sec. IV.F.1: the absolute rule
