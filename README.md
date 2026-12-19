@@ -264,7 +264,7 @@ four drivers, one self-check and one design-rank audit; they share
 `run_kuramoto_graph.py`:
 
 ```bash
-python scripts/run_kuramoto_uniform_scope.py    # -> results/infer_scope_kuro_uniform.json
+python scripts/run_kuramoto_uniform_scope.py    # -> results/infer_scope_kuro_uniform.json (auxiliary scope record)
 python scripts/run_kuramoto_final.py            # -> results/kuramoto_final.json
 python scripts/run_kuramoto_zj.py               # -> results/kuramoto_zj.json
 python scripts/run_kuramoto_graph.py            # -> results/kuramoto_graph.json
@@ -293,7 +293,7 @@ python scripts/collect_screened.py                                             #
 
 ```bash
 OMP_NUM_THREADS=1 python scripts/run_base_best.py        # unified-tuning baseline config -> results/base_best.json
-OMP_NUM_THREADS=1 python scripts/run_base_table.py       # baseline comparison table (Table of §IV.F baselines)
+OMP_NUM_THREADS=1 python scripts/run_base_table.py       # baseline comparison table (Table XVIII, §IV.F baselines)
 OMP_NUM_THREADS=1 python scripts/timing.py               # per-method training times (Table II / Figs. 7-14)
 ```
 
@@ -341,6 +341,9 @@ them from `results/`.  The three schematic figures (fig01–03) come from
   `redraw_vps_50.json` include the `ACNG-RC` / `NG-RC` method keys, and no
   raised-cap rerun overwrites them: every such rerun writes a new, separately
   named dump.
+* The permissive-library paragraph of §IV.F was condensed into the two-sentence
+  lead-in of Table XVII (now in §IV.F.2); the table data come from the same
+  drivers, and no reported number was changed.
 * The rollout cap was raised for the experiments listed in §4b so that no test
   start is censored.  Diagnostic sweeps superseded by the τ=0 rewrite of
   Table XVII (VCS / score-λ / threshold-sweep) and print-only table

@@ -1,8 +1,8 @@
-"""Kuramoto row of Table XVIII on the uniform in-degree-2 graph.
+"""Kuramoto scope record on the uniform in-degree-2 graph (auxiliary).
 
 Sec. II defines the Kuramoto network as a fresh random directed graph in
 which every node has exactly two in-neighbours (Table XI, ``run_kuramoto.net``).
-The scope table's Kuramoto row is instead run on the repository graph W0;
+The scope study's Kuramoto case is instead run on the repository graph W0;
 rerunning it on the uniform graph through the published inference pipeline
 (``run_infer_scope_rep.one`` with the extended penalty bank of
 ``run_scope_bank_ext.py``), three seeds, gives AUC, cov+, r, VPS on the true /
@@ -40,7 +40,7 @@ N = RK.N
 
 
 def kuramoto_uniform(every=20, n_store=17000, seed=11):
-    """Table XVIII's record builder, on the uniform graph of eq. (kuramoto)."""
+    """Record builder for the scope study, on the uniform graph of eq. (kuramoto)."""
     W, om = RK.net()
 
     def rhs(y):

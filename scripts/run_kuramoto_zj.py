@@ -97,7 +97,7 @@ def cc_sets(cc, seed=42):
 def windows(X, va_len, n_roll):
     """Blocks and rollout windows; the two selection rules kept separate:
     P1 (Table XI): validation starts every 200 samples; windows at index s.
-    P3 (Table XVIII / fit_score): four linspace starts; windows at s+1."""
+    P3 (fit_score protocol): four linspace starts; windows at s+1."""
     tr, va, te = X[:N_TR], X[N_TR:N_TR + va_len], X[N_TR + va_len:]
     if n_roll == CAP_S:
         vs = np.arange(200, len(va) - n_roll - 400, 200)
@@ -188,7 +188,7 @@ def main():
     add("acng_all_P2", X_s, cs_s["acng"], BANK_EXT, CAP_S, 4000, True)
     add("true_P3", X_l, cc_u, BANK_EXT, CAP_L, 4000, True)
     add("acng_all_P3", X_l, cs_s["acng"], BANK_EXT, CAP_L, 4000, True)
-    # Q2 reproduction: repository graph under the Table XVIII protocol
+    # Q2 reproduction: repository graph under the fit_score protocol
     add("true_W0_P3", X_0, cc_0, BANK_EXT, CAP_L, 3000, True)
     add("all_W0_P3", X_0, cs_0["acng"], BANK_EXT, CAP_L, 3000, True)
 
