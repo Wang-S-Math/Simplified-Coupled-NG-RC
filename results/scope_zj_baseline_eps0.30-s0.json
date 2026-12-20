@@ -1,0 +1,42 @@
+[
+ {
+  "case": "baseline_eps0.30",
+  "seed": 0,
+  "mode": "scng",
+  "draw_seed": null,
+  "edges": 13,
+  "nfeat": 222.14285714285714,
+  "lam": 1e-08,
+  "capped": 0.0,
+  "vps": 342.45,
+  "ref": 342.45,
+  "dev": 0.0,
+  "secs": 3.7
+ },
+ {
+  "case": "baseline_eps0.30",
+  "seed": 0,
+  "mode": "z",
+  "draw_seed": 2740,
+  "edges": 15,
+  "nfeat": 247.85714285714286,
+  "lam": 1e-08,
+  "capped": 0.0,
+  "vps": 344.6,
+  "ret": 1.006278288801285,
+  "secs": 3.9
+ },
+ {
+  "case": "baseline_eps0.30",
+  "seed": 0,
+  "mode": "j",
+  "draw_seed": 2740,
+  "edges": 11,
+  "nfeat": 196.42857142857142,
+  "lam": 0.0001,
+  "capped": 0.0,
+  "vps": 85.85,
+  "ret": 0.2506935319024675,
+  "secs": 3.6
+ }
+]

@@ -17,7 +17,7 @@
   "dev_true": -2.5,
   "dev_all": 0.0,
   "secs": 15.0,
-  "_src": "exp/out\\r200_scr_graph.json"
+  "_src": "results/scope_scr_graph.json"
  },
  {
   "case": "ba7",
@@ -37,7 +37,7 @@
   "dev_true": 0.05000000000001137,
   "dev_all": 0.0,
   "secs": 15.0,
-  "_src": "exp/out\\r200_scr_graph.json"
+  "_src": "results/scope_scr_graph.json"
  },
  {
   "case": "ba7",
@@ -57,7 +57,49 @@
   "dev_true": 0.0999999999999659,
   "dev_all": 0.14999999999997726,
   "secs": 15.0,
-  "_src": "exp/out\\r200_scr_graph.json"
+  "_src": "results/scope_scr_graph.json"
+ },
+ {
+  "case": "ba7",
+  "seed": 3,
+  "auc": 1.0,
+  "cov_zero": 1.0,
+  "n_screened": 12,
+  "edges_true": 10,
+  "vps_true": 363.5,
+  "vps_all": 366.85,
+  "vps_screened": 370.75,
+  "lam_s": 1e-08,
+  "cap_s": 0.0,
+  "ret_scr": 1.0199449793672628,
+  "ret_all": 1.009215955983494,
+  "selfcheck": null,
+  "dev_true": null,
+  "dev_all": null,
+  "ext": "r266",
+  "secs": 14.4,
+  "_src": "results/scope_scr_ext.json"
+ },
+ {
+  "case": "ba7",
+  "seed": 4,
+  "auc": 1.0,
+  "cov_zero": 1.0,
+  "n_screened": 11,
+  "edges_true": 10,
+  "vps_true": 366.4,
+  "vps_all": 385.65,
+  "vps_screened": 366.9,
+  "lam_s": 1e-08,
+  "cap_s": 0.0,
+  "ret_scr": 1.0013646288209608,
+  "ret_all": 1.0525382096069869,
+  "selfcheck": null,
+  "dev_true": null,
+  "dev_all": null,
+  "ext": "r266",
+  "secs": 14.3,
+  "_src": "results/scope_scr_ext.json"
  },
  {
   "case": "baseline_eps0.30",
@@ -77,7 +119,7 @@
   "dev_true": -7.100000000000023,
   "dev_all": 0.10000000000002274,
   "secs": 23.8,
-  "_src": "exp/out/r200_scope_screened.json"
+  "_src": "results/scope_screened.json"
  },
  {
   "case": "baseline_eps0.30",
@@ -97,7 +139,70 @@
   "dev_true": 0.0,
   "dev_all": -0.9499999999999886,
   "secs": 14.1,
-  "_src": "exp/out/r200_scope_screened.json"
+  "_src": "results/scope_screened.json"
+ },
+ {
+  "case": "baseline_eps0.30",
+  "seed": 2,
+  "auc": 1.0,
+  "cov_zero": 1.0,
+  "n_screened": 16,
+  "edges_true": 13,
+  "vps_true": 351.8,
+  "vps_all": 337.65,
+  "vps_screened": 359.3,
+  "lam_s": 1e-08,
+  "cap_s": 0.0,
+  "ret_scr": 1.0213189312109152,
+  "ret_all": 0.9597782831154064,
+  "selfcheck": null,
+  "dev_true": null,
+  "dev_all": null,
+  "ext": "r266",
+  "secs": 16.7,
+  "_src": "results/scope_scr_ext.json"
+ },
+ {
+  "case": "baseline_eps0.30",
+  "seed": 3,
+  "auc": 0.9283819628647215,
+  "cov_zero": 0.9230769230769231,
+  "n_screened": 14,
+  "edges_true": 13,
+  "vps_true": 331.0,
+  "vps_all": 337.2,
+  "vps_screened": 108.05,
+  "lam_s": 1e-08,
+  "cap_s": 0.0,
+  "ret_scr": 0.32643504531722056,
+  "ret_all": 1.0187311178247733,
+  "selfcheck": null,
+  "dev_true": null,
+  "dev_all": null,
+  "ext": "r266",
+  "secs": 15.2,
+  "_src": "results/scope_scr_ext.json"
+ },
+ {
+  "case": "baseline_eps0.30",
+  "seed": 4,
+  "auc": 1.0,
+  "cov_zero": 1.0,
+  "n_screened": 14,
+  "edges_true": 13,
+  "vps_true": 343.7,
+  "vps_all": 338.95,
+  "vps_screened": 326.95,
+  "lam_s": 1e-07,
+  "cap_s": 0.0,
+  "ret_scr": 0.9512656386383473,
+  "ret_all": 0.9861798079720686,
+  "selfcheck": null,
+  "dev_true": null,
+  "dev_all": null,
+  "ext": "r266",
+  "secs": 15.0,
+  "_src": "results/scope_scr_ext.json"
  },
  {
   "case": "dense7",
@@ -117,7 +222,7 @@
   "dev_true": -2.0500000000000114,
   "dev_all": -2.0500000000000114,
   "secs": 17.1,
-  "_src": "exp/out\\r200_scr_graph.json"
+  "_src": "results/scope_scr_graph.json"
  },
  {
   "case": "dense7",
@@ -137,7 +242,7 @@
   "dev_true": -8.399999999999977,
   "dev_all": -5.449999999999989,
   "secs": 17.3,
-  "_src": "exp/out\\r200_scr_graph.json"
+  "_src": "results/scope_scr_graph.json"
  },
  {
   "case": "dense7",
@@ -157,7 +262,49 @@
   "dev_true": 0.0999999999999659,
   "dev_all": 1.3999999999999773,
   "secs": 17.3,
-  "_src": "exp/out\\r200_scr_graph.json"
+  "_src": "results/scope_scr_graph.json"
+ },
+ {
+  "case": "dense7",
+  "seed": 3,
+  "auc": 0.7670588235294118,
+  "cov_zero": 0.72,
+  "n_screened": 21,
+  "edges_true": 25,
+  "vps_true": 347.3,
+  "vps_all": 355.45,
+  "vps_screened": 72.35,
+  "lam_s": 0.0001,
+  "cap_s": 0.0,
+  "ret_scr": 0.20832133602073133,
+  "ret_all": 1.0234667434494673,
+  "selfcheck": null,
+  "dev_true": null,
+  "dev_all": null,
+  "ext": "r266",
+  "secs": 16.6,
+  "_src": "results/scope_scr_ext.json"
+ },
+ {
+  "case": "dense7",
+  "seed": 4,
+  "auc": 0.7552941176470588,
+  "cov_zero": 0.68,
+  "n_screened": 17,
+  "edges_true": 25,
+  "vps_true": 414.7,
+  "vps_all": 405.85,
+  "vps_screened": 86.75,
+  "lam_s": 3.162277660168379e-06,
+  "cap_s": 0.0,
+  "ret_scr": 0.20918736435977817,
+  "ret_all": 0.9786592717627202,
+  "selfcheck": null,
+  "dev_true": null,
+  "dev_all": null,
+  "ext": "r266",
+  "secs": 16.1,
+  "_src": "results/scope_scr_ext.json"
  },
  {
   "case": "fam_cubic_p3",
@@ -177,7 +324,7 @@
   "dev_true": -72.85000000000002,
   "dev_all": -6.0,
   "secs": 7410.7,
-  "_src": "exp/out/r200_scope_screened.json"
+  "_src": "results/scope_screened.json"
  },
  {
   "case": "fam_cubic_p3",
@@ -197,7 +344,7 @@
   "dev_true": -36.549999999999955,
   "dev_all": 3.6999999999999886,
   "secs": 7963.8,
-  "_src": "exp/out\\r200_scr_cubic_s1.json"
+  "_src": "results/scope_scr_cubic_s1.json"
  },
  {
   "case": "fam_cubic_p3",
@@ -217,7 +364,7 @@
   "dev_true": -17.700000000000045,
   "dev_all": -40.5,
   "secs": 8067.7,
-  "_src": "exp/out\\r200_scr_cubic_s2.json"
+  "_src": "results/scope_scr_cubic_s2.json"
  },
  {
   "case": "fam_diffusive",
@@ -237,7 +384,7 @@
   "dev_true": -4.0,
   "dev_all": 5.100000000000023,
   "secs": 13.5,
-  "_src": "exp/out/r200_scope_screened.json"
+  "_src": "results/scope_screened.json"
  },
  {
   "case": "fam_diffusive",
@@ -257,7 +404,7 @@
   "dev_true": -1.3999999999999773,
   "dev_all": -10.550000000000068,
   "secs": 14.1,
-  "_src": "exp/out/r200_scope_screened.json"
+  "_src": "results/scope_screened.json"
  },
  {
   "case": "fam_diffusive",
@@ -277,7 +424,49 @@
   "dev_true": -11.649999999999977,
   "dev_all": -14.300000000000011,
   "secs": 15.7,
-  "_src": "exp/out/r200_scope_screened.json"
+  "_src": "results/scope_screened.json"
+ },
+ {
+  "case": "fam_diffusive",
+  "seed": 3,
+  "auc": 0.5623342175066313,
+  "cov_zero": 0.5384615384615384,
+  "n_screened": 15,
+  "edges_true": 13,
+  "vps_true": 534.95,
+  "vps_all": 457.8,
+  "vps_screened": 63.85,
+  "lam_s": 0.1,
+  "cap_s": 0.0,
+  "ret_scr": 0.11935694924759323,
+  "ret_all": 0.8557809141041218,
+  "selfcheck": null,
+  "dev_true": null,
+  "dev_all": null,
+  "ext": "r266",
+  "secs": 15.0,
+  "_src": "results/scope_scr_ext.json"
+ },
+ {
+  "case": "fam_diffusive",
+  "seed": 4,
+  "auc": 0.7241379310344828,
+  "cov_zero": 0.46153846153846156,
+  "n_screened": 10,
+  "edges_true": 13,
+  "vps_true": 392.3,
+  "vps_all": 310.0,
+  "vps_screened": 63.7,
+  "lam_s": 3.1622776601683795e-05,
+  "cap_s": 0.0,
+  "ret_scr": 0.162375732857507,
+  "ret_all": 0.7902115727759368,
+  "selfcheck": null,
+  "dev_true": null,
+  "dev_all": null,
+  "ext": "r266",
+  "secs": 14.7,
+  "_src": "results/scope_scr_ext.json"
  },
  {
   "case": "fam_multiplicative",
@@ -297,7 +486,7 @@
   "dev_true": -6.899999999999977,
   "dev_all": 2.9500000000000455,
   "secs": 14.5,
-  "_src": "exp/out/r200_scope_screened.json"
+  "_src": "results/scope_screened.json"
  },
  {
   "case": "fam_multiplicative",
@@ -317,7 +506,7 @@
   "dev_true": -19.600000000000023,
   "dev_all": -8.700000000000045,
   "secs": 14.7,
-  "_src": "exp/out/r200_scope_screened.json"
+  "_src": "results/scope_screened.json"
  },
  {
   "case": "fam_multiplicative",
@@ -337,7 +526,49 @@
   "dev_true": -5.550000000000068,
   "dev_all": -13.450000000000045,
   "secs": 16.8,
-  "_src": "exp/out/r200_scope_screened.json"
+  "_src": "results/scope_screened.json"
+ },
+ {
+  "case": "fam_multiplicative",
+  "seed": 3,
+  "auc": 0.5649867374005305,
+  "cov_zero": 0.3076923076923077,
+  "n_screened": 12,
+  "edges_true": 13,
+  "vps_true": 511.75,
+  "vps_all": 413.45,
+  "vps_screened": 90.9,
+  "lam_s": 1e-05,
+  "cap_s": 0.0,
+  "ret_scr": 0.17762579384465071,
+  "ret_all": 0.8079140205178309,
+  "selfcheck": null,
+  "dev_true": null,
+  "dev_all": null,
+  "ext": "r266",
+  "secs": 14.6,
+  "_src": "results/scope_scr_ext.json"
+ },
+ {
+  "case": "fam_multiplicative",
+  "seed": 4,
+  "auc": 0.8037135278514589,
+  "cov_zero": 0.8461538461538461,
+  "n_screened": 30,
+  "edges_true": 13,
+  "vps_true": 660.65,
+  "vps_all": 552.65,
+  "vps_screened": 242.35,
+  "lam_s": 1e-05,
+  "cap_s": 0.0,
+  "ret_scr": 0.3668356921213956,
+  "ret_all": 0.8365246348293347,
+  "selfcheck": null,
+  "dev_true": null,
+  "dev_all": null,
+  "ext": "r266",
+  "secs": 16.4,
+  "_src": "results/scope_scr_ext.json"
  },
  {
   "case": "fam_quad_diffusive",
@@ -357,7 +588,7 @@
   "dev_true": -1.1999999999999886,
   "dev_all": 1.8000000000000114,
   "secs": 14.6,
-  "_src": "exp/out/r200_scope_screened.json"
+  "_src": "results/scope_screened.json"
  },
  {
   "case": "fam_quad_diffusive",
@@ -377,7 +608,7 @@
   "dev_true": -3.550000000000068,
   "dev_all": -3.25,
   "secs": 14.6,
-  "_src": "exp/out/r200_scope_screened.json"
+  "_src": "results/scope_screened.json"
  },
  {
   "case": "fam_quad_diffusive",
@@ -397,7 +628,49 @@
   "dev_true": -1.1000000000000227,
   "dev_all": -6.150000000000034,
   "secs": 13.4,
-  "_src": "exp/out/r200_scope_screened.json"
+  "_src": "results/scope_screened.json"
+ },
+ {
+  "case": "fam_quad_diffusive",
+  "seed": 3,
+  "auc": 0.3819628647214854,
+  "cov_zero": 0.15384615384615385,
+  "n_screened": 8,
+  "edges_true": 13,
+  "vps_true": 642.05,
+  "vps_all": 412.05,
+  "vps_screened": 172.95,
+  "lam_s": 3.162277660168379e-06,
+  "cap_s": 0.0,
+  "ret_scr": 0.26937154427225296,
+  "ret_all": 0.6417724476286895,
+  "selfcheck": null,
+  "dev_true": null,
+  "dev_all": null,
+  "ext": "r266",
+  "secs": 14.5,
+  "_src": "results/scope_scr_ext.json"
+ },
+ {
+  "case": "fam_quad_diffusive",
+  "seed": 4,
+  "auc": 0.6896551724137931,
+  "cov_zero": 0.5384615384615384,
+  "n_screened": 13,
+  "edges_true": 13,
+  "vps_true": 469.65,
+  "vps_all": 456.75,
+  "vps_screened": 119.95,
+  "lam_s": 3.1622776601683795e-05,
+  "cap_s": 0.0,
+  "ret_scr": 0.2554029596508038,
+  "ret_all": 0.9725327371446822,
+  "selfcheck": null,
+  "dev_true": null,
+  "dev_all": null,
+  "ext": "r266",
+  "secs": 14.8,
+  "_src": "results/scope_scr_ext.json"
  },
  {
   "case": "fam_saturating_tanh",
@@ -417,7 +690,7 @@
   "dev_true": 0.0,
   "dev_all": 0.0,
   "secs": 17.6,
-  "_src": "exp/out/r200_scope_screened.json"
+  "_src": "results/scope_screened.json"
  },
  {
   "case": "fam_saturating_tanh",
@@ -437,7 +710,7 @@
   "dev_true": -3.2000000000000455,
   "dev_all": -0.049999999999954525,
   "secs": 17.6,
-  "_src": "exp/out/r200_scope_screened.json"
+  "_src": "results/scope_screened.json"
  },
  {
   "case": "fam_saturating_tanh",
@@ -457,7 +730,7 @@
   "dev_true": 0.10000000000002274,
   "dev_all": -0.0999999999999659,
   "secs": 17.6,
-  "_src": "exp/out/r200_scope_screened.json"
+  "_src": "results/scope_screened.json"
  },
  {
   "case": "kuramoto_uniform",
@@ -477,7 +750,7 @@
   "dev_true": 0.0,
   "dev_all": 0.0,
   "secs": 13.9,
-  "_src": "exp/out/r200_scope_screened.json"
+  "_src": "results/scope_screened.json"
  },
  {
   "case": "kuramoto_uniform",
@@ -497,7 +770,7 @@
   "dev_true": 0.0,
   "dev_all": 0.0,
   "secs": 13.8,
-  "_src": "exp/out/r200_scope_screened.json"
+  "_src": "results/scope_screened.json"
  },
  {
   "case": "kuramoto_uniform",
@@ -517,7 +790,7 @@
   "dev_true": 0.0,
   "dev_all": 0.0,
   "secs": 13.8,
-  "_src": "exp/out/r200_scope_screened.json"
+  "_src": "results/scope_screened.json"
  },
  {
   "case": "rossler_eps0.02_long",
@@ -537,7 +810,7 @@
   "dev_true": -44.90000000000009,
   "dev_all": 29.0,
   "secs": 43.6,
-  "_src": "exp/out\\r200_scr_ross_s0.json"
+  "_src": "results/scope_scr_ross_s0.json"
  },
  {
   "case": "rossler_eps0.02_long",
@@ -557,7 +830,7 @@
   "dev_true": 161.30000000000018,
   "dev_all": 28.59999999999991,
   "secs": 68.2,
-  "_src": "exp/out\\r200_scr_ross_s1.json"
+  "_src": "results/scope_scr_ross_s1.json"
  },
  {
   "case": "rossler_eps0.02_long",
@@ -577,6 +850,6 @@
   "dev_true": -43.84999999999991,
   "dev_all": -6.700000000000273,
   "secs": 41.0,
-  "_src": "exp/out\\r200_scr_ross_s2.json"
+  "_src": "results/scope_scr_ross_s2.json"
  }
 ]

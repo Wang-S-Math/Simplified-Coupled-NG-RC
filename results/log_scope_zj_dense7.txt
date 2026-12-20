@@ -1,0 +1,22 @@
+dense7                 s0 SCNG OK vps=   368.2 (ref=368.2) dev=0.0 lam=1e-08 [8.7s]
+dense7                 s0 Z  vps=   368.2 ret=1.000 lam=1e-08 (  0%cap) [5.3s]
+dense7                 s0 J  vps=   132.2 ret=0.359 lam=1e-03 (  0%cap) [4.7s]
+dense7                 s1 SCNG OK vps=   317.8 (ref=317.8) dev=0.0 lam=3e-08 [5.1s]
+dense7                 s1 Z  vps=   343.4 ret=1.081 lam=1e-08 (  0%cap) [5.3s]
+dense7                 s1 J  vps=   100.1 ret=0.315 lam=3e-06 (  0%cap) [4.9s]
+dense7                 s2 SCNG OK vps=   392.9 (ref=392.95) dev=0.0 lam=1e-08 [4.8s]
+dense7                 s2 Z  vps=   392.0 ret=0.998 lam=1e-08 (  0%cap) [5.1s]
+dense7                 s2 J  vps=   118.8 ret=0.302 lam=3e-07 (  0%cap) [4.7s]
+dense7                 s3 SCNG OK vps=   347.3 (ref=347.3) dev=0.0 lam=1e-07 [5.0s]
+dense7                 s3 Z  vps=   336.3 ret=0.968 lam=1e-07 (  0%cap) [5.1s]
+dense7                 s3 J  vps=   107.5 ret=0.309 lam=3e-04 (  0%cap) [4.8s]
+dense7                 s4 SCNG r266-round vps=   414.8 (ref=414.7) dev=0.05000000000001137 lam=1e-08 [4.9s]
+dense7                 s4 Z  vps=   415.4 ret=1.002 lam=3e-08 (  0%cap) [5.1s]
+dense7                 s4 J  vps=   116.5 ret=0.281 lam=3e-07 (  0%cap) [4.6s]
+
+saved results/scope_zj_dense7.json
+dense7                 s0 scng=   368.2 z=   368.2 j=   132.2
+dense7                 s1 scng=   317.8 z=   343.4 j=   100.1
+dense7                 s2 scng=   392.9 z=   392.0 j=   118.8
+dense7                 s3 scng=   347.3 z=   336.3 j=   107.5
+dense7                 s4 scng=   414.8 z=   415.4 j=   116.5

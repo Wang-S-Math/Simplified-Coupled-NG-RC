@@ -1,0 +1,73 @@
+records collected: 42
+unique (case,seed): 42
+baseline_eps0.30         n=5 edges=13  cov_hits=[13, 12, 13, 12, 13] all_full=False  nsel=[14, 12, 16, 14, 14]
+      vps_true       331.00 ..   351.80
+      vps_all        337.20 ..   349.10
+      vps_screened   108.05 ..   359.30
+      ret_all  ['1.016', '0.999', '0.960', '1.019', '0.986']
+      ret_scr  ['1.023', '0.391', '1.021', '0.326', '0.951']
+      dev_true ['-7.1', '+0.0', 'n/a', 'n/a', 'n/a']  dev_all ['+0.1', '-0.9', 'n/a', 'n/a', 'n/a']  selfcheck [False, False, None, None, None]
+fam_diffusive            n=5 edges=13  cov_hits=[4, 4, 8, 7, 6] all_full=False  nsel=[5, 11, 30, 15, 10]
+      vps_true       392.30 ..   761.15
+      vps_all        310.00 ..   706.30
+      vps_screened    50.85 ..   129.55
+      ret_all  ['0.939', '0.928', '0.907', '0.856', '0.790']
+      ret_scr  ['0.129', '0.170', '0.103', '0.119', '0.162']
+      dev_true ['-4.0', '-1.4', '-11.6', 'n/a', 'n/a']  dev_all ['+5.1', '-10.6', '-14.3', 'n/a', 'n/a']  selfcheck [False, False, False, None, None]
+fam_quad_diffusive       n=5 edges=13  cov_hits=[9, 6, 1, 2, 7] all_full=False  nsel=[18, 18, 5, 8, 13]
+      vps_true       469.65 ..   670.15
+      vps_all        409.10 ..   673.10
+      vps_screened   119.95 ..   353.15
+      ret_all  ['0.870', '1.004', '0.818', '0.642', '0.973']
+      ret_scr  ['0.287', '0.527', '0.328', '0.269', '0.255']
+      dev_true ['-1.2', '-3.6', '-1.1', 'n/a', 'n/a']  dev_all ['+1.8', '-3.2', '-6.2', 'n/a', 'n/a']  selfcheck [False, False, False, None, None]
+fam_multiplicative       n=5 edges=13  cov_hits=[6, 3, 11, 4, 11] all_full=False  nsel=[16, 9, 33, 12, 30]
+      vps_true       511.75 ..   677.80
+      vps_all        413.45 ..   634.30
+      vps_screened    71.45 ..   242.35
+      ret_all  ['0.951', '0.885', '0.936', '0.808', '0.837']
+      ret_scr  ['0.145', '0.137', '0.238', '0.178', '0.367']
+      dev_true ['-6.9', '-19.6', '-5.6', 'n/a', 'n/a']  dev_all ['+3.0', '-8.7', '-13.5', 'n/a', 'n/a']  selfcheck [False, False, False, None, None]
+fam_cubic_p3             n=3 edges=13  cov_hits=[13, 12, 12] all_full=False  nsel=[38, 39, 39]
+      vps_true       439.65 ..   674.00
+      vps_all        303.65 ..   514.85
+      vps_screened    81.85 ..   556.30
+      ret_all  ['0.764', '0.693', '0.691']
+      ret_scr  ['0.825', '0.122', '0.331']
+      dev_true ['-72.9', '-36.5', '-17.7']  dev_all ['-6.0', '+3.7', '-40.5']  selfcheck [False, False, False]
+fam_saturating_tanh      n=3 edges=13  cov_hits=[13, 13, 13] all_full=True  nsel=[42, 42, 42]
+      vps_true       390.30 ..   454.15
+      vps_all        394.10 ..   459.85
+      vps_screened   394.10 ..   459.85
+      ret_all  ['1.010', '1.013', '1.020']
+      ret_scr  ['1.010', '1.013', '1.020']
+      dev_true ['+0.0', '-3.2', '+0.1']  dev_all ['+0.0', '-0.0', '-0.1']  selfcheck [True, False, False]
+ba7                      n=5 edges=10  cov_hits=[10, 10, 10, 10, 10] all_full=True  nsel=[10, 12, 11, 12, 11]
+      vps_true       340.45 ..   370.45
+      vps_all        345.30 ..   385.65
+      vps_screened   346.10 ..   370.75
+      ret_all  ['0.983', '0.961', '1.015', '1.009', '1.053']
+      ret_scr  ['1.000', '0.980', '1.017', '1.020', '1.001']
+      dev_true ['-2.5', '+0.1', '+0.1', 'n/a', 'n/a']  dev_all ['+0.0', '+0.0', '+0.1', 'n/a', 'n/a']  selfcheck [False, False, False, None, None]
+dense7                   n=5 edges=25  cov_hits=[17, 21, 20, 18, 17] all_full=False  nsel=[17, 22, 24, 21, 17]
+      vps_true       317.80 ..   414.70
+      vps_all        307.45 ..   405.85
+      vps_screened    72.35 ..   118.30
+      ret_all  ['0.991', '0.967', '0.945', '1.023', '0.979']
+      ret_scr  ['0.231', '0.248', '0.301', '0.208', '0.209']
+      dev_true ['-2.1', '-8.4', '+0.1', 'n/a', 'n/a']  dev_all ['-2.1', '-5.4', '+1.4', 'n/a', 'n/a']  selfcheck [False, False, False, None, None]
+kuramoto_uniform         n=3 edges=14  cov_hits=[11, 11, 10] all_full=False  nsel=[24, 22, 20]
+      vps_true       218.55 ..   238.15
+      vps_all         92.15 ..   117.90
+      vps_screened    89.70 ..   115.55
+      ret_all  ['0.437', '0.387', '0.496']
+      ret_scr  ['0.410', '0.406', '0.486']
+      dev_true ['+0.0', '+0.0', '+0.0']  dev_all ['+0.0', '+0.0', '+0.0']  selfcheck [True, True, True]
+rossler_eps0.02_long     n=3 edges=13  cov_hits=[10, 6, 5] all_full=False  nsel=[23, 11, 14]
+      vps_true      3717.90 ..  3810.75
+      vps_all       2750.65 ..  3145.85
+      vps_screened   614.70 ..   711.65
+      ret_all  ['0.768', '0.722', '0.846']
+      ret_scr  ['0.189', '0.161', '0.176']
+      dev_true ['-44.9', '+161.3', '-43.8']  dev_all ['+29.0', '+28.6', '-6.7']  selfcheck [False, False, False]
+wrote results/scope_screened_merged.json

@@ -31,9 +31,10 @@ published code it reproduces.
 │   ├── llzc20.npz          Git limit; it is published as a Release asset:
 │   └── llzc50.npz          https://github.com/Wang-S-Math/Simplified-Coupled-NG-RC/releases/tag/dataset-n100
 │                           or regenerate it with scripts/make_n100.py.
-├── scripts/                one driver per experiment (131 scripts, see below)
-├── results/                JSON / npz dumps the manuscript numbers are read from
-│   │                       (300 files; the raised-cap, Kuramoto and screened
+├── scripts/                one driver per experiment (139 scripts, see below)
+├── results/                JSON / npz dumps and console logs the manuscript
+│   │                       numbers are read from (332 files; the raised-cap,
+│   │                        Kuramoto, screened and scope-perturbation
 │   │                        artifacts are listed in §4b)
 │   └── trainscale/         per-method training-time measurements
 ├── figures/                PDF of every figure produced for the manuscript
@@ -183,6 +184,8 @@ python scripts/run_sindy_infer.py                                     # E9a: SIN
 python scripts/run_te_fullstate.py                                    # E9b: transfer entropy with no y-component restriction -> results/te_fullstate.json
 python scripts/run_auc_bootstrap.py                                   # E9e: node-bootstrap 95% CIs on every tab:basecomp AUC (post-processing of the stored score matrices)
 python scripts/make_infer_fig_oos.py                                # renders fig15/16_*_oos from results/infer*.json
+python scripts/run_infer_n20n50_r276.py                             # tab:inferlarge rows: the tab:inferfpr estimator re-run at N = 20/50 -> results/infer_table_n20n50.json
+python scripts/run_infer_insample_r278.py                           # its "in sample" diagnostic rows: same estimator on the training-fit score G_in, FPR ladder + cover-all cut-offs -> results/infer_table_insample.json
 ```
 
 `run_sindy_infer.py` builds the SINDy dictionary `[1, x, quad(x)]` (constant +
@@ -232,7 +235,7 @@ python scripts/make_fig_lyap_overlay.py   # fig20 overlay (learned vs true spect
 
 The experiments whose best starts had been censored by the 3000-step rollout
 cap were rerun with the cap raised above the observed horizons, so no test
-start is truncated.  These drivers back Tables VIII/X/XI/XVII, the
+start is truncated.  These drivers back Tables VIII/X/XI/XVI, the
 synchronised-regimes paragraph of §IV.D and Fig. 17.  Each writes its own
 dump under `results/`; the earlier dumps are left untouched.
 
@@ -241,6 +244,7 @@ dump under `results/`; the earlier dumps are left untouched.
 python scripts/run_epssweep_cap3000.py 0.30     # one eps per run -> results/epssweep_cap3000_0.30.json; summary: epssweep_cap3000.json
 python scripts/make_fig_validity_cap3000.py     # -> figures/fig17_validity.pdf
 python scripts/run_rossler_cap6000.py           # -> results/rossler_cap6000.json (+ _0.02 / _0.05 shards)
+python scripts/run_rossler_cap6000_fitnorm.py   # Table X (current values): same rerun with the input rescaling taken over the FITTING block only -> results/rossler_cap6000_fitnorm.json
 python scripts/run_families_cap1200.py          # -> results/families_cap1200_{lin,quad_self,tanh,tgt_nbr}.json (tanh auxiliary)
 python scripts/run_tgt_strength_cap1200.py      # -> results/tgt_nbr_strength_cap1200.json
 python scripts/run_ws7_cap5000.py               # -> results/topo_ws7_cap5000.json
@@ -276,24 +280,51 @@ python scripts/check_kuramoto_ranks.py          # -> results/kuramoto_ranks.json
 the T2 and T3 designs at ε = 0.20 quoted in §IV.D.2 (rank 55/54/55 at nodes
 0, 4, 5 for T2 and 65 for T3, against 93–94 elsewhere).
 
-Table XVII's screened-library column — the deployable zero-threshold graph
-`W_hat = {g_ij > 0}` of §IV.F.1 — comes from `run_scope_screened.py`.  Its
+The `scope_screened` family backs the two all-neighbour ("permissive") and
+self-check channels behind the scope table `tab:inferscope`: for every row it
+recomputes the true-library and all-neighbour VPS in one round and asserts
+agreement with the archived reference (<1e-6), which is what makes the
+permissive column same-round comparable with the true column.  Its
 `--only=` / `--seeds=` flags select row / seed shards (run from the repository
 root so `--out=results/...` resolves correctly); `collect_screened.py` folds
-the dump and its shards into one record per (case, seed), so the true, all and
-screened VPS columns are same-round and mutually comparable:
+the dump and its shards into one record per (case, seed), writing
+`results/scope_screened_merged.json` (the provenance `_src` field is stored
+repo-relative).  `run_scope_screened_ext.py` adds the later seeds of the cheap
+rows to the same channel, and `run_scope_scr_auc.py` back-fills the screening
+AUC of those extended rows without repeating any fit or rollout:
 
 ```bash
 python scripts/run_scope_screened.py                                          # -> results/scope_screened.json
 python scripts/run_scope_screened.py --out=results/scope_scr_graph.json --only=ba7,dense7
+python scripts/run_scope_screened_ext.py                                      # -> results/scope_scr_ext.json
+python scripts/run_scope_scr_auc.py                                           # fills the "auc" field in scope_scr_ext.json
 python scripts/collect_screened.py                                             # -> results/scope_screened_merged.json
 ```
+
+The constructive +2 / −2 perturbation rows of `tab:inferscope` (ZCNG adds two
+uniformly drawn non-edges, JCNG drops two uniformly drawn true edges — no
+score, no threshold) come from `run_scope_zj_r274.py`, one driver call per row
+shard, and `collect_zj_r274.py` folds the shards into the per-seed table view
+the manuscript's horizon columns are read from:
+
+```bash
+python scripts/run_scope_zj_r274.py                       # all rows, own seeds -> results/scope_zj_<case>.json
+python scripts/run_scope_zj_r274.py --rows=ba7,dense7     # row sharding (parallel-safe)
+python scripts/run_scope_zj_r274.py --rows=fam_cubic_p3 --seeds=1
+python scripts/collect_zj_r274.py                         # -> results/scope_zj_table.json + console retention
+```
+
+`check_topo_graphs.py` audits the two graph constructions the manuscript draws
+— the regular floor((N−1)/2)-in-degree dense block of Table XIII and the
+Bernoulli(0.6) / BA scope graphs of §IV.F — and writes
+`results/tab_topo_graph_check.json`, pinning the edge counts the captions
+quote (21/180/1200/4900; 25; 10).
 
 ### 5. External baselines (PCMCI / TE / LASSO) and timings
 
 ```bash
 OMP_NUM_THREADS=1 python scripts/run_base_best.py        # unified-tuning baseline config -> results/base_best.json
-OMP_NUM_THREADS=1 python scripts/run_base_table.py       # baseline comparison table (Table XVIII, §IV.F baselines)
+OMP_NUM_THREADS=1 python scripts/run_base_table.py       # baseline comparison table (Table XIX, §IV.F baselines)
 OMP_NUM_THREADS=1 python scripts/timing.py               # per-method training times (Table II / Figs. 7-14)
 ```
 
@@ -342,11 +373,11 @@ them from `results/`.  The three schematic figures (fig01–03) come from
   raised-cap rerun overwrites them: every such rerun writes a new, separately
   named dump.
 * The permissive-library paragraph of §IV.F was condensed into the two-sentence
-  lead-in of Table XVII (now in §IV.F.2); the table data come from the same
+  lead-in of Table XVI (now in §IV.F.2); the table data come from the same
   drivers, and no reported number was changed.
 * The rollout cap was raised for the experiments listed in §4b so that no test
-  start is censored.  Diagnostic sweeps superseded by the τ=0 rewrite of
-  Table XVII (VCS / score-λ / threshold-sweep) and print-only table
+  start is censored.  Diagnostic sweeps superseded by the threshold-free
+  rewrite of Table XVI (VCS / score-λ / threshold-sweep) and print-only table
   summarisers are deliberately not shipped: nothing in the current manuscript
   is computed from them.
 * Two controls of the earlier draft were removed from the manuscript during

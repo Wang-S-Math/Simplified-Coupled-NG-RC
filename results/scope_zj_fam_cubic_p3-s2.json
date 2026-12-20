@@ -1,0 +1,42 @@
+[
+ {
+  "case": "fam_cubic_p3",
+  "seed": 2,
+  "mode": "scng",
+  "draw_seed": null,
+  "edges": 13,
+  "nfeat": 2620.4285714285716,
+  "lam": 3.1622776601683795e-10,
+  "capped": 0.0,
+  "vps": 439.65,
+  "ref": 439.65,
+  "dev": 0.0,
+  "secs": 119.5
+ },
+ {
+  "case": "fam_cubic_p3",
+  "seed": 2,
+  "mode": "z",
+  "draw_seed": 2742,
+  "edges": 15,
+  "nfeat": 3398.285714285714,
+  "lam": 1e-09,
+  "capped": 0.0,
+  "vps": 415.6,
+  "ret": 0.9452973956556353,
+  "secs": 196.9
+ },
+ {
+  "case": "fam_cubic_p3",
+  "seed": 2,
+  "mode": "j",
+  "draw_seed": 2742,
+  "edges": 11,
+  "nfeat": 2050.8571428571427,
+  "lam": 0.0001,
+  "capped": 0.0,
+  "vps": 45.85,
+  "ret": 0.10428750142158535,
+  "secs": 56.7
+ }
+]

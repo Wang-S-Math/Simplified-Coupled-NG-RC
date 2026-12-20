@@ -1,0 +1,22 @@
+baseline_eps0.30       s2 NEW  true=  351.8 all=  337.6 screened=  359.3 (  0%cap, lam=1e-08) cov@0=1.000 kept_true=13/13 scr_edges=16 ret 1.02 | 0.96 [16.7s]
+baseline_eps0.30       s3 NEW  true=  331.0 all=  337.2 screened=  108.0 (  0%cap, lam=1e-08) cov@0=0.923 kept_true=12/13 scr_edges=14 ret 0.33 | 1.02 [15.2s]
+baseline_eps0.30       s4 NEW  true=  343.7 all=  338.9 screened=  326.9 (  0%cap, lam=1e-07) cov@0=1.000 kept_true=13/13 scr_edges=14 ret 0.95 | 0.99 [15.0s]
+fam_diffusive          s3 NEW  true=  535.0 all=  457.8 screened=   63.9 (  0%cap, lam=1e-01) cov@0=0.538 kept_true=7/13 scr_edges=15 ret 0.12 | 0.86 [15.0s]
+fam_diffusive          s4 NEW  true=  392.3 all=  310.0 screened=   63.7 (  0%cap, lam=3e-05) cov@0=0.462 kept_true=6/13 scr_edges=10 ret 0.16 | 0.79 [14.7s]
+fam_quad_diffusive     s3 NEW  true=  642.0 all=  412.1 screened=  172.9 (  0%cap, lam=3e-06) cov@0=0.154 kept_true=2/13 scr_edges=8 ret 0.27 | 0.64 [14.5s]
+fam_quad_diffusive     s4 NEW  true=  469.6 all=  456.8 screened=  120.0 (  0%cap, lam=3e-05) cov@0=0.538 kept_true=7/13 scr_edges=13 ret 0.26 | 0.97 [14.8s]
+fam_multiplicative     s3 NEW  true=  511.8 all=  413.4 screened=   90.9 (  0%cap, lam=1e-05) cov@0=0.308 kept_true=4/13 scr_edges=12 ret 0.18 | 0.81 [14.6s]
+fam_multiplicative     s4 NEW  true=  660.6 all=  552.6 screened=  242.3 (  0%cap, lam=1e-05) cov@0=0.846 kept_true=11/13 scr_edges=30 ret 0.37 | 0.84 [16.4s]
+ba7                    s3 NEW  true=  363.5 all=  366.9 screened=  370.8 (  0%cap, lam=1e-08) cov@0=1.000 kept_true=10/10 scr_edges=12 ret 1.02 | 1.01 [14.4s]
+ba7                    s4 NEW  true=  366.4 all=  385.6 screened=  366.9 (  0%cap, lam=1e-08) cov@0=1.000 kept_true=10/10 scr_edges=11 ret 1.00 | 1.05 [14.3s]
+dense7                 s3 NEW  true=  347.3 all=  355.4 screened=   72.3 (  0%cap, lam=1e-04) cov@0=0.720 kept_true=18/25 scr_edges=21 ret 0.21 | 1.02 [16.6s]
+dense7                 s4 NEW  true=  414.7 all=  405.9 screened=   86.8 (  0%cap, lam=3e-06) cov@0=0.680 kept_true=17/25 scr_edges=17 ret 0.21 | 0.98 [16.1s]
+
+saved 
+--- new-seed coverage summary ---
+ba7                    kept_true=[10, 10]
+baseline_eps0.30       kept_true=[13, 12, 13]
+dense7                 kept_true=[18, 17]
+fam_diffusive          kept_true=[7, 6]
+fam_multiplicative     kept_true=[4, 11]
+fam_quad_diffusive     kept_true=[2, 7]

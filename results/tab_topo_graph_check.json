@@ -1,0 +1,35 @@
+{
+ "dense_N7": {
+  "E": 21,
+  "indeg_min": 3,
+  "indeg_max": 3,
+  "indeg_mean": 3.0
+ },
+ "dense_N20": {
+  "E": 180,
+  "indeg_min": 9,
+  "indeg_max": 9,
+  "indeg_mean": 9.0
+ },
+ "dense_N50": {
+  "E": 1200,
+  "indeg_min": 24,
+  "indeg_max": 24,
+  "indeg_mean": 24.0
+ },
+ "dense_N100": {
+  "E": 4900,
+  "indeg_min": 49,
+  "indeg_max": 49,
+  "indeg_mean": 49.0
+ },
+ "inferscope_dense_N7": {
+  "E": 25,
+  "indeg_min": 2,
+  "indeg_max": 5,
+  "indeg_mean": 3.5714285714285716
+ },
+ "inferscope_ba_N7": {
+  "E": 10
+ }
+}

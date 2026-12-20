@@ -1,0 +1,22 @@
+fam_multiplicative     s0 SCNG OK vps=   636.8 (ref=636.75) dev=0.0 lam=3e-09 [7.4s]
+fam_multiplicative     s0 Z  vps=   645.8 ret=1.014 lam=3e-09 (  0%cap) [7.3s]
+fam_multiplicative     s0 J  vps=   121.8 ret=0.191 lam=3e-07 (  0%cap) [8.4s]
+fam_multiplicative     s1 SCNG OK vps=   520.6 (ref=520.6) dev=0.0 lam=1e-09 [8.3s]
+fam_multiplicative     s1 Z  vps=   510.6 ret=0.981 lam=1e-09 (  0%cap) [8.4s]
+fam_multiplicative     s1 J  vps=   133.7 ret=0.257 lam=1e-09 (  0%cap) [7.1s]
+fam_multiplicative     s2 SCNG OK vps=   677.8 (ref=677.8) dev=0.0 lam=1e-08 [4.8s]
+fam_multiplicative     s2 Z  vps=   694.0 ret=1.024 lam=1e-08 (  0%cap) [7.4s]
+fam_multiplicative     s2 J  vps=   292.6 ret=0.432 lam=3e-09 (  0%cap) [7.8s]
+fam_multiplicative     s3 SCNG OK vps=   511.8 (ref=511.75) dev=0.0 lam=1e-08 [6.6s]
+fam_multiplicative     s3 Z  vps=   516.9 ret=1.010 lam=3e-09 (  0%cap) [8.3s]
+fam_multiplicative     s3 J  vps=   184.3 ret=0.360 lam=1e-08 (  0%cap) [8.5s]
+fam_multiplicative     s4 SCNG OK vps=   660.6 (ref=660.65) dev=0.0 lam=1e-08 [6.7s]
+fam_multiplicative     s4 Z  vps=   595.7 ret=0.902 lam=1e-08 (  0%cap) [8.9s]
+fam_multiplicative     s4 J  vps=   149.4 ret=0.226 lam=3e-07 (  0%cap) [7.3s]
+
+saved results/scope_zj_fam_multiplicative.json
+fam_multiplicative     s0 scng=   636.8 z=   645.8 j=   121.8
+fam_multiplicative     s1 scng=   520.6 z=   510.6 j=   133.7
+fam_multiplicative     s2 scng=   677.8 z=   694.0 j=   292.6
+fam_multiplicative     s3 scng=   511.8 z=   516.9 j=   184.3
+fam_multiplicative     s4 scng=   660.6 z=   595.7 j=   149.4

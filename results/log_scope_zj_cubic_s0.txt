@@ -1,0 +1,16 @@
+scripts\run_p3_unified.py:100: RuntimeWarning: overflow encountered in multiply
+  q *= V[:, idx[:, c]]
+scripts\run_p3_unified.py:104: RuntimeWarning: invalid value encountered in matmul
+  nxt[:, i * d:(i + 1) * d] = F @ w[i]
+scngrc\exp.py:117: RuntimeWarning: overflow encountered in square
+  rmse = np.sqrt(np.mean(err ** 2, axis=-1))          # (n,R)
+scripts\run_p3_unified.py:104: RuntimeWarning: overflow encountered in matmul
+  nxt[:, i * d:(i + 1) * d] = F @ w[i]
+fam_cubic_p3           s0 SCNG OK vps=   674.0 (ref=674.0) dev=0.0 lam=3e-09 [119.5s]
+fam_cubic_p3           s0 Z  vps=   659.5 ret=0.978 lam=1e-09 (  0%cap) [138.4s]
+scngrc\exp.py:116: RuntimeWarning: overflow encountered in divide
+  err = (pred - truth) / sd
+fam_cubic_p3           s0 J  vps=   133.2 ret=0.198 lam=3e-05 (  0%cap) [52.4s]
+
+saved results/scope_zj_fam_cubic_p3-s0.json
+fam_cubic_p3           s0 scng=   674.0 z=   659.5 j=   133.2

@@ -1,0 +1,22 @@
+fam_quad_diffusive     s0 SCNG OK vps=   470.2 (ref=470.2) dev=0.0 lam=1e-06 [7.3s]
+fam_quad_diffusive     s0 Z  vps=   409.9 ret=0.872 lam=3e-06 (  0%cap) [7.3s]
+fam_quad_diffusive     s0 J  vps=   159.3 ret=0.339 lam=1e-06 (  0%cap) [8.1s]
+fam_quad_diffusive     s1 SCNG OK vps=   670.1 (ref=670.15) dev=0.0 lam=3e-07 [8.4s]
+fam_quad_diffusive     s1 Z  vps=   672.1 ret=1.003 lam=1e-06 (  0%cap) [8.5s]
+fam_quad_diffusive     s1 J  vps=   398.4 ret=0.594 lam=3e-02 (  0%cap) [7.8s]
+fam_quad_diffusive     s2 SCNG OK vps=   587.2 (ref=587.25) dev=0.0 lam=3e-07 [4.2s]
+fam_quad_diffusive     s2 Z  vps=   578.5 ret=0.985 lam=3e-07 (  0%cap) [7.4s]
+fam_quad_diffusive     s2 J  vps=   387.1 ret=0.659 lam=1e-04 (  0%cap) [7.7s]
+fam_quad_diffusive     s3 SCNG OK vps=   642.0 (ref=642.05) dev=0.0 lam=1e-06 [6.3s]
+fam_quad_diffusive     s3 Z  vps=   628.5 ret=0.979 lam=1e-06 (  0%cap) [8.7s]
+fam_quad_diffusive     s3 J  vps=   281.2 ret=0.438 lam=3e-05 (  0%cap) [8.2s]
+fam_quad_diffusive     s4 SCNG OK vps=   469.6 (ref=469.65) dev=0.0 lam=3e-06 [6.9s]
+fam_quad_diffusive     s4 Z  vps=   470.8 ret=1.002 lam=3e-06 (  0%cap) [8.7s]
+fam_quad_diffusive     s4 J  vps=   139.6 ret=0.297 lam=1e-03 (  0%cap) [7.1s]
+
+saved results/scope_zj_fam_quad_diffusive.json
+fam_quad_diffusive     s0 scng=   470.2 z=   409.9 j=   159.3
+fam_quad_diffusive     s1 scng=   670.1 z=   672.1 j=   398.4
+fam_quad_diffusive     s2 scng=   587.2 z=   578.5 j=   387.1
+fam_quad_diffusive     s3 scng=   642.0 z=   628.5 j=   281.2
+fam_quad_diffusive     s4 scng=   469.6 z=   470.8 j=   139.6

@@ -1,0 +1,22 @@
+fam_diffusive          s0 SCNG OK vps=   583.0 (ref=583.05) dev=0.0 lam=3e-09 [7.3s]
+fam_diffusive          s0 Z  vps=   587.0 ret=1.007 lam=3e-09 (  0%cap) [7.5s]
+fam_diffusive          s0 J  vps=   184.6 ret=0.317 lam=3e-03 (  0%cap) [8.2s]
+fam_diffusive          s1 SCNG OK vps=   761.1 (ref=761.15) dev=0.0 lam=1e-07 [7.8s]
+fam_diffusive          s1 Z  vps=   753.0 ret=0.989 lam=1e-07 (  0%cap) [8.4s]
+fam_diffusive          s1 J  vps=   159.8 ret=0.210 lam=1e-01 (  0%cap) [7.9s]
+fam_diffusive          s2 SCNG OK vps=   494.0 (ref=494.0) dev=0.0 lam=1e-08 [5.3s]
+fam_diffusive          s2 Z  vps=   429.4 ret=0.869 lam=3e-07 (  0%cap) [5.2s]
+fam_diffusive          s2 J  vps=   281.3 ret=0.569 lam=1e-07 (  0%cap) [7.7s]
+fam_diffusive          s3 SCNG OK vps=   535.0 (ref=534.95) dev=0.0 lam=1e-08 [7.2s]
+fam_diffusive          s3 Z  vps=   530.6 ret=0.992 lam=1e-08 (  0%cap) [7.7s]
+fam_diffusive          s3 J  vps=   107.0 ret=0.200 lam=1e-03 (  0%cap) [7.9s]
+fam_diffusive          s4 SCNG OK vps=   392.3 (ref=392.3) dev=0.0 lam=3e-08 [8.7s]
+fam_diffusive          s4 Z  vps=   370.4 ret=0.944 lam=1e-07 (  0%cap) [7.7s]
+fam_diffusive          s4 J  vps=    81.7 ret=0.208 lam=3e-04 (  0%cap) [8.0s]
+
+saved results/scope_zj_fam_diffusive.json
+fam_diffusive          s0 scng=   583.0 z=   587.0 j=   184.6
+fam_diffusive          s1 scng=   761.1 z=   753.0 j=   159.8
+fam_diffusive          s2 scng=   494.0 z=   429.4 j=   281.3
+fam_diffusive          s3 scng=   535.0 z=   530.6 j=   107.0
+fam_diffusive          s4 scng=   392.3 z=   370.4 j=    81.7

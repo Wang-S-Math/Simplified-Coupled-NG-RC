@@ -1,0 +1,14 @@
+=== N=20  true edges 56  density 0.147  non-edges 324  AUC_in=0.998  AUC_out=0.883
+  truth                                lam=1e-08 F= 307.0 VPS= 320.5 [270,370] mean= 315.2 E1=1.35e-05 zero-in=2 (   5.5s)
+  in-sample abs rho=0.0223 (FPR<=0.05) lam=1e-05 F= 374.5 VPS= 151.0 [98,190] mean= 144.6 E1=8.73e-05 zero-in=2 (   6.3s)
+  in-sample abs rho=0.0199 (FPR<=0.15) lam=1e-08 F= 518.5 VPS= 305.0 [269,354] mean= 307.4 E1=1.33e-05 zero-in=2 (   8.5s)
+  in-sample abs rho=0.0177 (FPR<=0.25) lam=3e-08 F= 671.5 VPS= 305.0 [260,349] mean= 303.1 E1=1.58e-05 zero-in=2 (  11.3s)
+  in-sample cover-all rho=0.0215       lam=1e-08 F= 433.0 VPS= 311.5 [271,362] mean= 313.4 E1=1.34e-05 zero-in=2 (   7.1s)
+=== N=50  true edges 151  density 0.062  non-edges 2299  AUC_in=0.996  AUC_out=0.842
+  truth                                lam=1e-08 F= 326.8 VPS= 269.0 [247,294] mean= 270.2 E1=1.32e-05 zero-in=4 (  14.1s)
+  in-sample abs rho=0.0233 (FPR<=0.05) lam=1e-06 F= 524.8 VPS= 137.0 [121,169] mean= 144.2 E1=4.85e-05 zero-in=4 (  22.5s)
+  in-sample abs rho=0.0194 (FPR<=0.15) lam=3e-08 F= 935.2 VPS= 171.5 [151,234] mean= 188.7 E1=1.65e-05 zero-in=4 (  50.3s)
+  in-sample abs rho=0.0171 (FPR<=0.25) lam=1e-08 F=1349.2 VPS= 233.5 [196,269] mean= 229.1 E1=1.20e-05 zero-in=4 (  91.1s)
+  in-sample cover-all rho=0.0179       lam=1e-08 F=1210.6 VPS= 254.0 [228,277] mean= 245.0 E1=1.22e-05 zero-in=4 (  75.8s)
+
+wrote results/infer_table_insample.json

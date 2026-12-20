@@ -1,0 +1,10 @@
+=== N=20  true edges 56  ordered pairs 380  non-edges 324
+  truth                                lam=1e-08 F= 307.0 VPS= 320.5 [270,370] mean= 315.2 E1=1.35e-05 zero-in=2 (   5.4s)
+  out-of-sample rowmax rho=0.1         lam=3e-03 F= 244.0 VPS=  51.0 [41,62] mean=  53.5 E1=8.59e-04 zero-in=2 (   4.6s)
+  out-of-sample abs rho=-0.0044 (FPR<=0.05) lam=3e-05 F= 320.5 VPS=  57.5 [44,71] mean=  60.1 E1=1.88e-04 zero-in=0 (   5.5s)
+=== N=50  true edges 151  ordered pairs 2450  non-edges 2299
+  truth                                lam=1e-08 F= 326.8 VPS= 269.0 [247,294] mean= 270.2 E1=1.32e-05 zero-in=4 (  14.0s)
+  out-of-sample rowmax rho=0.1         lam=3e-04 F= 272.8 VPS=  45.0 [35,59] mean=  47.4 E1=3.94e-04 zero-in=1 (  12.2s)
+  out-of-sample abs rho=-0.0050 (FPR<=0.05) lam=3e-04 F= 454.6 VPS=  44.5 [35,60] mean=  47.9 E1=3.68e-04 zero-in=0 (  18.0s)
+
+wrote results/infer_table_n20n50.json

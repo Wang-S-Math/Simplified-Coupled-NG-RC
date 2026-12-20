@@ -1,0 +1,22 @@
+baseline_eps0.30       s0 SCNG OK vps=   342.4 (ref=342.45) dev=0.0 lam=1e-08 [8.2s]
+baseline_eps0.30       s0 Z  vps=   344.6 ret=1.006 lam=1e-08 (  0%cap) [9.1s]
+baseline_eps0.30       s0 J  vps=    85.8 ret=0.251 lam=1e-04 (  0%cap) [6.5s]
+baseline_eps0.30       s1 SCNG OK vps=   349.6 (ref=349.55) dev=0.0 lam=1e-08 [7.2s]
+baseline_eps0.30       s1 Z  vps=   355.1 ret=1.016 lam=1e-08 (  0%cap) [9.7s]
+baseline_eps0.30       s1 J  vps=    87.7 ret=0.251 lam=3e-05 (  0%cap) [6.8s]
+baseline_eps0.30       s2 SCNG OK vps=   351.8 (ref=351.8) dev=0.0 lam=1e-08 [5.5s]
+baseline_eps0.30       s2 Z  vps=   353.6 ret=1.005 lam=1e-08 (  0%cap) [4.0s]
+baseline_eps0.30       s2 J  vps=    75.2 ret=0.214 lam=3e-07 (  0%cap) [3.6s]
+baseline_eps0.30       s3 SCNG r266-round vps=   330.9 (ref=331.0) dev=-0.05000000000001137 lam=1e-08 [3.8s]
+baseline_eps0.30       s3 Z  vps=   327.1 ret=0.988 lam=1e-08 (  0%cap) [4.0s]
+baseline_eps0.30       s3 J  vps=    72.7 ret=0.220 lam=3e-03 (  0%cap) [3.7s]
+baseline_eps0.30       s4 SCNG OK vps=   343.7 (ref=343.7) dev=0.0 lam=3e-08 [3.9s]
+baseline_eps0.30       s4 Z  vps=   341.1 ret=0.993 lam=1e-07 (  0%cap) [4.1s]
+baseline_eps0.30       s4 J  vps=    75.5 ret=0.220 lam=3e-03 (  0%cap) [3.7s]
+
+saved results/scope_zj_baseline_eps0.30.json
+baseline_eps0.30       s0 scng=   342.4 z=   344.6 j=    85.8
+baseline_eps0.30       s1 scng=   349.6 z=   355.1 j=    87.7
+baseline_eps0.30       s2 scng=   351.8 z=   353.6 j=    75.2
+baseline_eps0.30       s3 scng=   330.9 z=   327.1 j=    72.7
+baseline_eps0.30       s4 scng=   343.7 z=   341.1 j=    75.5

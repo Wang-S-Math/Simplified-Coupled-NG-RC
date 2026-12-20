@@ -1,4 +1,4 @@
-"""Per-row summary for the restructured Table XVII.
+"""Per-row summary for the restructured Table XVI.
 
 Folds results/scope_screened.json and the results/scope_scr_*.json shards
 into one record per (case, seed), so that the true, all and screened VPS
@@ -23,7 +23,9 @@ recs = []
 for f in files:
     for r in json.load(open(f, encoding='utf-8')):
         if 'case' in r:
-            r['_src'] = f
+            # store the provenance path relative to the repo root, with forward
+            # slashes, so the artifact is portable across checkouts and machines
+            r['_src'] = _os.path.relpath(f, _ROOT).replace(_os.sep, '/')
             recs.append(r)
 print('records collected:', len(recs))
 by = {}
@@ -49,8 +51,10 @@ for c in cases:
         print('      %-12s %8.2f .. %8.2f' % (k, lo, hi))
     print('      ret_all  %s' % ['%.3f' % r['ret_all'] for r in rs])
     print('      ret_scr  %s' % ['%.3f' % r['ret_scr'] for r in rs])
+    def dfmt(v):
+        return 'n/a' if v is None else '%+.1f' % v
     print('      dev_true %s  dev_all %s  selfcheck %s' % (
-        ['%+.1f' % r['dev_true'] for r in rs], ['%+.1f' % r['dev_all'] for r in rs],
+        [dfmt(r['dev_true']) for r in rs], [dfmt(r['dev_all']) for r in rs],
         [r['selfcheck'] for r in rs]))
 json.dump(sorted(by.values(), key=lambda r: (r['case'], r['seed'])),
           open(os.path.join(_ROOT, "results", "scope_screened_merged.json"), "w"), indent=1)

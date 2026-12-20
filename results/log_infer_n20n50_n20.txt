@@ -1,0 +1,6 @@
+=== N=20  true edges 56  ordered pairs 380  non-edges 324
+  truth                                lam=1e-08 F= 307.0 VPS= 320.5 [270,370] mean= 315.2 E1=1.35e-05 zero-in=2 (   5.4s)
+  out-of-sample rowmax rho=0.1         lam=3e-03 F= 244.0 VPS=  51.0 [41,62] mean=  53.5 E1=8.59e-04 zero-in=2 (   4.5s)
+  out-of-sample abs rho=-0.0044 (FPR<=0.05) lam=3e-05 F= 320.5 VPS=  57.5 [44,71] mean=  60.1 E1=1.88e-04 zero-in=0 (   5.5s)
+
+wrote results/infer_table_n20n50.json
