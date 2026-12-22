@@ -31,9 +31,9 @@ published code it reproduces.
 │   ├── llzc20.npz          Git limit; it is published as a Release asset:
 │   └── llzc50.npz          https://github.com/Wang-S-Math/Simplified-Coupled-NG-RC/releases/tag/dataset-n100
 │                           or regenerate it with scripts/make_n100.py.
-├── scripts/                one driver per experiment (157 scripts, see below)
+├── scripts/                one driver per experiment (158 scripts, see below)
 ├── results/                JSON / npz dumps and console logs the manuscript
-│   │                       numbers are read from (353 files; the raised-cap,
+│   │                       numbers are read from (354 files; the raised-cap,
 │   │                        Kuramoto, screened and scope-perturbation
 │   │                        artifacts are listed in §4b)
 │   └── trainscale/         per-method training-time measurements
@@ -247,7 +247,7 @@ python scripts/run_rossler_cap6000.py           # -> results/rossler_cap6000.jso
 python scripts/run_rossler_cap6000_fitnorm.py   # Table X (current values): same rerun with the input rescaling taken over the FITTING block only -> results/rossler_cap6000_fitnorm.json
 python scripts/run_families_cap1200.py          # -> results/families_cap1200_{lin,quad_self,tanh,tgt_nbr}.json (tanh auxiliary)
 python scripts/run_tgt_strength_cap1200.py      # -> results/tgt_nbr_strength_cap1200.json
-python scripts/run_ws7_cap5000.py               # -> results/topo_ws7_cap5000.json
+python scripts/run_ws7_cap5000.py               # -> results/topo_ws7_cap5000.json  (probe only -- see note below)
 python scripts/run_noise_cap1000.py             # -> results/noise_cap1000.json
 
 # §IV.D synchronised regimes: the two evidence dumps quoted in the prose
@@ -262,6 +262,21 @@ transverse Lyapunov exponent and order parameter at ε = 0.3 / 1 / 3 / 8.
 `run_ps_transverse.py` measures the γ₂₁ rows separately because
 `results/ps.json` stores the laplacian block of `run_ps2.py`.
 
+One note on the Watts-Strogatz row of the topology table (`tab:topo`, N = 7):
+the manuscript reports **1 376 steps**, the VPS mean stored in
+`results/topo_full.json` (key `7_ws`) under the shared protocol of that table --
+fit / validation / test = 12 000 / 3 600 / 10 400 samples, a 3 000-step
+reporting cap with the validation rollout as long as the reported horizon,
+measurement from 12 steps, 12 test starts, single-threaded BLAS -- as produced
+by `run_topo_full.py` and refilled for the `er2` / `ws` families by
+`run_gap_topo.py`.  `run_ws7_cap5000.py` is a separate uncensoring probe on the
+same graph (identical `r`): it raises the cap and the validation rollout to
+5 000 and re-splits the record into 12 000 / 6 000 / 8 000, which changes the
+selected lambda (3.2e-10 against 1e-10) and gives VPS = 1 404.  That number
+belongs to the probe's protocol, not to `tab:topo`, so the two dumps must not be
+mixed; the probe's dump is kept only to show that the reported horizon is not an
+artefact of the cap (0 censored starts against 1 in the 3 000-step run).
+
 The Kuramoto axis of Table X comes from
 four drivers, one self-check and one design-rank audit; they share
 `run_kuramoto.py`'s record and the `cc_sets` construction of
@@ -274,6 +289,7 @@ python scripts/run_kuramoto_zj.py               # -> results/kuramoto_zj.json
 python scripts/run_kuramoto_graph.py            # -> results/kuramoto_graph.json
 python scripts/check_kuramoto_dt05.py           # -> results/kuramoto_zj_dt05.json
 python scripts/check_kuramoto_ranks.py          # -> results/kuramoto_ranks.json (per-node design ranks, T2/T3)
+python scripts/run_rawphase_control.py          # -> results/rawphase_control.json (unwrapped-phase negative control)
 ```
 
 `kuramoto_ranks.json` holds the per-node feature counts and numerical ranks of
@@ -360,6 +376,16 @@ drivers pin BLAS to one thread before importing numpy.  The Kuramoto phase
 velocities are bilinear in the lifted (cos, sin) variables and the lifted
 vector field is cubic, so the quadratic library is only a low-order polynomial
 approximation.
+
+The sentence that reports the unwrapped-phase negative control (`11.5`, `3.0`
+and `5.0` steps for LCNG-RC / SCNG-RC / CNG-RC, design condition number
+about `2e19`) is backed by `results/rawphase_control.json` from
+`scripts/run_rawphase_control.py`.  The condition number and the largest
+quadratic feature are fitting-block quantities (span 2.06--280.49 on the fitting
+block, 2.06--446.60 over the whole record, feature maximum 7.9e4 on the fitting
+block against 2.0e5 over the record), which is why the prose quotes the fitting
+block only; the horizons are medians over the 20 test starts and are identical
+under both lambda-selection conventions the driver computes.
 
 ### 6. Regenerate / obtain the N = 100 dataset (Release asset)
 
