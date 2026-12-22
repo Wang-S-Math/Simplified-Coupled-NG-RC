@@ -1,0 +1,117 @@
+{
+ "protocol": "node bootstrap B=1000, fresh default_rng(12345) per score matrix (order-independent); percentile 2.5/97.5",
+ "N20": {
+  "raw": {
+   "AUC": 0.435,
+   "CI": [
+    0.287,
+    0.575
+   ]
+  },
+  "centred": {
+   "AUC": 0.956,
+   "CI": [
+    0.883,
+    0.999
+   ]
+  },
+  "te": {
+   "AUC": 0.646,
+   "CI": [
+    0.568,
+    0.754
+   ]
+  },
+  "sindy": {
+   "AUC": 0.853,
+   "CI": [
+    0.76,
+    0.95
+   ]
+  }
+ },
+ "N7_confirm": {
+  "raw": {
+   "AUC": 0.748,
+   "CI": [
+    0.303,
+    0.812
+   ],
+   "published": null
+  },
+  "centred": {
+   "AUC": 1.0,
+   "CI": [
+    1.0,
+    1.0
+   ],
+   "published": null
+  },
+  "te": {
+   "AUC": 0.692,
+   "CI": [
+    0.507,
+    1.0
+   ],
+   "published": [
+    0.692,
+    0.514,
+    1.0
+   ]
+  },
+  "sindy": {
+   "AUC": 0.958,
+   "CI": [
+    0.882,
+    1.0
+   ],
+   "published": [
+    0.958,
+    0.881,
+    1.0
+   ]
+  }
+ },
+ "N10_confirm": {
+  "raw": {
+   "AUC": 0.595,
+   "CI": [
+    0.258,
+    0.744
+   ],
+   "published": null
+  },
+  "centred": {
+   "AUC": 0.964,
+   "CI": [
+    0.812,
+    1.0
+   ],
+   "published": null
+  },
+  "te": {
+   "AUC": 0.522,
+   "CI": [
+    0.422,
+    0.773
+   ],
+   "published": [
+    0.522,
+    0.43,
+    0.793
+   ]
+  },
+  "sindy": {
+   "AUC": 0.957,
+   "CI": [
+    0.869,
+    1.0
+   ],
+   "published": [
+    0.957,
+    0.868,
+    1.0
+   ]
+  }
+ }
+}

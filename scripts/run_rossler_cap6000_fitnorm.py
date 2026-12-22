@@ -9,6 +9,9 @@ Protocol identical to run_rossler_ladder2.py / run_topo_fill.py except:
   validation = 8000 samples (was 4000), test = 16000 (was 20000),
   split tr/va/te = 10000/8000/16000 on the same 34000-sample record.
 All nine libraries of Table X are computed here for eps in {0.02, 0.05}.
+The table reports the mean over the twelve test starts (`mean`; `vps` is the
+same value, `median` is carried for reference).  BLAS threads are pinned to
+one at the top of this driver, so the dump is reproducible bit-for-bit.
 """
 
 # --- repository layout -------------------------------------------------------
@@ -20,6 +23,10 @@ _ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 for _p in (_ROOT, _os.path.dirname(_os.path.abspath(__file__))):
     if _p not in _sys.path:
         _sys.path.insert(0, _p)
+import os as __os
+for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    __os.environ[_k] = "1"
+
 import json, os, sys, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -89,6 +96,7 @@ def run_eps(eps):
         pt = rol(w_at(best), ts, te)
         v = exp.vps_multi(pt, truth, 0.5, scale=scale)
         rec = dict(nfeat=nf, lam=best, val=bv, vps=float(np.mean(v)),
+                   mean=float(np.mean(v)), median=float(np.median(v)),
                    q1=float(np.percentile(v, 25)), q3=float(np.percentile(v, 75)),
                    vals=[float(x) for x in v])
         print(f"  eps={eps} {key:8s} F={nf:6.0f} lam={best:.0e} VPS={rec['vps']:7.1f} "

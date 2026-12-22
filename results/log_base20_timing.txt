@@ -1,0 +1,3 @@
+pcmci  t=9.8s AUC=0.7269 same_S=True
+lasso  t=603.8s AUC=0.4068 same_S=True
+wrote r311_base20_timing.json

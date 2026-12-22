@@ -7,16 +7,18 @@ Integrated with RK4 at dt = 1e-3, stored every 50 steps (dt_eff = 0.05, the
 sampling at a coarser stride) and every 20 steps (dt_eff = 0.02, the sampling
 used for the Lorenz networks).
 
-The predicted state of each node is (sin theta_i, cos theta_i), d = 2: in these
-coordinates the sine coupling is exactly bilinear, so the vector field is
-polynomial of degree 2 and the p = 2 library is applicable at all.  Predicting
-the unwrapped phase with a polynomial is not an admissible test (the features
-span four orders of magnitude and the map is not polynomial); that negative
-control is reported separately.
+The predicted state of each node is (sin theta_i, cos theta_i), d = 2.  In
+these coordinates the phase velocity is bilinear, but the lifted vector field
+(d/dt)(sin theta_i, cos theta_i) = (cos theta_i, -sin theta_i) * theta_i' is
+cubic, so a quadratic library is only a low-order polynomial approximation.
+Predicting the unwrapped phase with a polynomial is not an admissible test (the
+features span four orders of magnitude and the map is not polynomial); that
+negative control is reported separately.
 
-Protocol as Table III: fit on 10 000 samples, lambda on the remaining 4 000
+Protocol as Table I: fit on 10 000 samples, lambda on the remaining 4 000
 with rollouts as long as the horizon, median over 20 initial conditions inside
-the test block, 600-step cap.
+the test block, 600-step cap.  Table X reads the mean track from
+run_kuramoto_mean.py.
 """
 from __future__ import annotations
 

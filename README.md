@@ -31,9 +31,9 @@ published code it reproduces.
 │   ├── llzc20.npz          Git limit; it is published as a Release asset:
 │   └── llzc50.npz          https://github.com/Wang-S-Math/Simplified-Coupled-NG-RC/releases/tag/dataset-n100
 │                           or regenerate it with scripts/make_n100.py.
-├── scripts/                one driver per experiment (139 scripts, see below)
+├── scripts/                one driver per experiment (157 scripts, see below)
 ├── results/                JSON / npz dumps and console logs the manuscript
-│   │                       numbers are read from (332 files; the raised-cap,
+│   │                       numbers are read from (353 files; the raised-cap,
 │   │                        Kuramoto, screened and scope-perturbation
 │   │                        artifacts are listed in §4b)
 │   └── trainscale/         per-method training-time measurements
@@ -235,7 +235,7 @@ python scripts/make_fig_lyap_overlay.py   # fig20 overlay (learned vs true spect
 
 The experiments whose best starts had been censored by the 3000-step rollout
 cap were rerun with the cap raised above the observed horizons, so no test
-start is truncated.  These drivers back Tables VIII/X/XI/XVI, the
+start is truncated.  These drivers back Tables VIII, X and XV, the
 synchronised-regimes paragraph of §IV.D and Fig. 17.  Each writes its own
 dump under `results/`; the earlier dumps are left untouched.
 
@@ -262,7 +262,7 @@ transverse Lyapunov exponent and order parameter at ε = 0.3 / 1 / 3 / 8.
 `run_ps_transverse.py` measures the γ₂₁ rows separately because
 `results/ps.json` stores the laplacian block of `run_ps2.py`.
 
-The Kuramoto axis of Table XI comes from
+The Kuramoto axis of Table X comes from
 four drivers, one self-check and one design-rank audit; they share
 `run_kuramoto.py`'s record and the `cc_sets` construction of
 `run_kuramoto_graph.py`:
@@ -315,7 +315,7 @@ python scripts/collect_zj_r274.py                         # -> results/scope_zj_
 ```
 
 `check_topo_graphs.py` audits the two graph constructions the manuscript draws
-— the regular floor((N−1)/2)-in-degree dense block of Table XIII and the
+— the regular floor((N−1)/2)-in-degree dense block of Table XII and the
 Bernoulli(0.6) / BA scope graphs of §IV.F — and writes
 `results/tab_topo_graph_check.json`, pinning the edge counts the captions
 quote (21/180/1200/4900; 25; 10).
@@ -324,9 +324,42 @@ quote (21/180/1200/4900; 25; 10).
 
 ```bash
 OMP_NUM_THREADS=1 python scripts/run_base_best.py        # unified-tuning baseline config -> results/base_best.json
-OMP_NUM_THREADS=1 python scripts/run_base_table.py       # baseline comparison table (Table XIX, §IV.F baselines)
+OMP_NUM_THREADS=1 python scripts/run_base_table.py       # baseline comparison table (Table XVIII, §IV.F baselines)
 OMP_NUM_THREADS=1 python scripts/timing.py               # per-method training times (Table II / Figs. 7-14)
 ```
+
+### 5b. Inference-chain drivers and the Table X mean track (§IV.F)
+
+The revision-round drivers for the score matrices, the six global rankings and
+the Table XVIII entries are shipped as standalone scripts; they import each
+other by name and write into `results/`:
+
+```bash
+python scripts/run_zw_scores.py          # raw / row-centred Eq.(15) matrices -> results/zw_scores.json, zw_scores_val.json
+python scripts/run_zw_improved.py        # centred score on the validation block
+python scripts/run_sweep_zw.py ; python scripts/run_sweep_zw_improved.py
+python scripts/run_infer_sweep_vps.py    # exhaustive top-K sweeps, N = 7/10 -> results/infer_sweep_vps.json
+python scripts/run_infer_sweep_n20.py ; python scripts/run_infer_n20_scores.py   # N = 20 grid and exact K_cov
+python scripts/run_zw2025_repro.py ; python scripts/run_zw_aux.py ; python scripts/run_zj_table_r274.py
+python scripts/run_r308_merge_ci.py ; python scripts/run_r308_ci20.py            # node-bootstrap CIs -> results/r308_*.json
+python scripts/run_r311_base20.py ; python scripts/run_r311_base20_timing.py    # N = 20 PCMCI / LASSO screening and clean timing
+python scripts/run_r311_sweep_baselines.py   # six rankings at N = 7/10/20 -> results/r311_sweep_baselines_N*.json
+python scripts/analyze_r311.py ; python scripts/analyze_infer_sweep.py         # table assembly and sweep summaries
+```
+
+`run_zj_table_r274.py` owns the `evaluate_dec8` protocol used by every sweep;
+`zw_scores*.json`, `n20_scores.json`, `infer_sweep_*.json`, `r308_*.json`,
+`r311_*.json` and the matching `log_*.txt` are the dumps from which the
+manuscript's AUC/CI, K*, K_cov and VPS columns are read.
+
+Table X reports the mean over test starts on both halves.  Its Rössler half is
+`results/rossler_cap6000_fitnorm.json` (fitting-block rescaling and the
+fitting-block `scale` in `vps_multi`), and its Kuramoto half is
+`results/kuramoto_mean.json`, produced by `scripts/run_kuramoto_mean.py`; both
+drivers pin BLAS to one thread before importing numpy.  The Kuramoto phase
+velocities are bilinear in the lifted (cos, sin) variables and the lifted
+vector field is cubic, so the quadratic library is only a low-order polynomial
+approximation.
 
 ### 6. Regenerate / obtain the N = 100 dataset (Release asset)
 
@@ -373,11 +406,11 @@ them from `results/`.  The three schematic figures (fig01–03) come from
   raised-cap rerun overwrites them: every such rerun writes a new, separately
   named dump.
 * The permissive-library paragraph of §IV.F was condensed into the two-sentence
-  lead-in of Table XVI (now in §IV.F.2); the table data come from the same
+  lead-in of Table XV (now in §IV.F.2); the table data come from the same
   drivers, and no reported number was changed.
 * The rollout cap was raised for the experiments listed in §4b so that no test
   start is censored.  Diagnostic sweeps superseded by the threshold-free
-  rewrite of Table XVI (VCS / score-λ / threshold-sweep) and print-only table
+  rewrite of Table XV (VCS / score-λ / threshold-sweep) and print-only table
   summarisers are deliberately not shipped: nothing in the current manuscript
   is computed from them.
 * Two controls of the earlier draft were removed from the manuscript during

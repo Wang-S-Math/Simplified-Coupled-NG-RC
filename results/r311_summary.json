@@ -1,0 +1,98 @@
+{
+ "7": {
+  "pcmci": {
+   "K_star": 40,
+   "fp_star": 27,
+   "fn_star": 0,
+   "f1_star": 0.4906,
+   "val_star": 331.706,
+   "vps_star": 335.5,
+   "q1_star": 314.5,
+   "q3_star": 379.25,
+   "K_cov": 33,
+   "vps_cov": 349.5,
+   "q1_cov": 317.25,
+   "q3_cov": 392.75,
+   "fn_cov": 0
+  },
+  "lasso": {
+   "K_star": 38,
+   "fp_star": 25,
+   "fn_star": 0,
+   "f1_star": 0.5098,
+   "val_star": 334.529,
+   "vps_star": 335.0,
+   "q1_star": 315.0,
+   "q3_star": 390.25,
+   "K_cov": 38,
+   "vps_cov": 335.0,
+   "q1_cov": 315.0,
+   "q3_cov": 390.25,
+   "fn_cov": 0
+  }
+ },
+ "10": {
+  "pcmci": {
+   "K_star": 89,
+   "fp_star": 60,
+   "fn_star": 0,
+   "f1_star": 0.4915,
+   "val_star": 328.824,
+   "vps_star": 329.5,
+   "q1_star": 306.5,
+   "q3_star": 363.0,
+   "K_cov": 88,
+   "vps_cov": 328.0,
+   "q1_cov": 301.5,
+   "q3_cov": 381.75,
+   "fn_cov": 0
+  },
+  "lasso": {
+   "K_star": 87,
+   "fp_star": 58,
+   "fn_star": 0,
+   "f1_star": 0.5,
+   "val_star": 332.882,
+   "vps_star": 326.5,
+   "q1_star": 306.5,
+   "q3_star": 352.25,
+   "K_cov": 87,
+   "vps_cov": 326.5,
+   "q1_cov": 306.5,
+   "q3_cov": 352.25,
+   "fn_cov": 0
+  }
+ },
+ "20": {
+  "pcmci": {
+   "K_star": 360,
+   "fp_star": 304,
+   "fn_star": 0,
+   "f1_star": 0.2692,
+   "val_star": 258.529,
+   "vps_star": 276.0,
+   "q1_star": 245.25,
+   "q3_star": 307.5,
+   "K_cov": 358,
+   "vps_cov": 276.0,
+   "q1_cov": 245.25,
+   "q3_cov": 307.0,
+   "fn_cov": 0
+  },
+  "lasso": {
+   "K_star": 380,
+   "fp_star": 324,
+   "fn_star": 0,
+   "f1_star": 0.2569,
+   "val_star": 254.353,
+   "vps_star": 249.0,
+   "q1_star": 233.5,
+   "q3_star": 279.5,
+   "K_cov": 380,
+   "vps_cov": 249.0,
+   "q1_cov": 233.5,
+   "q3_cov": 279.5,
+   "fn_cov": 0
+  }
+ }
+}

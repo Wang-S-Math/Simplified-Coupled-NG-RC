@@ -1,0 +1,13 @@
+=== N=7 pcmci: k_cov=33 n_true=13 grid=42 done=42 todo=0 workers=8
+=== N=7 lasso: k_cov=38 n_true=13 grid=42 done=32 todo=10 workers=8
+  N=7 lasso  K= 33 val= 122.12 vps= 130.5 fn= 1 fp= 21 (5.5s)
+  N=7 lasso  K= 34 val= 122.12 vps= 130.5 fn= 1 fp= 22 (5.7s)
+  N=7 lasso  K= 35 val= 122.12 vps= 130.5 fn= 1 fp= 23 (5.9s)
+  N=7 lasso  K= 36 val= 122.06 vps= 130.5 fn= 1 fp= 24 (6.0s)
+  N=7 lasso  K= 37 val= 122.06 vps= 130.5 fn= 1 fp= 25 (6.0s)
+  N=7 lasso  K= 39 val= 329.24 vps= 349.0 fn= 0 fp= 26 (6.2s)
+  N=7 lasso  K= 38 val= 334.53 vps= 335.0 fn= 0 fp= 25 (6.2s)
+  N=7 lasso  K= 40 val= 329.00 vps= 349.0 fn= 0 fp= 27 (6.4s)
+  N=7 lasso  K= 41 val= 331.00 vps= 349.5 fn= 0 fp= 28 (7.0s)
+  N=7 lasso  K= 42 val= 331.06 vps= 349.5 fn= 0 fp= 29 (7.2s)
+DONE N=7 ['pcmci', 'lasso']

@@ -1,0 +1,109 @@
+{
+ "protocol": "offline post-processing of stored score matrices; node bootstrap B=1000 rng(12345) exactly as run_auc_bootstrap.py; ROC point = operating_point (FPR<=5%) of run_base_table.py",
+ "7": {
+  "raw": {
+   "AUC": 0.748,
+   "CI": [
+    0.286,
+    0.812
+   ]
+  },
+  "te": {
+   "AUC": 0.692,
+   "CI": [
+    0.507,
+    1.0
+   ],
+   "ROC5": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 12,
+    "E": 13
+   }
+  },
+  "sindy": {
+   "AUC": 0.958,
+   "CI": [
+    0.882,
+    1.0
+   ],
+   "ROC5": {
+    "tp": 5,
+    "fp": 1,
+    "fn": 8,
+    "E": 13
+   }
+  }
+ },
+ "10": {
+  "raw": {
+   "AUC": 0.595,
+   "CI": [
+    0.241,
+    0.722
+   ]
+  },
+  "te": {
+   "AUC": 0.522,
+   "CI": [
+    0.41,
+    0.778
+   ],
+   "ROC5": {
+    "tp": 2,
+    "fp": 3,
+    "fn": 27,
+    "E": 29
+   }
+  },
+  "sindy": {
+   "AUC": 0.957,
+   "CI": [
+    0.872,
+    1.0
+   ],
+   "ROC5": {
+    "tp": 29,
+    "fp": 3,
+    "fn": 0,
+    "E": 29
+   }
+  }
+ },
+ "20": {
+  "raw": {
+   "AUC": 0.435,
+   "CI": [
+    0.308,
+    0.584
+   ]
+  },
+  "te": {
+   "AUC": 0.646,
+   "CI": [
+    0.557,
+    0.745
+   ],
+   "ROC5": {
+    "tp": 5,
+    "fp": 16,
+    "fn": 51,
+    "E": 56
+   }
+  },
+  "sindy": {
+   "AUC": 0.853,
+   "CI": [
+    0.753,
+    0.95
+   ],
+   "ROC5": {
+    "tp": 7,
+    "fp": 16,
+    "fn": 49,
+    "E": 56
+   }
+  }
+ },
+ "checks_ok": true
+}
