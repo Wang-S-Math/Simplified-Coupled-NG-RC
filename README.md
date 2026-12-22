@@ -126,7 +126,7 @@ The headline result (SCNG-RC reaches the complete library's horizon with far few
 features) does not rest on CNG-RC and is unaffected; the baseline was corrected so
 the comparison uses the complete library.
 
-**How to audit this in the git history (the Data-Availability promise):**
+**How to audit this in the git history:**
 
 ```bash
 git log --oneline -- legacy/         # exactly two commits touch legacy/
