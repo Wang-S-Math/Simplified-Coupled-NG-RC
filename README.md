@@ -170,7 +170,7 @@ python scripts/draw_data_figs.py                         # renders fig04/05/06-1
 python scripts/run_ablation_unified.py                   # unified ablation matrix, N = 7
 python scripts/run_ablation_curves.py                     # one-step-error curves at fixed horizons (two degrading regimes)
 python scripts/run_ps2.py ; python scripts/run_ps3.py     # library-degree ladder (p = 2 vs p = 3)
-python scripts/run_families.py ; python scripts/run_families_ng.py   # Table VIII coupling rows (auxiliary nbr_sq/tanh controls included)
+python scripts/run_families.py ; python scripts/run_families_ng.py   # Table X coupling rows (auxiliary nbr_sq/tanh controls included)
 python scripts/run_fam_cubic.py ; python scripts/run_fam_cubic_p3extra.py   # cubic family, p = 3 rows
 ```
 
@@ -226,7 +226,7 @@ python scripts/run_rossler.py ; python scripts/run_rossler_ladder2.py   # Rössl
 python scripts/run_extras.py                                          # E6/E7/E9/E10: Lyapunov spectrum, k-s sweep, second oscillator, observation noise -> results/{lyap,ks,systems,noise}.json
 python scripts/run_kuramoto.py                                          # phase oscillators (ambient cubic)
 python scripts/run_topo_full.py ; python scripts/run_topo_vps.py        # ER / Watts-Strogatz / BA
-python scripts/run_attractor.py                                         # attractor-dimension / Lyapunov checks
+python scripts/run_attractor.py                                         # attractor-dimension / Lyapunov checks; Table XIII uses the baseline Δt=0.02 (3 000 steps ≈ sixty Lyapunov times)
 python scripts/run_lyap_model.py          # Lyapunov spectrum of the learned closed-loop map -> results/lyap_model.json
 python scripts/make_fig_lyap_overlay.py   # fig20 overlay (learned vs true spectrum) from lyap_model.json + ks.json
 ```
@@ -235,7 +235,7 @@ python scripts/make_fig_lyap_overlay.py   # fig20 overlay (learned vs true spect
 
 The experiments whose best starts had been censored by the 3000-step rollout
 cap were rerun with the cap raised above the observed horizons, so no test
-start is truncated.  These drivers back Tables VIII, X and XV, the
+start is truncated.  These drivers back Tables X, XI and XV, the
 synchronised-regimes paragraph of §IV.D and Fig. 17.  Each writes its own
 dump under `results/`; the earlier dumps are left untouched.
 
@@ -244,7 +244,7 @@ dump under `results/`; the earlier dumps are left untouched.
 python scripts/run_epssweep_cap3000.py 0.30     # one eps per run -> results/epssweep_cap3000_0.30.json; summary: epssweep_cap3000.json
 python scripts/make_fig_validity_cap3000.py     # -> figures/fig17_validity.pdf
 python scripts/run_rossler_cap6000.py           # -> results/rossler_cap6000.json (+ _0.02 / _0.05 shards)
-python scripts/run_rossler_cap6000_fitnorm.py   # Table X (current values): same rerun with the input rescaling taken over the FITTING block only -> results/rossler_cap6000_fitnorm.json
+python scripts/run_rossler_cap6000_fitnorm.py   # Table XI (current values): same rerun with the input rescaling taken over the FITTING block only -> results/rossler_cap6000_fitnorm.json
 python scripts/run_families_cap1200.py          # -> results/families_cap1200_{lin,quad_self,tanh,tgt_nbr}.json (tanh auxiliary)
 python scripts/run_tgt_strength_cap1200.py      # -> results/tgt_nbr_strength_cap1200.json
 python scripts/run_ws7_cap5000.py               # -> results/topo_ws7_cap5000.json  (probe only -- see note below)
@@ -277,7 +277,7 @@ belongs to the probe's protocol, not to `tab:topo`, so the two dumps must not be
 mixed; the probe's dump is kept only to show that the reported horizon is not an
 artefact of the cap (0 censored starts against 1 in the 3 000-step run).
 
-The Kuramoto axis of Table X comes from
+The Kuramoto axis of Table XI comes from
 four drivers, one self-check and one design-rank audit; they share
 `run_kuramoto.py`'s record and the `cc_sets` construction of
 `run_kuramoto_graph.py`:
@@ -293,7 +293,7 @@ python scripts/run_rawphase_control.py          # -> results/rawphase_control.js
 ```
 
 `kuramoto_ranks.json` holds the per-node feature counts and numerical ranks of
-the T2 and T3 designs at ε = 0.20 quoted in §IV.D.2 (rank 55/54/55 at nodes
+the T2 and T3 designs at ε = 0.20 quoted in §IV.D.3 (rank 55/54/55 at nodes
 0, 4, 5 for T2 and 65 for T3, against 93–94 elsewhere).
 
 The `scope_screened` family backs the two all-neighbour ("permissive") and
@@ -330,9 +330,14 @@ python scripts/run_scope_zj_r274.py --rows=fam_cubic_p3 --seeds=1
 python scripts/collect_zj_r274.py                         # -> results/scope_zj_table.json + console retention
 ```
 
+Each of the three seed columns in Table XIV is an independent trajectory
+integration carrying its own perturbation draw (RNG seed `2740 + seed`); it is
+not an average over the three independent topology perturbations used by default
+elsewhere in the manuscript, exactly as the table caption states.
+
 `check_topo_graphs.py` audits the two graph constructions the manuscript draws
-— the regular floor((N−1)/2)-in-degree dense block of Table XII and the
-Bernoulli(0.6) / BA scope graphs of §IV.F — and writes
+— the regular floor((N−1)/2)-in-degree dense block of Table IX and the
+Bernoulli(0.6) / BA scope graphs of §IV.F.1 — and writes
 `results/tab_topo_graph_check.json`, pinning the edge counts the captions
 quote (21/180/1200/4900; 25; 10).
 
@@ -340,11 +345,11 @@ quote (21/180/1200/4900; 25; 10).
 
 ```bash
 OMP_NUM_THREADS=1 python scripts/run_base_best.py        # unified-tuning baseline config -> results/base_best.json
-OMP_NUM_THREADS=1 python scripts/run_base_table.py       # baseline comparison table (Table XVII, §IV.F baselines)
+OMP_NUM_THREADS=1 python scripts/run_base_table.py       # baseline comparison table (Table XVII, §IV.F.3 baselines)
 OMP_NUM_THREADS=1 python scripts/timing.py               # per-method training times (Table II / Figs. 7-14)
 ```
 
-### 5b. Inference-chain drivers and the Table X mean track (§IV.F)
+### 5b. Inference-chain drivers and the Table XI mean track (§IV.F)
 
 The revision-round drivers for the score matrices, the six global rankings and
 the Table XVII entries are shipped as standalone scripts; they import each
@@ -364,7 +369,7 @@ python scripts/analyze_r311.py ; python scripts/analyze_infer_sweep.py         #
 ```
 
 `run_infer_sweep_vps.py` also supplies the criterion rows behind the
-minimum-improvement diagnostic of §IV.F (a candidate is kept only if its
+minimum-improvement diagnostic of §IV.F.2 (a candidate is kept only if its
 validation error improves on the self-only predictor by tau_0 in
 {0, 0.001, 0.005, 0.01}: all true edges are retained at N = 7, four or five
 are missed at N = 10, median VPS 81.5).
@@ -374,7 +379,7 @@ are missed at N = 10, median VPS 81.5).
 `r311_*.json` and the matching `log_*.txt` are the dumps from which the
 manuscript's AUC/CI, K*, K_cov and VPS columns are read.
 
-Table X reports the mean over test starts on both halves.  Its Rössler half is
+Table XI reports the mean over test starts on both halves.  Its Rössler half is
 `results/rossler_cap6000_fitnorm.json` (fitting-block rescaling and the
 fitting-block `scale` in `vps_multi`), and its Kuramoto half is
 `results/kuramoto_mean.json`, produced by `scripts/run_kuramoto_mean.py`; both
@@ -448,11 +453,11 @@ them from `results/`.  The three schematic figures (fig01–03) come from
   summarisers are deliberately not shipped: nothing in the current manuscript
   is computed from them.
 * Two controls of the earlier draft were removed from the manuscript during
-  revision: the saturating (`tanh`) coupling row of Table VIII and the
+  revision: the saturating (`tanh`) coupling row of Table X and the
   α-interpolation scan of §IV.B. Their drivers (`run_families*.py`,
   `run_families_ng.py`, `run_alpha_cap1500.py`), the shared `run_alpha.py`
   helper and the corresponding dumps remain in the tree as auxiliary material
   only; nothing reported in the current manuscript is computed from them. The
   non-redundant Kuramoto dictionary (`run_kuramoto_pruned.py`,
   `results/kuramoto_pruned.json`) is likewise an auxiliary control no longer
-  used in §IV.D.2.
+  used in §IV.D.3.
