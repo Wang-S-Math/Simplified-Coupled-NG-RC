@@ -340,14 +340,14 @@ quote (21/180/1200/4900; 25; 10).
 
 ```bash
 OMP_NUM_THREADS=1 python scripts/run_base_best.py        # unified-tuning baseline config -> results/base_best.json
-OMP_NUM_THREADS=1 python scripts/run_base_table.py       # baseline comparison table (Table XVIII, §IV.F baselines)
+OMP_NUM_THREADS=1 python scripts/run_base_table.py       # baseline comparison table (Table XVII, §IV.F baselines)
 OMP_NUM_THREADS=1 python scripts/timing.py               # per-method training times (Table II / Figs. 7-14)
 ```
 
 ### 5b. Inference-chain drivers and the Table X mean track (§IV.F)
 
 The revision-round drivers for the score matrices, the six global rankings and
-the Table XVIII entries are shipped as standalone scripts; they import each
+the Table XVII entries are shipped as standalone scripts; they import each
 other by name and write into `results/`:
 
 ```bash
@@ -363,6 +363,12 @@ python scripts/run_r311_sweep_baselines.py   # six rankings at N = 7/10/20 -> re
 python scripts/analyze_r311.py ; python scripts/analyze_infer_sweep.py         # table assembly and sweep summaries
 ```
 
+`run_infer_sweep_vps.py` also supplies the criterion rows behind the
+minimum-improvement diagnostic of §IV.F (a candidate is kept only if its
+validation error improves on the self-only predictor by tau_0 in
+{0, 0.001, 0.005, 0.01}: all true edges are retained at N = 7, four or five
+are missed at N = 10, median VPS 81.5).
+
 `run_zj_table_r274.py` owns the `evaluate_dec8` protocol used by every sweep;
 `zw_scores*.json`, `n20_scores.json`, `infer_sweep_*.json`, `r308_*.json`,
 `r311_*.json` and the matching `log_*.txt` are the dumps from which the
@@ -377,10 +383,12 @@ velocities are bilinear in the lifted (cos, sin) variables and the lifted
 vector field is cubic, so the quadratic library is only a low-order polynomial
 approximation.
 
-The sentence that reports the unwrapped-phase negative control (`11.5`, `3.0`
-and `5.0` steps for LCNG-RC / SCNG-RC / CNG-RC, design condition number
-about `2e19`) is backed by `results/rawphase_control.json` from
-`scripts/run_rawphase_control.py`.  The condition number and the largest
+The unwrapped-phase negative control (`11.5`, `3.0` and `5.0` steps for
+LCNG-RC / SCNG-RC / CNG-RC, design condition number about `2e19`) was reported
+in an earlier version of Sec. IV.D.2 and is now summarised only in the
+response letter; `results/rawphase_control.json` from
+`scripts/run_rawphase_control.py` still backs those values.  The condition
+number and the largest
 quadratic feature are fitting-block quantities (span 2.06--280.49 on the fitting
 block, 2.06--446.60 over the whole record, feature maximum 7.9e4 on the fitting
 block against 2.0e5 over the record), which is why the prose quotes the fitting
@@ -432,11 +440,11 @@ them from `results/`.  The three schematic figures (fig01–03) come from
   raised-cap rerun overwrites them: every such rerun writes a new, separately
   named dump.
 * The permissive-library paragraph of §IV.F was condensed into the two-sentence
-  lead-in of Table XV (now in §IV.F.2); the table data come from the same
+  lead-in of Table XVI (now in §IV.F.2); the table data come from the same
   drivers, and no reported number was changed.
 * The rollout cap was raised for the experiments listed in §4b so that no test
   start is censored.  Diagnostic sweeps superseded by the threshold-free
-  rewrite of Table XV (VCS / score-λ / threshold-sweep) and print-only table
+  rewrite of Table XVI (VCS / score-λ / threshold-sweep) and print-only table
   summarisers are deliberately not shipped: nothing in the current manuscript
   is computed from them.
 * Two controls of the earlier draft were removed from the manuscript during
