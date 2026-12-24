@@ -15,8 +15,14 @@ in results/infer.json (key "G_out"), classifying with
   (b) the row-maximum rule applied to the out-of-sample score,
 
 so that a replacement figure would agree with the out-of-sample rows of TABLE XII
-rather than with Tables XIII/XIV.  Nothing is overwritten: the files are
-written as fig15_infer_N7_oos.* / fig16_infer_N10_oos.* in figures/.
+rather than with Tables XIII/XIV.  The N=7 panel is written as
+fig15_infer_N7_oos.* in figures/.
+
+NOTE (superseded scope): this script used to also write fig16_infer_N10_oos,
+but the manuscript's Figure 16 was redrawn by make_figs_zw.py (Granger-inspired
+baseline comparison: retrospective ROC / row-mean rule / closed-loop K*), and
+shipping that panel from here would overwrite the current figure.  The N=10
+loop is therefore dropped; re-add it only if the older narrative is ever needed.
 
 Style is imported from draw_data_figs.py so the glyphs and colours are
 literally the ones the manuscript legend describes.
@@ -76,7 +82,7 @@ def classify_abs(G, Wm, rho):
 
 def main():
     S = json.load(open(os.path.join(OUT, "infer.json")))
-    for N, name in ((7, "fig15_infer_N7_oos"), (10, "fig16_infer_N10_oos")):
+    for N, name in ((7, "fig15_infer_N7_oos"),):
         Wm = np.array(S[str(N)]["W"])
         G_out = np.array(S[str(N)]["G_out"])
         G_in = np.array(S[str(N)]["G_in"])

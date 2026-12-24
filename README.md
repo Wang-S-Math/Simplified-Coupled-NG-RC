@@ -31,7 +31,7 @@ published code it reproduces.
 │   ├── llzc20.npz          Git limit; it is published as a Release asset:
 │   └── llzc50.npz          https://github.com/Wang-S-Math/Simplified-Coupled-NG-RC/releases/tag/dataset-n100
 │                           or regenerate it with scripts/make_n100.py.
-├── scripts/                one driver per experiment (159 scripts, see below)
+├── scripts/                one driver per experiment (160 scripts, see below)
 ├── results/                JSON / npz dumps and console logs the manuscript
 │   │                       numbers are read from (358 files; the raised-cap,
 │   │                        Kuramoto, screened and scope-perturbation
@@ -40,7 +40,8 @@ published code it reproduces.
 ├── figures/                PDF of every figure produced for the manuscript
 │                           (18 are \includegraphics'd by the manuscript; the kept
 │                            extras are earlier variants: fig04/05, fig18/19,
-│                            fig15/16 without `_oos`, and fig20_lyap)
+│                            fig15/16 without `_oos`, the N=7 `_oos` panel,
+│                            and fig20_lyap)
 └── legacy/                 English translation of the reference-[40] code,
     │                       at its *fixed* commit (its parent cad0058 is the defect)
     ├── ngrc_lib/           utils / next_gen_rc / validpt / lorenz
@@ -184,7 +185,8 @@ python scripts/run_infer_topo.py                                        # infere
 python scripts/run_sindy_infer.py                                     # E9a: SINDy (STLSQ) topology baseline -> the SINDy row of tab:basecomp
 python scripts/run_te_fullstate.py                                    # E9b: transfer entropy with no y-component restriction -> results/te_fullstate.json
 python scripts/run_auc_bootstrap.py                                   # E9e: node-bootstrap 95% CIs on every tab:basecomp AUC (post-processing of the stored score matrices)
-python scripts/make_infer_fig_oos.py                                # renders fig15/16_*_oos from results/infer*.json
+python scripts/make_infer_fig_oos.py                                # renders fig15_*_oos (and an older fig16_*_oos, superseded by make_figs_zw.py below) from results/infer*.json
+python scripts/make_figs_zw.py                                      # Figure 16 candidate graphs (ROC / row-mean / K*) + fig21 K-sweep curves for the Granger-inspired score -> figures/fig16_infer_N10_oos.pdf, figures/fig21_infer_threshold_vps.pdf
 python scripts/run_infer_n20n50_r276.py                             # tab:inferlarge rows: the tab:inferfpr estimator re-run at N = 20/50 -> results/infer_table_n20n50.json
 python scripts/run_infer_insample_r278.py                           # its "in sample" diagnostic rows: same estimator on the training-fit score G_in, FPR ladder + cover-all cut-offs -> results/infer_table_insample.json
 ```
@@ -410,9 +412,9 @@ python scripts/make_n100.py        # writes data/llzc100.npz (101 MB), prints se
 ```
 
 `figures/` already contains the rendered PDFs.  `draw_data_figs.py`,
-`make_new_figs.py`, `make_fig19_full.py` and `make_infer_fig_oos.py` rebuild
-them from `results/`.  The three schematic figures (fig01–03) come from
-`draw_schematics.py` and need no data.
+`make_new_figs.py`, `make_fig19_full.py`, `make_infer_fig_oos.py` and
+`make_figs_zw.py` rebuild them from `results/`.  The three schematic figures
+(fig01–03) come from `draw_schematics.py` and need no data.
 
 ---
 
@@ -424,7 +426,8 @@ them from `results/`.  The three schematic figures (fig01–03) come from
 | fig04 errheat, fig05 true-pred, fig15/16 infer | `draw_data_figs.py` | `results/redraw_vps_N.json`, `results/infer.json` |
 | fig08 p2/p3 | `draw_data_figs.py` (`fig_p2p3`) | `results/p2p3_curves.json` (median over 8 starts), `results/p3_unified.json` (the `tab:p2p3` selected λ) |
 | fig06/09/11/13 VPS(N), fig07/10/12/14 time(N) | `draw_data_figs.py` (via `redraw_all.py`, `run_n50_full.py`, `retrain_scope_vps.py`) | same |
-| fig15/16 `*_oos` | `make_infer_fig_oos.py` | `results/infer*.json` |
+| fig15 `*_oos` (kept extra) | `make_infer_fig_oos.py` | `results/infer*.json` |
+| fig16 `*_oos` (Figure 16: ROC / row-mean / $K^*$ panels), fig21 K-sweep | `make_figs_zw.py` | `results/zw_scores.json`, `results/infer_sweep_zw{,_improved}.json`, `results/infer_sweep_vps.json` |
 | fig17 (validity boundary) | `make_fig_validity_cap3000.py` | `results/epssweep_cap3000.json` |
 | fig18/19 (Rössler, topology) | `make_new_figs.py`, `make_fig19_full.py` | `results/*.json` |
 | fig20 overlay (learned-map Lyapunov spectrum) | `make_fig_lyap_overlay.py` | `results/lyap_model.json`, `results/ks.json` |
