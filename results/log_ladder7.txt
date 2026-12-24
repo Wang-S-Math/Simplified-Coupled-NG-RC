@@ -1,0 +1,13 @@
+N=7 global    F=   2080  lam*=1.0e-08 val=298  TEST=304.4 [274,363]  oracle=306.9 @3e-09
+N=7 full      F=    387  lam*=1.0e-08 val=330  TEST=359.8 [312,404]  oracle=368.9 @3e-08
+N=7 local_nn  F=    306  lam*=1.0e-08 val=335  TEST=358.1 [312,412]  oracle=366.6 @3e-08
+N=7 scng      F=    222  lam*=3.2e-08 val=336  TEST=359.9 [316,409]  oracle=359.9 @3e-08
+N=7 self_lin  F=     72  lam*=3.2e-08 val=338  TEST=341.9 [311,374]  oracle=350.9 @1e-08
+N=7 ing       F=     55  lam*=1.0e-07 val=52  TEST=46.7 [37,51]  oracle=53.4 @3e-03
+N=20 global    F=  16471  lam*=3.2e-09 val=26  TEST=23.8 [20,27]  oracle=23.8 @3e-09
+N=20 full      F=    781  lam*=1.0e-08 val=281  TEST=297.2 [252,367]  oracle=297.2 @1e-08
+N=20 local_nn  F=    433  lam*=1.0e-08 val=295  TEST=314.1 [251,374]  oracle=314.1 @1e-08
+N=20 scng      F=    307  lam*=1.0e-08 val=296  TEST=315.2 [270,370]  oracle=315.2 @1e-08
+N=20 self_lin  F=     80  lam*=3.2e-08 val=291  TEST=301.2 [254,360]  oracle=301.2 @3e-08
+N=20 ing       F=     55  lam*=3.2e-03 val=39  TEST=38.9 [32,44]  oracle=38.9 @3e-03
+done

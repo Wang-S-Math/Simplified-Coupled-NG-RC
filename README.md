@@ -31,9 +31,9 @@ published code it reproduces.
 │   ├── llzc20.npz          Git limit; it is published as a Release asset:
 │   └── llzc50.npz          https://github.com/Wang-S-Math/Simplified-Coupled-NG-RC/releases/tag/dataset-n100
 │                           or regenerate it with scripts/make_n100.py.
-├── scripts/                one driver per experiment (158 scripts, see below)
+├── scripts/                one driver per experiment (159 scripts, see below)
 ├── results/                JSON / npz dumps and console logs the manuscript
-│   │                       numbers are read from (354 files; the raised-cap,
+│   │                       numbers are read from (358 files; the raised-cap,
 │   │                        Kuramoto, screened and scope-perturbation
 │   │                        artifacts are listed in §4b)
 │   └── trainscale/         per-method training-time measurements
@@ -161,6 +161,7 @@ few hours, most of it in the `N = 50` runs.
 ```bash
 OMP_NUM_THREADS=1 python scripts/redraw_all.py          # N = 7/10/20 ladder + VPS/time -> results/redraw_vps_N.json, ~15 min total
 OMP_NUM_THREADS=1 python scripts/run_n50_full.py        # N = 50, all eight methods (dual/kernel form), ~1–2 h, needs the N=50 net
+OMP_NUM_THREADS=1 python scripts/retrain_scope_vps.py 7 10 20 50   # restate the VPS fields of redraw_vps_N.json under the fitting-block normaliser (scale = np.std(Xtr)), timing fields untouched
 python scripts/draw_data_figs.py                         # renders fig04/05/06-14/08/15/16 from results/
 ```
 
@@ -422,7 +423,7 @@ them from `results/`.  The three schematic figures (fig01–03) come from
 | fig01–03 | `draw_schematics.py` | — |
 | fig04 errheat, fig05 true-pred, fig15/16 infer | `draw_data_figs.py` | `results/redraw_vps_N.json`, `results/infer.json` |
 | fig08 p2/p3 | `draw_data_figs.py` (`fig_p2p3`) | `results/p2p3_curves.json` (median over 8 starts), `results/p3_unified.json` (the `tab:p2p3` selected λ) |
-| fig06/09/11/13 VPS(N), fig07/10/12/14 time(N) | `draw_data_figs.py` (via `redraw_all.py`, `run_n50_full.py`) | same |
+| fig06/09/11/13 VPS(N), fig07/10/12/14 time(N) | `draw_data_figs.py` (via `redraw_all.py`, `run_n50_full.py`, `retrain_scope_vps.py`) | same |
 | fig15/16 `*_oos` | `make_infer_fig_oos.py` | `results/infer*.json` |
 | fig17 (validity boundary) | `make_fig_validity_cap3000.py` | `results/epssweep_cap3000.json` |
 | fig18/19 (Rössler, topology) | `make_new_figs.py`, `make_fig19_full.py` | `results/*.json` |

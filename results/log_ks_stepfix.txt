@@ -1,0 +1,13 @@
+k=1 s=1 step F=   32 lam*=3.2e-02 val=  67.6 med=  65.5 IQR=[61.0,90.0] mean=  72.2 max=103
+k=1 s=2 step F=   32 lam*=3.2e-02 val=  67.6 med=  65.5 IQR=[61.0,90.0] mean=  72.2 max=103
+k=1 s=3 step F=   32 lam*=3.2e-02 val=  67.6 med=  65.5 IQR=[61.0,90.0] mean=  72.2 max=103
+k=2 s=1 step F=  106 lam*=3.2e-09 val= 266.9 med= 278.0 IQR=[232.5,318.8] mean= 272.3 max=376
+k=2 s=2 step F=  106 lam*=3.2e-07 val= 216.1 med= 201.5 IQR=[176.0,225.2] mean= 203.4 max=336
+k=2 s=3 step F=  106 lam*=1.0e-04 val= 172.6 med= 186.5 IQR=[161.8,215.0] mean= 179.7 max=238
+k=3 s=1 step F=  222 lam*=3.2e-08 val= 350.2 med= 374.0 IQR=[316.5,409.2] mean= 359.9 max=434
+k=3 s=2 step F=  222 lam*=3.2e-06 val= 264.3 med= 283.5 IQR=[228.8,310.0] mean= 265.8 max=388
+k=3 s=3 step F=  222 lam*=1.0e-04 val= 219.9 med= 224.0 IQR=[185.2,267.0] mean= 221.7 max=317
+k=4 s=1 step F=  381 lam*=3.2e-10 val= 426.0 med= 428.0 IQR=[327.8,446.8] mean= 404.4 max=563
+k=4 s=2 step F=  381 lam*=1.0e-06 val= 294.8 med= 314.0 IQR=[279.5,349.8] mean= 304.1 max=423
+k=4 s=3 step F=  381 lam*=1.0e-05 val= 238.0 med= 271.0 IQR=[208.2,287.8] mean= 242.7 max=316
+done
