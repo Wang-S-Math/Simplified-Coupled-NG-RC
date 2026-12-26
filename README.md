@@ -250,7 +250,7 @@ python scripts/run_rossler_cap6000.py           # -> results/rossler_cap6000.jso
 python scripts/run_rossler_cap6000_fitnorm.py   # Table XI (current values): same rerun with the input rescaling taken over the FITTING block only -> results/rossler_cap6000_fitnorm.json
 python scripts/run_families_cap1200.py          # -> results/families_cap1200_{lin,quad_self,tanh,tgt_nbr}.json (tanh auxiliary)
 python scripts/run_tgt_strength_cap1200.py      # -> results/tgt_nbr_strength_cap1200.json
-python scripts/run_ws7_cap5000.py               # -> results/topo_ws7_cap5000.json  (probe only -- see note below)
+python scripts/run_ws7_cap5000.py               # -> results/topo_ws7_cap5000.json  (WS N = 7 value quoted in §IV.D.1; see note below)
 python scripts/run_noise_cap1000.py             # -> results/noise_cap1000.json
 
 # §IV.D synchronised regimes: the two evidence dumps quoted in the prose
@@ -265,20 +265,22 @@ transverse Lyapunov exponent and order parameter at ε = 0.3 / 1 / 3 / 8.
 `run_ps_transverse.py` measures the γ₂₁ rows separately because
 `results/ps.json` stores the laplacian block of `run_ps2.py`.
 
-One note on the Watts-Strogatz row of the topology table (`tab:topo`, N = 7):
-the manuscript reports **1 376 steps**, the VPS mean stored in
-`results/topo_full.json` (key `7_ws`) under the shared protocol of that table --
-fit / validation / test = 12 000 / 3 600 / 10 400 samples, a 3 000-step
-reporting cap with the validation rollout as long as the reported horizon,
-measurement from 12 steps, 12 test starts, single-threaded BLAS -- as produced
-by `run_topo_full.py` and refilled for the `er2` / `ws` families by
-`run_gap_topo.py`.  `run_ws7_cap5000.py` is a separate uncensoring probe on the
-same graph (identical `r`): it raises the cap and the validation rollout to
-5 000 and re-splits the record into 12 000 / 6 000 / 8 000, which changes the
-selected lambda (3.2e-10 against 1e-10) and gives VPS = 1 404.  That number
-belongs to the probe's protocol, not to `tab:topo`, so the two dumps must not be
-mixed; the probe's dump is kept only to show that the reported horizon is not an
-artefact of the cap (0 censored starts against 1 in the 3 000-step run).
+One note on the Watts-Strogatz numbers quoted in §IV.D.1 (the second of the two
+additional graph families, not a row of the topology table `tab:topo`): for
+N = 7 the manuscript reports **1 404 steps**, the VPS mean stored in
+`results/topo_ws7_cap5000.json` and produced by `run_ws7_cap5000.py`.  That
+driver runs `run_topo_full.py`'s protocol on the same graph (identical `r`) with
+the reporting cap and the validation rollout raised to 5 000 and the record
+re-split into 12 000 / 6 000 / 8 000 samples, which selects lambda = 3.2e-10
+and gives VPS = 1 404 (12 starts, 0 censored).  The 3 000-step protocol of
+`results/topo_full.json` (key `7_ws`, refilled together with the `er2` family
+by `run_gap_topo.py`: fit / validation / test = 12 000 / 3 600 / 10 400
+samples, cap 3 000, lambda = 1e-10) gives 1 376 steps with one censored start;
+that dump is kept only to show that the reported horizon is not an artefact of
+the cap and must not be mixed with the reported value.  The N = 20, 50 and 100
+values of the same sentence (1 167, 764 and 700) are the `20_ws`, `50_ws` and
+`100_ws` entries of `results/topo_full.json`, whose 3 000-step cap is not
+reached (0 censored starts; lambda = 3.2e-10, 3.2e-10 and 3.2e-09).
 
 The Kuramoto axis of Table XI comes from
 four drivers, one self-check and one design-rank audit; they share
