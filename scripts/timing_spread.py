@@ -1,8 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Spread of the training-cost measurement at N = 7 (10 repeats, not minima).
+"""Spread of the training-cost measurement at N = 7 (repeat runs, not minima).
 
-The figure reports the minimum over repeats; this pass records *all* repeats so
-that the dispersion of the three stages can be quoted as mean +- std.
+The figure reports the minimum over repeats; this separate timing-variability
+pass records every repeat -- three runs for feature construction and for Gram
+or kernel accumulation, ten for the linear solve -- so that the stage-wise
+dispersion quoted in the manuscript (standard deviations over these repeats,
+mean +- std) can be recomputed from results/timing_spread7.json.
 """
 
 # --- repository layout -------------------------------------------------------

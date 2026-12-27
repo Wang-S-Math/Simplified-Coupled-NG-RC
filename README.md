@@ -352,7 +352,8 @@ quote (21/180/1200/4900; 25; 10).
 ```bash
 OMP_NUM_THREADS=1 python scripts/run_base_best.py        # unified-tuning baseline config -> results/base_best.json
 OMP_NUM_THREADS=1 python scripts/run_base_table.py       # baseline comparison table (Table XVII, §IV.F.3 baselines)
-OMP_NUM_THREADS=1 python scripts/timing.py               # per-method training times (Table II / Figs. 7-14)
+OMP_NUM_THREADS=1 python scripts/timing.py               # per-method training times (Table II / Figs. 7-14); min over 3 runs (build, Gram) / 5 runs (solve)
+OMP_NUM_THREADS=1 python scripts/timing_spread.py        # separate timing-variability pass at N = 7: 3 runs (build, Gram) + 10 runs (solve), mean +- std -> results/timing_spread7.json
 ```
 
 ### 5b. Inference-chain drivers and the Table XI mean track (§IV.F)
