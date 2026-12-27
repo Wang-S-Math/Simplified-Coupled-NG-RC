@@ -21,8 +21,8 @@ Their recipe (Steps 1-5, Methods 1-4), mapped term by term:
   * Each selected graph is evaluated with the authoritative Dec-8 closed-loop
     estimator (run_zj_table_r274.evaluate_dec8: fit 10k / val 4k, lambda
     1e-1..1e-10 by validation rollout, test VPS median over 20 starts, cap
-    600, no window scaling) plus TP/FP/FN/F1 vs the true adjacency.
-Self-checks (protocol integrity): N=7 truth VPS 371.5, N=10 truth 340.0.
+    600, fitting-block S normalisation) plus TP/FP/FN/F1 vs the true adjacency.
+Unified-S checks: N=7 truth VPS 374.0, N=10 truth 340.0.
 
 Usage (project interpreter, single BLAS thread):
   python run_zw2025_repro.py [N ...]      # default: 7 10 20

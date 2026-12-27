@@ -4,7 +4,7 @@
 Grid K = 10, 20, ..., 380 (38 candidate graphs per method), top-K ordered pairs
 by score; every graph evaluated with the Dec-8 estimator
 (run_zj_table_r274.evaluate_dec8: fit 10 000 / val 4 000, lambda 1e-1..1e-10
-by validation rollout, 20 test starts, 600-step cap, no window scaling).
+by validation rollout with fitting-block S, 20 test starts, 600-step cap).
 
 Usage:  python run_infer_sweep_n20.py [criterion,te,sindy]
 Writes out/infer_sweep_n20.json (merges into an existing file).

@@ -15,7 +15,7 @@ Experiment (proposal 2026-12-21, section 4.6):
     candidate adjacency W_hat and an SCNG-RC forecast (T2 library on the
     candidate in-neighbours);
   * evaluation follows the authoritative Dec-8 estimator of
-    run_zj_table_r274.evaluate_dec8 (no window scaling): fit 10 000 /
+    run_zj_table_r274.evaluate_dec8 (fitting-block S normalisation): fit 10 000 /
     validation 4 000, lambda 1e-1..1e-10 half-decades by validation rollout,
     test VPS median over 20 test starts, 600-step cap;
   * for every K we record validation VPS `val` (mean over validation starts
@@ -104,7 +104,7 @@ def sweep_one(N, method, S, W, Xtr, Xte):
 if __name__ == "__main__":
     outpath = os.path.join(OUT, "infer_sweep_vps.json")
     res = {"protocol": dict(
-        est="run_zj_table_r274.evaluate_dec8 (Dec-8 authoritative, no window scaling)",
+        est="run_zj_table_r274.evaluate_dec8 (fitting-block S normalisation)",
         n_fit=Z.N_TR, n_roll=Z.N_ROLL, n_starts=Z.N_ST,
         lam_grid=[float(x) for x in Z.LAMS],
         scores="criterion: infer.json G_out; te: base_best.json te.S; sindy: sindy_infer.json S",
@@ -119,7 +119,7 @@ if __name__ == "__main__":
             vps=round(float(truth["vps"]), 3),
             q1=round(float(truth["q1"]), 3), q3=round(float(truth["q3"]), 3),
             lam=float(truth["lam"]))}
-        assert abs(truth["vps"] - (371.5 if N == 7 else 340.0)) < 0.06, truth
+        assert abs(truth["vps"] - (374.0 if N == 7 else 340.0)) < 0.06, truth
         for method, S in scores_for(N).items():
             print(f"=== N={N} {method}", flush=True)
             res[str(N)][method] = sweep_one(N, method, S, W, Xtr, Xte)

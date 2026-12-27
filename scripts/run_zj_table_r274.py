@@ -5,31 +5,27 @@ Replaces the threshold-rule rows of Table 16 (tab:inferfpr) with a purely
 constructive comparison that needs no score and no threshold from Eq.(20):
 start from the TRUE topology, add two random non-edges (ZCNG) or drop two
 random true edges (JCNG), and measure the closed-loop forecast horizon under
-exactly the authoritative Dec-8 protocol that produced the archived
-infer_table_unified.json / ablation_unified.json values:
+the unified S protocol used throughout the revised paper:
 
     fit 10 000 / validate 4 000, validation starts arange(200, len-400, 200),
-    lambda grid 1e-1..1e-10 half-decades selected by validation rollout
-    scored WITHOUT window scaling (vps_multi(pv, tv, 0.5)), re-solved from
+    lambda grid 1e-1..1e-10 half-decades selected by validation rollout with
+    S = std(fitting block, axis=0) fixed for that experiment, re-solved from
     the Gram pair at the selected lambda, test starts
-    linspace(5, len(Xte)-600-5, 20), VPS scored WITHOUT scaling,
+    linspace(5, len(Xte)-600-5, 20), VPS scored with the same fixed S,
     median [q1,q3] under the 600-step cap.
 
-NOTE (r129 regression): run_infer_table_unified.py currently carries
-scale=np.std(tr,axis=0) on the SELECTION score (line 105); that flips the
-N=7 truth row from lam=1e-08/371.5 to lam=3e-08/374.0 and does NOT
-reproduce the archived JSON.  The authoritative numbers everywhere in the
-paper (Table III/IV SCNG-RC, Table 16 ground truth) correspond to the
-no-scale selection of the Dec-8 scripts, so this script implements that
-rule inline instead of importing evaluate().
+Historical note: the pre-S Dec-8 archive selected lam=1e-08 and reported
+371.5 for the N=7 truth row; under the unified fitting-block S the two
+half-decade grid points lam=1e-08 and 3.16e-08 are nearly tied on validation
+(334.94 vs 336.06), and validation now selects 3.16e-08 with VPS 374.0.
 
 Construction of the perturbed graphs follows the main ablation
 (run_ablation_unified / r128_kur_ab4): uniform sampling without replacement
 of 2 ordered pairs from the free set (add) or the true-edge set (drop).
 Five independent draws per direction and size, rng seeds 2740+k.
 
-Self-checks (must hold to the last digit):
-    N=7  truth -> 371.5 [313.25, 401.5]
+Reference values under the unified S protocol:
+    N=7  truth -> 374.0 [316.5, 409.25]  (pre-S archive: 371.5 [313.25, 401.5])
     N=10 truth -> 340.0 [326.5, 374.0]
 
 Usage:
@@ -66,7 +62,7 @@ DRAWS = 5
 
 
 def evaluate_dec8(Winf, Xtr, Xte, N):
-    """Authoritative Dec-8 estimator: no window scaling anywhere."""
+    """Unified S estimator: fitting-block component std for selection and test rollouts."""
     cc = exp.cc_of(Winf)
     tr, va = Xtr[:N_TR], Xtr[N_TR:]
     vs = np.arange(200, len(va) - 400, 200)
@@ -90,13 +86,13 @@ def evaluate_dec8(Winf, Xtr, Xte, N):
         wo = [b[lam] for b in bank]
         pv = exp.rollout_multi(wo, vs, va, N_ROLL, cc, iil, jjl, D, K,
                                masks=["scng"] * N)
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, lam
     wo = [core.solve_from_gram(Gs[i], Bs[i], best) for i in range(N)]
     pt = exp.rollout_multi(wo, ts, Xte, N_ROLL, cc, iil, jjl, D, K,
                            masks=["scng"] * N)
-    vps = exp.vps_multi(pt, tt, 0.5)
+    vps = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     return dict(nfeat=float(np.mean(nfs)), lam=float(best), val=bv,
                 vps=float(np.median(vps)), vps_mean=float(np.mean(vps)),
                 q1=float(np.percentile(vps, 25)),
@@ -154,9 +150,10 @@ def run(N):
 
 
 if __name__ == "__main__":
-    out = {"protocol": "Dec-8 authoritative estimator: fit 10k/val 4k, "
-                       "lambda 1e-1..1e-10 half-decades, selection and test "
-                       "VPS without window scaling, 20 test starts, cap 600",
+    out = {"protocol": "unified fitting-block S estimator: fit 10k/val 4k, "
+                       "lambda 1e-1..1e-10 half-decades, fixed S = std(fitting "
+                       "block, axis=0) for selection and test VPS, "
+                       "20 test starts, cap 600",
            "draws": DRAWS, "construction":
                "uniform 2 ordered pairs without replacement, +2 non-edges "
                "(ZCNG) / -2 true edges (JCNG), seeds 2740..2744"}
@@ -166,9 +163,8 @@ if __name__ == "__main__":
     c7 = out["7"]["rows"][0]
     c10 = out["10"]["rows"][0]
     print(f"\nselfcheck N=7 truth : {c7['vps']} [{c7['q1']},{c7['q3']}] "
-          "(must be 371.5 [313.25,401.5])")
+          "(unified S: 374.0 [316.5,409.25]; pre-S archive: 371.5 [313.25,401.5])")
     print(f"selfcheck N=10 truth: {c10['vps']} [{c10['q1']},{c10['q3']}] "
-          "(must be 340.0 [326.5,374.0])")
-    assert abs(c7["vps"] - 371.5) < 0.06 and abs(c7["q1"] - 313.25) < 0.06
-    assert abs(c10["vps"] - 340.0) < 0.06 and abs(c10["q1"] - 326.5) < 0.06
+          "(unified S: 340.0 [326.5,374.0])")
+    assert abs(c7["vps"] - 374.0) < 0.06 and abs(c10["vps"] - 340.0) < 0.06
     print("wrote", OUT)

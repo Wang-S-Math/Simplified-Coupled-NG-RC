@@ -1,6 +1,6 @@
 {
  "protocol": {
-  "est": "run_zj_table_r274.evaluate_dec8 (Dec-8 authoritative, no window scaling)",
+  "est": "run_zj_table_r274.evaluate_dec8 (fitting-block S normalisation)",
   "n_fit": 10000,
   "n_roll": 600,
   "n_starts": 20,
