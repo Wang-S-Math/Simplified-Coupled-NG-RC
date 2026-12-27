@@ -53,6 +53,7 @@ os.makedirs(FIG, exist_ok=True)
 
 D, K, Q0 = 3, 3, 100
 LAMS = 10 ** np.arange(-1, -9.5, -0.5)
+LAMS19 = 10 ** np.arange(-1, -10.01, -0.5)   # N=20 panel under the baseline protocol
 FLOOR = 10 ** -8.2            # below this the ridge no longer regularises G
 
 plt.rcParams.update({
@@ -130,11 +131,13 @@ def fig_vps(N, narrow=False):
     labels shrinking below 6 pt; the legend drops to two columns and the
     y label is shortened to keep it inside the frame.
     """
-    rec = json.load(open(f"{OUT}/redraw_vps_{N}.json"))
+    proto = (N == 20 and os.path.exists(f"{OUT}/redraw_vps_20_protocol.json"))
+    rec = json.load(open(f"{OUT}/redraw_vps_20_protocol.json" if proto
+                         else f"{OUT}/redraw_vps_{N}.json"))
     methods = [m for m in order_for(N) if m in rec]     # json is written incrementally
     if not methods:
         return rec
-    x = np.log10(LAMS)
+    x = np.log10(LAMS19 if proto else LAMS)
     fig, ax = plt.subplots(figsize=(3.4, 2.45) if narrow else (6.9, 2.75))
     ax.axvspan(x.min() - 0.25, np.log10(FLOOR), color="#EFEFEF", zorder=0, lw=0)
     for m in methods:
