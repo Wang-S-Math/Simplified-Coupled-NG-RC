@@ -131,8 +131,8 @@ def fig_vps(N, narrow=False):
     labels shrinking below 6 pt; the legend drops to two columns and the
     y label is shortened to keep it inside the frame.
     """
-    proto = (N == 20 and os.path.exists(f"{OUT}/redraw_vps_20_protocol.json"))
-    rec = json.load(open(f"{OUT}/redraw_vps_20_protocol.json" if proto
+    proto = os.path.exists(f"{OUT}/redraw_vps_{N}_protocol.json")
+    rec = json.load(open(f"{OUT}/redraw_vps_{N}_protocol.json" if proto
                          else f"{OUT}/redraw_vps_{N}.json"))
     methods = [m for m in order_for(N) if m in rec]     # json is written incrementally
     if not methods:
