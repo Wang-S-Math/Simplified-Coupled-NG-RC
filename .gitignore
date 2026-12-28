@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 legacy/outputs/
 .ipynb_checkpoints/
+
+# r420 temporary backups and intermediate arrays
+*.bak_r420*
+tmp_rossler_*.npy

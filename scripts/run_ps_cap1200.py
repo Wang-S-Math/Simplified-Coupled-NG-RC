@@ -15,6 +15,7 @@ for _p in (_ROOT, _os.path.dirname(_os.path.abspath(__file__))):
     if _p not in _sys.path:
         _sys.path.insert(0, _p)
 import json
+import os
 import sys
 
 import numpy as np
@@ -36,7 +37,7 @@ def run(eps_list=(1.0, 3.0, 8.0), N=7, nsteps=40000):
             print(f"eps={eps}: diverged", flush=True)
             continue
         Xs = X[::2]
-        Xs = Xs / np.ceil(Xs.max() + 1)
+        Xs = Xs / np.ceil(Xs[:10000].max() + 1)   # r420: fitting-block scalar
         tr, va, te = Xs[:10000], Xs[10000:13000], Xs[13000:]
         rec = {m: fit_score(tr, va, te, cc, m) for m in TIERS}
         rows.append(dict(eps=eps, r=order_parameter(X), sync=sync_error(X), res=rec))
@@ -60,7 +61,7 @@ if __name__ == "__main__":
                            transient=40.0)
         if np.isnan(X).any():
             print(f"eps={eps}: diverged", flush=True); continue
-        Xs = X[::2]; Xs = Xs / np.ceil(Xs.max() + 1)
+        Xs = X[::2]; Xs = Xs / np.ceil(Xs[:10000].max() + 1)   # r420: fitting-block scalar
         tr, va, te = Xs[:10000], Xs[10000:13000], Xs[13000:]
         rec = {m: fit_score(tr, va, te, cc, m) for m in TIERS}
         rows.append(dict(eps=eps, r=order_parameter(X), sync=sync_error(X), res=rec, cap=1200))

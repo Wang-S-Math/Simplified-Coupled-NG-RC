@@ -41,7 +41,7 @@ from scngrc import core, exp
 
 D, Q0, N = 3, 100, 7
 NT, NV, CAP, N_ST = 10000, 4000, 600, 20
-LAMS = [10.0 ** e for e in np.arange(-1, -11.01, -0.5)]
+LAMS = [10.0 ** e for e in np.arange(-1, -10.01, -0.5)]   # r420: 19-point grid
 OUT = f"{_ROOT}/results/ks_stepfix_full.json"
 
 
@@ -107,7 +107,7 @@ def run(k, s, cc, trf, va, te, hist_full, mode):
 
     # starts: identical local positions in both modes; the delay-aware rollout
     # reads an absolute-time buffer, so its starts are shifted into it
-    vs = np.arange(200, len(va) - CAP - 400, 200)
+    vs = np.arange(200, len(va) - 400, 200)   # r420: same 17 validation starts as the baseline
     ts = np.linspace(5, len(te) - CAP - 5, N_ST).astype(int)
     off_v = NT                                  # va starts at NT inside tr
     off_t = len(trf) + NV                       # te follows tr in hist_full

@@ -63,7 +63,7 @@ OUT = f"{_ROOT}/results"
 EPS_CUBIC = 0.00436          # Table VIII / E8k
 NL_TRIPLET = 6
 D, K, Q0 = 3, 3, 100
-LAMS = [10.0 ** e for e in np.arange(-1, -11.01, -0.5)]
+LAMS = [10.0 ** e for e in np.arange(-1, -10.01, -0.5)]   # r420: 19-point grid
 N_ROLL, N_ST = 2000, 20
 
 
@@ -87,16 +87,16 @@ def fit_score_deg(tr, va, te, cc, deg, n_roll=N_ROLL, n_st=N_ST):
         bank.append(solve_all(G, B, LAMS))
         nf.append(F.shape[1])
         del F, G, B
-    vs = np.linspace(2 * K + 2, len(va) - n_roll - 3, 4).astype(int)
-    tv = np.stack([va[s + 1:s + 1 + n_roll] for s in vs], axis=1)
+    vs = np.arange(200, len(va) - n_roll + 1, 200)   # r420: unified validation-start rule
+    tv = np.stack([va[s:s + n_roll] for s in vs], axis=1)
     best, bv = None, -1.0
     for lam in LAMS:
         pv = rollout([b[lam] for b in bank], vs, va, n_roll, cc, idxs_list)
         v = float(np.mean(np.nan_to_num(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0)), nan=0.0)))
         if v > bv:
             bv, best = v, lam
-    ts = np.linspace(2 * K + 2, len(te) - n_roll - 3, n_st).astype(int)
-    tt = np.stack([te[s + 1:s + 1 + n_roll] for s in ts], axis=1)
+    ts = np.linspace(5, len(te) - n_roll - 5, n_st).astype(int)   # r420: unified test starts
+    tt = np.stack([te[s:s + n_roll] for s in ts], axis=1)
     pt = rollout([b[best] for b in bank], ts, te, n_roll, cc, idxs_list)
     v = np.nan_to_num(exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0)), nan=0.0)
     return dict(vps=float(v.mean()), med=float(np.median(v)), lam=best,

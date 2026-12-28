@@ -5,7 +5,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scngrc import core, exp
 
-LAMS = [10 ** p for p in np.arange(-2, -10.01, -0.5)]
+LAMS = [10 ** p for p in np.arange(-1, -10.01, -0.5)]   # r420: unified 19-point grid
 
 
 def normalize(X, ref=None):
@@ -43,7 +43,7 @@ def evaluate(X, cc, mask, d=3, k=3, sub=1, n_tr=12000, n_va=4000, n_roll=400,
         jjl.append(jj)
     mm = masks_all or [mask] * N
     nv = min(300, max(20, len(va) - 2 * k - 5))
-    vv = np.arange(2 * k + 2, len(va) - nv - 2, max(1, (len(va) - nv) // 8))
+    vv = np.arange(200, len(va) - 400, 200)   # r420: unified validation starts
     best, bestv = None, -1.0
     for lam in lams:
         wo = [w[lam] for w in wouts]
@@ -53,7 +53,7 @@ def evaluate(X, cc, mask, d=3, k=3, sub=1, n_tr=12000, n_va=4000, n_roll=400,
         if v > bestv:
             bestv, best = v, lam
     wo = [w[best] for w in wouts]
-    ts = np.linspace(2 * k + 2, len(te) - n_roll - 2, n_starts).astype(int)
+    ts = np.linspace(5, len(te) - n_roll - 5, n_starts).astype(int)   # r420: unified test starts
     pt = exp.rollout_multi(wo, ts, te, n_roll, cc, iil, jjl, d, k, masks=mm)
     truth = np.stack([te[s:s + n_roll] for s in ts], axis=1)
     vps = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))

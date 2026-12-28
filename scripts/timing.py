@@ -96,6 +96,7 @@ if __name__ == "__main__":
     sizes = [int(a) for a in sys.argv[1:]] or [7, 10, 20, 50]
     for N in sizes:
         W, Xtr, Xte, _ = R.variants(N)
+        Xtr = Xtr[:10000]   # r420: the timing pass uses the 10 000-sample baseline fitting block
         rec = {}
         for m in R.ORDER8 if N <= 10 else (R.ORDER20 if N == 20 else R.ORDER6):
             rec[m] = one(N, Xtr, R.variants(N)[3][m])

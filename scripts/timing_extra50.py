@@ -98,6 +98,7 @@ def ngrc_dual_once(Xtr):
 
 def main():
     _, Xtr, _, spec = variants(N)
+    Xtr = Xtr[:10000]   # r420: the 10 000-sample baseline fitting block
     rec = {}
     tb, tg, ts = [], [], []
     for r in range(3):

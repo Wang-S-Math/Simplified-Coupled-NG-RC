@@ -53,7 +53,7 @@ def record(W, eps=0.30, seed=0, nsteps=40000):
     if np.isnan(X).any():
         X = X[:int(np.argmax(np.isnan(X[:, 0]))) - 1]
     X = X[::2]
-    return X / np.ceil(X.max() + 1)
+    return X / np.ceil(X[:10000].max() + 1)   # r420: fitting-block scalar
 
 
 def cc_rho(G):

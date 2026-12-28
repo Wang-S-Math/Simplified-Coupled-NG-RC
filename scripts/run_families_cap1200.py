@@ -113,7 +113,7 @@ def run(fam, nl, kw, frac=0.2, N=7, nsteps=40000):
     if len(X) < 20000:
         return None
     Xs = X[::2]
-    Xs = Xs / np.ceil(Xs.max() + 1)
+    Xs = Xs / np.ceil(Xs[:10000].max() + 1)   # r420: fitting-block scalar
     tr, va, te = Xs[:10000], Xs[10000:13000], Xs[13000:]
     rec = {m: fit_score(tr, va, te, cc, m) for m in TIERS}
     return dict(family=fam, nl=nl, eps=float(eps), c_rms=c_rms, res=rec,
@@ -144,7 +144,7 @@ if __name__ == "__main__":
         eps = r["eps"]
         X = core.integrate(W, eps=eps, dt=0.01, nsteps=40000, nl=nl,
                            dt_int=0.005, transient=40.0)
-        Xs = X[::2]; Xs = Xs / np.ceil(Xs.max() + 1)
+        Xs = X[::2]; Xs = Xs / np.ceil(Xs[:10000].max() + 1)   # r420: fitting-block scalar
         tr, va, te = Xs[:10000], Xs[10000:13000], Xs[13000:]
         g = run_topo_fill.fit_global(tr, va, te, n_roll=CAP, n_st=20)
         g["cap"] = CAP

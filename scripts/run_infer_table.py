@@ -27,7 +27,7 @@ from scngrc import core, exp
 
 OUT = os.path.join(_ROOT, "results")
 D, K, Q0 = 3, 3, 100
-LAMS = [10 ** p for p in np.arange(-2, -10.01, -0.5)]
+LAMS = [10 ** p for p in np.arange(-1, -10.01, -0.5)]   # r420: 19-point grid
 N_ROLL, N_STARTS, N_VAL_ROLL = 600, 20, 600
 
 # reuse the score matrices already computed (in-sample and out-of-sample g_ij)
@@ -82,7 +82,7 @@ def vps_for(Winf, Xtr, Xte, N, tag):
         iil.append(ii); jjl.append(jj)
     # validation: rollouts as long as the reported horizon
     nv = N_VAL_ROLL
-    vv = np.linspace(2 * K + 2, len(va) - nv - 2, 8).astype(int)
+    vv = np.arange(200, len(va) - nv + 1, 200)   # r420: unified validation-start rule
     best, bestv = None, -1.0
     for lam in LAMS:
         wo = [w[lam] for w in wouts]
@@ -92,7 +92,7 @@ def vps_for(Winf, Xtr, Xte, N, tag):
         if v > bestv:
             bestv, best = v, lam
     wo = [w[best] for w in wouts]
-    ts = np.linspace(2 * K + 2, len(Xte) - N_ROLL - 2, N_STARTS).astype(int)
+    ts = np.linspace(5, len(Xte) - N_ROLL - 5, N_STARTS).astype(int)   # r420: unified test starts
     pt = exp.rollout_multi(wo, ts, Xte, N_ROLL, cc, iil, jjl, D, K)
     truth = np.stack([Xte[s:s + N_ROLL] for s in ts], axis=1)
     v = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))

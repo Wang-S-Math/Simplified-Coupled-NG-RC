@@ -138,7 +138,7 @@ def edge_effects(N, n_draws=10, n_roll=600, n_starts=20):
 
     base = fit_eval(cc, "true")
     print(f"N={N} true graph VPS={base[0]:.1f}", flush=True)
-    out = {"base": base[0], "remove": [], "add": []}
+    out = {"base": base[0], "base_med": base[1], "remove": [], "add": []}   # r420: keep both
     for (i, j) in edges:
         c2 = [list(c) for c in cc]
         c2[i].remove(j)
@@ -155,7 +155,7 @@ def edge_effects(N, n_draws=10, n_roll=600, n_starts=20):
             for t in pick:
                 c2[cand[t][0]].append(cand[t][1])
             r = fit_eval(c2, f"add{kadd}#{rep}")
-            out["add"].append(dict(k=kadd, rep=rep, vps=r[0]))
+            out["add"].append(dict(k=kadd, rep=rep, vps=r[0], med=r[1]))
             print(f"   add {kadd} (rep {rep}): {r[0]:.1f}", flush=True)
     return out
 

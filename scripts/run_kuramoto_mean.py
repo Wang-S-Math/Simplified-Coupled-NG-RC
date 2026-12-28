@@ -32,7 +32,7 @@ from scngrc import core, exp
 N, D, K, Q0 = 7, 2, 3, 100
 EPS, OMEGA0, OMEGA_SD = 0.20, 1.0, 0.80
 NT, NV, NST, CAP = 10000, 4000, 20, 600
-LAMS = [10.0 ** e for e in np.arange(-1, -11.01, -0.5)]
+LAMS = [10.0 ** e for e in np.arange(-1, -10.01, -0.5)]   # r420: 19-point grid
 DT_INT = 1e-3
 OUT = os.path.join(_ROOT, "results", "kuramoto_mean.json")
 
@@ -100,7 +100,7 @@ def fit_eval(X, cc, kind):
     """Current convention: lambda chosen with scale=None (window std), reported with S_fit; returns per-start vals."""
     tr, va, te = X[:NT], X[NT:NT + NV], X[NT + NV:]
     s_tr = np.std(tr, axis=0)
-    vs = np.arange(200, len(va) - CAP - 400, 200)
+    vs = np.arange(200, len(va) - 400, 200)   # r420: unified validation starts
     tv = np.stack([va[s:s + CAP] for s in vs], axis=1)
     ts = np.linspace(5, len(te) - CAP - 5, NST).astype(int)
     tt = np.stack([te[s:s + CAP] for s in ts], axis=1)
@@ -112,7 +112,7 @@ def fit_eval(X, cc, kind):
         best, bv = None, -1.0
         for lam in LAMS:
             pv = exp.rollout_global_multi(bank[lam], vs, va, CAP, D, K)
-            v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+            v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=s_tr)))   # r420: S_fit for selection (F1)
             if v > bv:
                 bv, best = v, lam
         pt = exp.rollout_global_multi(bank[best], ts, te, CAP, D, K)
@@ -130,7 +130,7 @@ def fit_eval(X, cc, kind):
         for lam in LAMS:
             pv = exp.rollout_multi([b[lam] for b in bank], vs, va, CAP, cc,
                                    iil, jjl, D, K, masks=[kind] * N)
-            v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
+            v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=s_tr)))   # r420: S_fit for selection (F1)
             if v > bv:
                 bv, best = v, lam
         wo = [core.solve_from_gram(Gs[i], Bs[i], best) for i in range(N)]

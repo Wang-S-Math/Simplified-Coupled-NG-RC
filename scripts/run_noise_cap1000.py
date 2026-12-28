@@ -62,7 +62,7 @@ def eval_ks(X, mask, k, s, cc=CC7, d=D, n_tr=12000, n_va=4000, n_roll=400):
         wouts.append(exp.solve_all(G, B, LAMS, mode="eig"))
         iil.append(ii)
         jjl.append(jj)
-    vv = np.arange(2 * k * s + 2, len(va) - n_roll - 2, max(1, (len(va) - n_roll) // 8))
+    vv = np.arange(200, len(va) - n_roll + 1, 200)   # r420: unified validation-start rule
     best, bestv = None, -1
     for lam in LAMS:
         wo = [w[lam] for w in wouts]
@@ -72,7 +72,7 @@ def eval_ks(X, mask, k, s, cc=CC7, d=D, n_tr=12000, n_va=4000, n_roll=400):
         if v > bestv:
             bestv, best = v, lam
     wo = [w[best] for w in wouts]
-    ts = np.linspace(2 * k * s + 2, len(te) - n_roll - 2, 20).astype(int)
+    ts = np.linspace(5, len(te) - n_roll - 5, 20).astype(int)   # r420: unified test starts
     pt = exp.rollout_multi(wo, ts, te, n_roll, cc, iil, jjl, d, k, masks=[mask] * N)
     truth = np.stack([te[s2:s2 + n_roll] for s2 in ts], axis=1)
     vps = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))
@@ -122,8 +122,9 @@ def system_case(kind, nl, eps, masks=("full", "scng", "self_lin"), n=7, seed=5):
 
 # ---------------------------------------------------------------- E. noise
 def noise_case():
-    X0 = pipe.normalize(core.integrate(W7, eps=0.3, dt=0.01, nsteps=25000,
-                                       dt_int=0.005, transient=40.0))
+    Xr = core.integrate(W7, eps=0.3, dt=0.01, nsteps=25000,
+                        dt_int=0.005, transient=40.0)
+    X0 = pipe.normalize(Xr, ref=Xr[:12000])   # r420: fitting-block scalar
     rows = []
     for sig in (0.0, 0.01, 0.05, 0.10):
         for mask in ("full", "scng", "self_lin"):

@@ -26,7 +26,7 @@ sys.path.insert(0, _ROOT)
 from scngrc import core, exp
 
 D, K, Q0 = 3, 3, 100
-LAMS = [10.0 ** e for e in np.arange(-1, -11.01, -0.5)]
+LAMS = [10.0 ** e for e in np.arange(-1, -10.01, -0.5)]   # r420: 19-point grid
 N_ROLL, N_ST = 600, 20
 TIERS = ("ing", "self_lin", "scng", "full")
 
@@ -43,8 +43,8 @@ def fit_score(tr, va, te, cc, mask, lam=None):
         jjl.append(jj)
         nf.append(F.shape[1])
         del F, G, B
-    vs = np.linspace(2 * K + 2, len(va) - N_ROLL - 3, 4).astype(int)
-    tv = np.stack([va[s + 1:s + 1 + N_ROLL] for s in vs], axis=1)
+    vs = np.arange(200, len(va) - N_ROLL + 200, 200)   # r420: unified validation-start rule
+    tv = np.stack([va[s:s + N_ROLL] for s in vs], axis=1)   # r420: baseline alignment
     best, bv = None, -1.0
     for l in (LAMS if lam is None else [lam]):
         pv = exp.rollout_multi([b[l] for b in bank], vs, va, N_ROLL, cc,
@@ -52,8 +52,8 @@ def fit_score(tr, va, te, cc, mask, lam=None):
         v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, l
-    ts = np.linspace(2 * K + 2, len(te) - N_ROLL - 3, N_ST).astype(int)
-    tt = np.stack([te[s + 1:s + 1 + N_ROLL] for s in ts], axis=1)
+    ts = np.linspace(5, len(te) - N_ROLL - 5, N_ST).astype(int)   # r420: unified test starts
+    tt = np.stack([te[s:s + N_ROLL] for s in ts], axis=1)   # r420: baseline alignment
     pt = exp.rollout_multi([b[best] for b in bank], ts, te, N_ROLL, cc,
                            iil, jjl, D, K, masks=[mask] * len(cc))
     v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
@@ -68,7 +68,7 @@ def fit_score(tr, va, te, cc, mask, lam=None):
         tgt = tr[Q0 + 1:, i * D:(i + 1) * D]
         one += float(np.sqrt(np.mean(((pr - tgt) / tgt.std(0)) ** 2)))
     one /= len(cc)
-    return dict(vps=float(v.mean()), q1=float(np.percentile(v, 25)),
+    return dict(vps=float(v.mean()), med=float(np.median(v)), q1=float(np.percentile(v, 25)),
                 q3=float(np.percentile(v, 75)), lam=best,
                 n2=float(np.median(e[:100])), onestep=one,
                 nfeat=float(np.mean(nf)))

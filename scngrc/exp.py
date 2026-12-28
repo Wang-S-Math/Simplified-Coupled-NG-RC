@@ -16,7 +16,7 @@ def load_repo(N, root=None):
     W = d["arr_0"]
     X = d["arr_1"][::2]
     tr, te = X[1000:15000], X[15000:20000]
-    suo = np.ceil(np.max(tr) + 1)
+    suo = np.ceil(np.max(tr[:10000]) + 1)   # r420: fitting-block scalar
     return W, tr / suo, te / suo
 
 

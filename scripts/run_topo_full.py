@@ -69,7 +69,7 @@ LAM_TIMED = 1e-8      # the single penalty timed inside t_fit
 CAP = 3000            # reporting cap for the test rollouts
 VAL_ROLL = CAP        # validation rollout, equal to the reported horizon
 N_VAL_WIN = 4
-N_STARTS = 12
+N_STARTS = 20   # r420: unified 20 test starts
 N_TRAIN, N_VALID = 12000, 3600
 OUT = os.path.join(_ROOT, "results")
 
@@ -106,7 +106,7 @@ def make_data(N, topo, nsteps):
     if np.isnan(X).any():
         X = X[:int(np.argmax(np.isnan(X[:, 0]))) - 1]
     X = X[:len(X) // 10 * 10]
-    X = X / np.ceil(X.max() + 1)
+    X = X / np.ceil(X[:N_TRAIN].max() + 1)   # r420: fitting-block scalar
     return cc, X
 
 
@@ -154,8 +154,7 @@ def fit_nodes(Xtr, cc):
 def select_lambda(wouts, iil, jjl, cc, va, scale=None):
     """Closed-loop validation rollout at the reported length; largest lambda wins ties."""
     nv = VAL_ROLL
-    vv = np.arange(2 * K + 2, len(va) - nv - 2,
-                   max(1, (len(va) - nv) // N_VAL_WIN))
+    vv = np.arange(200, len(va) - nv + 1, 200)   # r420: unified validation-start rule
     tv = np.stack([va[s:s + nv] for s in vv], axis=1)
     table = []
     for lam in LAMS:
@@ -192,7 +191,7 @@ def cell(N, topo, res, path):
         f"({time.perf_counter() - t0:.0f}s)")
     wo = [w[lam] for w in wouts]
 
-    ts = np.linspace(2 * K + 2, len(te) - CAP - 2, N_STARTS).astype(int)
+    ts = np.linspace(5, len(te) - CAP - 5, N_STARTS).astype(int)   # r420: unified test starts
     pt = exp.rollout_multi(wo, ts, te, CAP, cc, iil, jjl, D, K)
     truth = np.stack([te[s:s + CAP] for s in ts], axis=1)
     vps = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))

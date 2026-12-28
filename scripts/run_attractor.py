@@ -50,7 +50,7 @@ def fit_local(Xf, cc, lam=None):
 
 def pick_lam(bank, va, cc, iil, jjl, n_roll=300, scale=None):
     best, bestv = None, -1
-    vv = np.arange(2 * K + 2, len(va) - n_roll - 2, max(1, (len(va) - n_roll) // 6))
+    vv = np.arange(200, len(va) - n_roll + 1, 200)   # r420: unified validation-start rule
     for lam in LAMS:
         wo = [b[lam] for b in bank]
         pv = exp.rollout_multi(wo, vv, va, n_roll, cc, iil, jjl, D, K)
@@ -100,15 +100,16 @@ def growth(wo, hist, n_steps, cc, iil, jjl, eps0=1e-9):
 def main():
     W, Xtr, Xte = exp.load_repo(7)
     cc = exp.cc_of(W)
-    tr, va = Xtr[:10000], Xtr[10000:]
-    rng = np.random.default_rng(11)
+    Xfull = np.concatenate([Xtr, Xte], axis=0)   # r420: the whole 19 000-sample record
+    rng = np.random.default_rng(3)               # r420: unified noise draw seed
     res = []
     for sig in (0.0, 0.01, 0.05):
-        Xf = tr + rng.normal(0, 1, tr.shape) * tr.std(0) * sig
+        Xall = Xfull + rng.normal(0, 1, Xfull.shape) * Xfull.std(0) * sig   # r420: sd = sigma*std(whole record), added to whole record
+        Xf, va = Xall[:10000], Xall[10000:14000]
         bank, iil, jjl = fit_local(Xf, cc)
-        lam, val = pick_lam(bank, va, cc, iil, jjl, scale=np.std(tr, axis=0))
+        lam, val = pick_lam(bank, va, cc, iil, jjl, scale=np.std(Xf, axis=0))
         wo = [b[lam] for b in bank]
-        starts = np.linspace(2 * K + 2, len(Xte) - T_LONG - 2, 10).astype(int)
+        starts = np.linspace(5, len(Xte) - T_LONG - 5, 20).astype(int)   # r420: unified 20 test starts
         pred = exp.rollout_multi(wo, starts, Xte, T_LONG, cc, iil, jjl, D, K)
         truth = np.stack([Xte[s:s + T_LONG] for s in starts], axis=1)
         ok = np.isfinite(pred).all(axis=(0, 2)) & (np.abs(pred).max(axis=(0, 2)) < 1e3)

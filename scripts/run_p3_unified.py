@@ -27,7 +27,7 @@ sys.path.insert(0, _ROOT)
 from scngrc import core, exp
 
 D, K, Q0 = 3, 3, 100
-LAMS = [10.0 ** e for e in np.arange(-1, -11.01, -0.5)]
+LAMS = [10.0 ** e for e in np.arange(-1, -10.01, -0.5)]   # r420: 19-point grid
 N_ROLL = 600
 N_ST = 20
 
@@ -136,8 +136,8 @@ def run(N=7, deg=2, mask="scng"):
         nf.append(F.shape[1])
         del F, G, B
     # lambda on the validation set, with the same horizon as the test
-    vs = np.linspace(2 * K + 2, len(va) - N_ROLL - 3, 5).astype(int)
-    tv = np.stack([va[s + 1:s + 1 + N_ROLL] for s in vs], axis=1)
+    vs = np.arange(200, len(va) - 400, 200)   # r420: same 17 validation starts as the baseline
+    tv = np.stack([va[s:s + N_ROLL] for s in vs], axis=1)
     best, bv = None, -1.0
     for lam in LAMS:
         wo = [b[lam] for b in bank]
@@ -145,8 +145,8 @@ def run(N=7, deg=2, mask="scng"):
         v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, lam
-    ts = np.linspace(2 * K + 2, len(te) - N_ROLL - 3, N_ST).astype(int)
-    tt = np.stack([te[s + 1:s + 1 + N_ROLL] for s in ts], axis=1)
+    ts = np.linspace(5, len(te) - N_ROLL - 5, N_ST).astype(int)   # r420: same 20 test starts as the baseline
+    tt = np.stack([te[s:s + N_ROLL] for s in ts], axis=1)
     pt = rollout([b[best] for b in bank], ts, te, N_ROLL, cc, idxs_list)
     v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     sd = tt.reshape(-1, tt.shape[-1]).std(0)

@@ -34,7 +34,7 @@ if __name__ == "__main__":
     X = core.integrate(W, eps=0.3, dt=0.01, nsteps=nsteps, dt_int=0.005, transient=40.0)
     if np.isnan(X).any():
         X = X[:int(np.argmax(np.isnan(X[:, 0]))) - 1]
-    X = X[:len(X)//10*10]; X = X / np.ceil(X.max() + 1)
+    X = X[:len(X)//10*10]; X = X / np.ceil(X[:12000].max() + 1)   # r420: fitting-block scalar
     r_op = tf.order_param(X)
     tr, va, te = X[:12000], X[12000:18000], X[18000:]
     print(f"X={X.shape} te={len(te)} r={r_op:.3f}", flush=True)
@@ -42,7 +42,7 @@ if __name__ == "__main__":
     lam, valv, curve = tf.select_lambda(wouts, iil, jjl, cc, va, scale=np.std(tr, axis=0))
     print(f"lambda*={lam:.1e} val={valv:.1f}", flush=True)
     wo = [w[lam] for w in wouts]
-    ts = np.linspace(2*tf.K+2, len(te)-CAP-2, 12).astype(int)
+    ts = np.linspace(5, len(te)-CAP-5, 20).astype(int)   # r420: unified 20 test starts
     pt = exp.rollout_multi(wo, ts, te, CAP, cc, iil, jjl, tf.D, tf.K)
     truth = np.stack([te[s:s+CAP] for s in ts], axis=1)
     vps = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))

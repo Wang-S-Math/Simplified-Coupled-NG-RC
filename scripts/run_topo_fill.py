@@ -68,16 +68,16 @@ def fit_global(tr, va, te, n_roll=N_ROLL, n_st=N_ST):
     nfeat = float(F.shape[1])
     G, B = exp.gram_bank(F[Q0:-1], tr[Q0 + 1:, :])
     bank = exp.solve_all(G, B, LAMS, mode="eig")
-    vs = np.linspace(2 * K + 2, len(va) - n_roll - 3, 4).astype(int)
-    tv = np.stack([va[s + 1:s + 1 + n_roll] for s in vs], axis=1)
+    vs = np.arange(200, len(va) - n_roll + 1, 200)   # r420: unified validation-start rule
+    tv = np.stack([va[s:s + n_roll] for s in vs], axis=1)
     best, bv = None, -1.0
     for lam in LAMS:
         pv = exp.rollout_global_multi(bank[lam], vs, va, n_roll, D, K)
         v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, lam
-    ts = np.linspace(2 * K + 2, len(te) - n_roll - 3, n_st).astype(int)
-    tt = np.stack([te[s + 1:s + 1 + n_roll] for s in ts], axis=1)
+    ts = np.linspace(5, len(te) - n_roll - 5, n_st).astype(int)   # r420: unified test starts
+    tt = np.stack([te[s:s + n_roll] for s in ts], axis=1)
     pt = exp.rollout_global_multi(bank[best], ts, te, n_roll, D, K)
     v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     pr = F[Q0:-1] @ bank[best].T
@@ -86,7 +86,7 @@ def fit_global(tr, va, te, n_roll=N_ROLL, n_st=N_ST):
     sd = tt.reshape(-1, tt.shape[-1]).std(0)
     e = np.sqrt(np.mean(((pt - tt) / sd) ** 2, axis=2))
     del F, G, B
-    return dict(vps=float(v.mean()), q1=float(np.percentile(v, 25)),
+    return dict(vps=float(v.mean()), med=float(np.median(v)), q1=float(np.percentile(v, 25)),
                 q3=float(np.percentile(v, 75)), lam=best,
                 n2=float(np.median(e[:100])), onestep=one, nfeat=nfeat)
 

@@ -43,6 +43,7 @@ def best(fn, rep):
 
 def main():
     W, Xtr, Xte, spec = R.variants(N)
+    Xtr = Xtr[:10000]   # r420: the 10 000-sample baseline fitting block
     cc = exp.cc_of(W)
     rec = {"k": K, "threads": os.environ.get("OPENBLAS_NUM_THREADS", "auto")}
 

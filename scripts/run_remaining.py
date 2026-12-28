@@ -32,7 +32,7 @@ sys.path.insert(0, _ROOT)
 from scngrc import core, exp
 
 D, Q0 = 3, 100
-LAMS = [10.0 ** e for e in np.arange(-1, -11.01, -0.5)]
+LAMS = [10.0 ** e for e in np.arange(-1, -10.01, -0.5)]   # r420: 19-point grid
 OUT = os.path.join(_ROOT, "results")
 
 
@@ -88,8 +88,8 @@ def pipe_eval(tr, va, te, cc, mask, n_roll=600, n_st=20):
         jjl.append(jj)
         del F, G, B
     nva = min(3000, len(va) - n_roll - 3)
-    vs = np.linspace(2 * k + 2, len(va) - n_roll - 3, 4).astype(int)
-    tv = np.stack([va[s + 1:s + 1 + n_roll] for s in vs], axis=1)
+    vs = np.arange(200, len(va) - n_roll + 1, 200)   # r420: unified validation-start rule
+    tv = np.stack([va[s:s + n_roll] for s in vs], axis=1)
     best, bv = None, -1.0
     for lam in LAMS:
         pv = exp.rollout_multi([b[lam] for b in bank], vs, va, n_roll, cc,
@@ -97,15 +97,15 @@ def pipe_eval(tr, va, te, cc, mask, n_roll=600, n_st=20):
         v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, lam
-    ts = np.linspace(2 * k + 2, len(te) - n_roll - 3, n_st).astype(int)
-    tt = np.stack([te[s + 1:s + 1 + n_roll] for s in ts], axis=1)
+    ts = np.linspace(5, len(te) - n_roll - 5, n_st).astype(int)   # r420: unified test starts
+    tt = np.stack([te[s:s + n_roll] for s in ts], axis=1)
     pt = exp.rollout_multi([b[best] for b in bank], ts, te, n_roll, cc,
                            iil, jjl, D, k, masks=[mask] * len(cc))
     v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     sd = tt.reshape(-1, tt.shape[-1]).std(0)
     e = np.sqrt(np.mean(((pt - tt) / sd) ** 2, axis=2))
     n5 = float(np.median(e[:250]))
-    return dict(vps=float(v.mean()), q1=float(np.percentile(v, 25)),
+    return dict(vps=float(v.mean()), med=float(np.median(v)), q1=float(np.percentile(v, 25)),
                 q3=float(np.percentile(v, 75)), lam=best, n5=n5,
                 nfeat=float(np.mean([ds[i][0].shape[1] for i in range(len(cc))])))
 

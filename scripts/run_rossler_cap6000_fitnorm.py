@@ -31,11 +31,12 @@ import json, os, sys, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scngrc import core, exp
-from run_rossler_ladder2 import LAMS, D, K, Q0
+from run_rossler_ladder2 import D, K, Q0
+LAMS = [10.0 ** e for e in np.arange(-1, -10.01, -0.5)]   # r420: unified 19-point grid
 from run_topo_fill import cc_sets
 
 N_ROLL = 6000
-N_STARTS = 12
+N_STARTS = 20   # r420: unified 20 test starts
 N_VAL_STARTS = 3
 EPS_LIST = [0.02, 0.05]
 OUT = os.path.join(_ROOT, "results")
@@ -52,8 +53,8 @@ def run_eps(eps):
     tr, va, te = X[:10000], X[10000:18000], X[18000:]
     print(f"eps={eps}: tr={tr.shape} va={va.shape} te={te.shape}", flush=True)
     scale = np.std(tr, axis=0)
-    ts = np.linspace(2 * K + 2, len(te) - N_ROLL - 2, N_STARTS).astype(int)
-    vs = np.linspace(2 * K + 2, len(va) - N_ROLL - 2, N_VAL_STARTS).astype(int)
+    ts = np.linspace(5, len(te) - N_ROLL - 5, N_STARTS).astype(int)   # r420: unified test starts
+    vs = np.arange(200, len(va) - N_ROLL + 1, 200)   # r420: unified validation-start rule
     truth = np.stack([te[s:s + N_ROLL] for s in ts], axis=1)
     tv = np.stack([va[s:s + N_ROLL] for s in vs], axis=1)
 

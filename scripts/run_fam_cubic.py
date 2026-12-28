@@ -51,7 +51,7 @@ from run_alpha import fit_score, TIERS
 from run_p3_unified import design, make_idx, rollout, solve_all
 
 D, K, Q0 = 3, 3, 100
-LAMS = [10.0 ** e for e in np.arange(-1, -11.01, -0.5)]
+LAMS = [10.0 ** e for e in np.arange(-1, -10.01, -0.5)]   # r420: 19-point grid
 N_ROLL, N_ST = 600, 20
 # A VPS equal to the cap is a lower bound, not a measurement (the manuscript
 # says so explicitly), so entries that sit on the 600-step cap are re-run at a
@@ -112,8 +112,8 @@ def fit_cubic(tr, va, te, cc, deg, mask):
         bank.append(solve_all(G, B, LAMS))
         nf.append(F.shape[1])
         del F, G, B
-    vs = np.linspace(2 * K + 2, len(va) - N_ROLL - 3, 4).astype(int)
-    tv = np.stack([va[s + 1:s + 1 + N_ROLL] for s in vs], axis=1)
+    vs = np.arange(200, len(va) - N_ROLL + 200, 200)   # r420: unified validation-start rule
+    tv = np.stack([va[s:s + N_ROLL] for s in vs], axis=1)
     best, bv = None, -1.0
     for lam in LAMS:
         pv = rollout([b[lam] for b in bank], vs, va, N_ROLL, cc, idxs_list)
@@ -121,8 +121,8 @@ def fit_cubic(tr, va, te, cc, deg, mask):
         v = float(np.nanmean(np.nan_to_num(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0)), nan=0.0)))
         if v > bv:
             bv, best = v, lam
-    ts = np.linspace(2 * K + 2, len(te) - N_ROLL - 3, N_ST).astype(int)
-    tt = np.stack([te[s + 1:s + 1 + N_ROLL] for s in ts], axis=1)
+    ts = np.linspace(5, len(te) - N_ROLL - 5, N_ST).astype(int)   # r420: unified test starts
+    tt = np.stack([te[s:s + N_ROLL] for s in ts], axis=1)
     pt = rollout([b[best] for b in bank], ts, te, N_ROLL, cc, idxs_list)
     v = np.nan_to_num(exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0)), nan=0.0)
     # teacher-forced one-step error on the training segment (as in fit_score):
@@ -135,7 +135,7 @@ def fit_cubic(tr, va, te, cc, deg, mask):
         one += float(np.sqrt(np.mean(((F[Q0:-1] @ w - tgt) / tgt.std(0)) ** 2)))
         del F
     one /= len(cc)
-    return dict(vps=float(v.mean()), q1=float(np.percentile(v, 25)),
+    return dict(vps=float(v.mean()), med=float(np.median(v)), q1=float(np.percentile(v, 25)),
                 q3=float(np.percentile(v, 75)), lam=best, onestep=one,
                 nfeat=float(np.mean(nf)))
 
@@ -147,22 +147,22 @@ def fit_global(tr, va, te):
     G = F[Q0:-1].T @ F[Q0:-1]
     B = F[Q0:-1].T @ tr[Q0 + 1:, :]
     bank = exp.solve_all(G, B, LAMS, mode="eig")
-    vs = np.linspace(2 * K + 2, len(va) - N_ROLL - 3, 4).astype(int)
-    tv = np.stack([va[s + 1:s + 1 + N_ROLL] for s in vs], axis=1)
+    vs = np.arange(200, len(va) - N_ROLL + 200, 200)   # r420: unified validation-start rule
+    tv = np.stack([va[s:s + N_ROLL] for s in vs], axis=1)
     best, bv = None, -1.0
     for l in LAMS:
         pv = exp.rollout_global_multi(bank[l], vs, va, N_ROLL, D, K)
         v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, l
-    ts = np.linspace(2 * K + 2, len(te) - N_ROLL - 3, N_ST).astype(int)
-    tt = np.stack([te[s + 1:s + 1 + N_ROLL] for s in ts], axis=1)
+    ts = np.linspace(5, len(te) - N_ROLL - 5, N_ST).astype(int)   # r420: unified test starts
+    tt = np.stack([te[s:s + N_ROLL] for s in ts], axis=1)
     pt = exp.rollout_global_multi(bank[best], ts, te, N_ROLL, D, K)
     v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     sd = tr[Q0 + 1:, :].std(0)
     one = float(np.sqrt(np.mean(((F[Q0:-1] @ bank[best].T - tr[Q0 + 1:, :]) / sd) ** 2)))
     del F, G, B, bank
-    return dict(vps=float(v.mean()), q1=float(np.percentile(v, 25)),
+    return dict(vps=float(v.mean()), med=float(np.median(v)), q1=float(np.percentile(v, 25)),
                 q3=float(np.percentile(v, 75)), lam=best, onestep=one,
                 nfeat=float(ncol))
 
@@ -183,7 +183,7 @@ def split(fam, N=7, nsteps=40000):
         X = X[:bad - 1]
     if len(X) < 20000:
         raise RuntimeError(f"{fam}: trajectory too short ({len(X)}), diverged")
-    Xs = X[::2] / np.ceil(X[::2].max() + 1)
+    Xs = X[::2] / np.ceil(X[::2][:10000].max() + 1)   # r420: fitting-block scalar
     return Xs[:10000], Xs[10000:13000], Xs[13000:], cc, W, float(eps), int(len(Xs))
 
 
