@@ -62,6 +62,9 @@ def rollout_multi(wouts, starts, hist_src, n_steps, cc, ii_list, jj_list,
 
     starts : (R,) index into hist_src of the *current* state
     hist_src : (T, N*d) trajectory the histories are read from
+
+    Predicted coordinates are fed back directly without any state-space
+    projection (in particular, no unit-circle renormalisation for Kuramoto).
     """
     R = len(starts)
     N = len(cc)

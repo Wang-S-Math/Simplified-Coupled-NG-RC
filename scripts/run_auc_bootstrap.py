@@ -3,8 +3,12 @@
 
 A single AUC over 42 (N=7) or 90 (N=10) ordered pairs
 carries sampling uncertainty.  We bootstrap the NODES: resample N nodes with
-replacement, rebuild the ordered-pair scores/labels from the stored score
-matrices, recompute the AUC, repeat 1000x.  Resampling whole nodes (not lone
+replacement, retaining their sampling multiplicities, rebuild the ordered-pair
+scores/labels from the stored score matrices, recompute the AUC, repeat 1000x.
+Ordered pairs corresponding to the same original node (the diagonal of the
+resampled index matrix) are excluded, resamples containing only one edge class
+are discarded, and the 95% interval is given by the empirical 2.5th and 97.5th
+percentiles of the valid bootstrap AUCs.  Resampling whole nodes (not lone
 pairs) keeps the edges of a resampled node mutually consistent, so the CI
 reflects which oscillators were drawn, not an independence assumption the
 pairs do not satisfy.  Pure post-processing of stored score matrices.

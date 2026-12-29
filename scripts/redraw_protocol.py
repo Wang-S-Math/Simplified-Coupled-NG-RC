@@ -5,7 +5,9 @@ Baseline protocol (Sec. III.B of the manuscript): fitting block 10 000 samples,
 remaining 4 000 validation samples, half-decade lambda grid 10^{-1}..10^{-10}
 (19 points), twenty evenly spaced test starts, 600-step rollouts, error
 normalised by the fitting-block std, median and interquartile range over the
-starts.  Eight methods; ZCNG/JCNG/RCNG averaged over three perturbations.
+starts.  Eight methods; for ZCNG/JCNG/RCNG, the medians and quartiles over
+twenty test starts are computed separately for each of three independent
+topology perturbations and then averaged across the perturbations.
 
 Outputs out/redraw_vps_<N>_protocol.json with the same schema as
 redraw_vps_20_protocol.json.
