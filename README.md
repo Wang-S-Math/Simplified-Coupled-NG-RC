@@ -178,21 +178,23 @@ python scripts/run_families.py ; python scripts/run_families_ng.py   # Table X c
 python scripts/run_fam_cubic.py ; python scripts/run_fam_cubic_p3extra.py   # cubic family, p = 3 rows
 ```
 
-The baseline protocol uses a 600-step rollout cap for both validation (17
-common starts) and test rollouts (Table I, first row). For the polynomial-degree
-experiment only (Table V), any test rollout that reaches the 600-step cap is
-re-evaluated with the window extended to 1,000 steps, leaving the validation
-starts and selected penalties unchanged. Equation (17) defines
-$\mathrm{VPS}_H$ as the first step at which the normalised error exceeds
-$\delta=0.5$ within the available window $H$, capped at $H$ when no crossing
-occurs.
-`run_p2p3_cap1000.py` performs this cap-extension check and reproduces Table V
-(384.0 [320.0, 404.75] for $p=2$ at $\lambda=3.16\times10^{-8}$ and
-514.5 [460.25, 597.5] for $p=3$ at $\lambda=1.0\times10^{-10}$, with five
-of the twenty test starts reaching the 600-step cap) and
-`figures/fig08_p2p3.pdf` under the unified fitting-block rescaling and the
-validation-selected penalties; per-start VPS lists are stored in
-`results/p2p3_cap1000.json`.
+The baseline protocol uses a 600-step rollout window for both validation (17
+common starts) and test rollouts (Table I, first row). In the polynomial-degree
+experiment only (Table V), several small penalties drive the 600-step
+validation rollouts to the end of their window, so penalty selection and the
+first eighteen of the twenty test starts use a 1,000-step window (15 common
+validation starts); the last two test starts keep the 600-step baseline
+window. Equation (17) defines $\mathrm{VPS}_H$ as the first step at which the
+normalised error exceeds $\delta=0.5$ inside the window $H$; in every
+experiment reported in the paper the crossing falls inside the window, so no
+rollout is truncated.
+`run_p2p3_cap1000.py` reproduces Table V (384.0 [320.0, 404.75] for $p=2$ at
+$\lambda=3.16\times10^{-8}$ and 506.0 [452.0, 537.0] for $p=3$ at
+$\lambda=1.0\times10^{-9}$) and `figures/fig08_p2p3.pdf` under the unified
+fitting-block rescaling and the validation-selected penalties; per-start VPS
+lists are stored in `results/p2p3_cap1000.json`.  Run it single-threaded: the
+small-penalty Gram matrices are ill-conditioned, and multi-threaded BLAS
+shifts the validation argmax within the flat tail of the curve.
 
 ### 3. Structure inference and its robustness (§IV.F)
 
@@ -281,7 +283,8 @@ python scripts/run_rossler_cap6000.py           # -> results/rossler_cap6000.jso
 python scripts/run_rossler_cap6000_fitnorm.py   # Table XI (current values): same rerun with the input rescaling taken over the FITTING block only -> results/rossler_cap6000_fitnorm.json
 python scripts/run_families_cap1200.py          # -> results/families_cap1200_{lin,quad_self,tanh,tgt_nbr}.json (tanh auxiliary)
 python scripts/run_tgt_strength_cap1200.py      # -> results/tgt_nbr_strength_cap1200.json
-python scripts/run_ws7_cap5000.py               # -> results/topo_ws7_cap5000.json  (WS N = 7 value quoted in §IV.D.1; see note below)
+python scripts/run_ws7_cap5000.py               # -> results/topo_ws7_cap5000.json  (WS N = 7 control dump; see note below)
+python scripts/check_ws7_extend.py              # -> results/topo_ws7_extended.json (identical-split window extension for the quoted N = 7 WS record)
 python scripts/run_noise_cap1500.py             # -> results/noise_cap1500.json
 
 # §IV.D synchronised regimes: the two evidence dumps quoted in the prose
@@ -303,10 +306,15 @@ $801.0$ and $815.5$ for Erd\H{o}s--R\'enyi graphs with mean in-degree two
 (range $779.0$--$909.0$; $3.63$~s at N = 100).  They are the `vps_med` entries of
 `results/topo_full.json` (keys `N_ws` and `N_er2`; fit / validation / test =
 12 000 / 3 600 / 10 400 samples, cap 3 000).  Only the N = 7 Watts--Strogatz
-entry has a censored start (one, lambda = 1e-10); the others have none.  The
-raised-cap dump `results/topo_ws7_cap5000.json` from `run_ws7_cap5000.py`
-uses a different split (12 000 / 6 000 / 8 000) and cap and is kept only as a
-control; its value must not be mixed with the reported one.
+entry records a start at the cap (one, lambda = 1e-9); the others have none.
+`scripts/check_ws7_extend.py` re-integrates that record on the identical
+split with a 10 000-step window: the prefix reproduces the original
+trajectory point for point, the capped start crosses the threshold at step
+4 177, and the median and interquartile range are unchanged
+(`results/topo_ws7_extended.json`).  The raised-cap dump
+`results/topo_ws7_cap5000.json` from `run_ws7_cap5000.py` uses a different
+split (12 000 / 6 000 / 8 000) and cap and is kept only as a control; its
+value must not be mixed with the reported one.
 
 The Kuramoto axis of Table XI comes from
 four drivers, one self-check and one design-rank audit; they share

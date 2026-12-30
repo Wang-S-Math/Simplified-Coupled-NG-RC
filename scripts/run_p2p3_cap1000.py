@@ -3,13 +3,20 @@
 from the 600-step baseline test cap to a 1,000-step window (Table V and Fig. 4 /
 fig08_p2p3.pdf).
 
-Unified fitting-block input rescaling (Sec. III.B), 17 common validation
-starts on a 600-step validation window, 20 held-out test starts, 19-point
-half-decade penalty grid, and the validation-selected penalty of the same
-run used for the reported statistics.  Rollout calls pass (starts - 1) so
-that the first predicted frame matches the first reference frame (Eq. 13).
+Unified fitting-block input rescaling (Sec. III.B), common validation starts
+on a 1,000-step validation window (15 starts; the 600-step baseline window
+reached its length limit for several small penalties, so the validation
+window is extended to match the test window and every validation rollout
+crosses inside it), 20 held-out test starts, 19-point half-decade penalty
+grid, and the validation-selected penalty of the same run used for the
+reported statistics.  The last two test starts keep the 600-step baseline
+window (the truncated reference block offers no more samples) and cross
+inside it.  Rollout calls pass (starts - 1) so that the first predicted
+frame matches the first reference frame (Eq. 13).
 
-Run single-threaded:
+Run single-threaded (deterministic; the small-penalty region of the Gram
+matrix is ill-conditioned and multi-threaded BLAS shifts the validation
+argmax within the flat tail of the curve):
     OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
         python scripts/run_p2p3_cap1000.py
 """
@@ -29,7 +36,8 @@ import run_p3 as P
 D, K, Q0 = 3, 3, 100
 LAMS = [10.0 ** e for e in np.arange(-1, -10.01, -0.5)]
 N_TR = 10000
-N_VAL_ROLL = 600
+N_VAL_CAP = 1000   # validation window (extended from the 600-step baseline)
+N_TAIL = 600       # window of the last two test starts (baseline, no more samples)
 N_TEST_CAP = 1000
 N_ST = 20
 LAM_FIXED = {2: 10 ** -7.5, 3: 10 ** -9.5}
@@ -39,13 +47,13 @@ def main():
     W, Xtr, Xte = exp.load_repo(7)
     cc = exp.cc_of(W)
     tr, va = Xtr[:N_TR], Xtr[N_TR:]
-    vs = np.arange(200, len(va) - 400, 200)                 # 17 starts, 600-step window
+    vs = np.arange(200, len(va) - N_VAL_CAP + 1, 200)       # 15 starts, 1,000-step window
     # same 20 baseline test starts; the last two have <1,000 steps available
-    ts = np.linspace(5, len(Xte) - N_VAL_ROLL - 5, N_ST).astype(int)
+    ts = np.linspace(5, len(Xte) - N_TAIL - 5, N_ST).astype(int)
     n18 = int((ts + N_TEST_CAP <= len(Xte)).sum())
-    tv = np.stack([va[s:s + N_VAL_ROLL] for s in vs], axis=1)
+    tv = np.stack([va[s:s + N_VAL_CAP] for s in vs], axis=1)
     tt18 = np.stack([Xte[s:s + N_TEST_CAP] for s in ts[:n18]], axis=1)
-    tt_tail = np.stack([Xte[s:s + N_VAL_ROLL] for s in ts[n18:]], axis=1)
+    tt_tail = np.stack([Xte[s:s + N_TAIL] for s in ts[n18:]], axis=1)
     S = np.std(tr, axis=0)                                  # fitting-block normaliser
     Lg = core.make_lagged(tr, D, K)
     Vm = core.local_matrix(Lg, cc, D, K)
@@ -54,7 +62,7 @@ def main():
         # starts - 1 so out[0] = u_hat(starts), matching tt[0] = u(starts)
         pr18 = P.rollout(wo, ts[:n18] - 1, Xte, N_TEST_CAP, cc, idl_all)
         v18 = exp.vps_multi(pr18, tt18, 0.5, scale=S)
-        pr_tail = P.rollout(wo, ts[n18:] - 1, Xte, N_VAL_ROLL, cc, idl_all)
+        pr_tail = P.rollout(wo, ts[n18:] - 1, Xte, N_TAIL, cc, idl_all)
         v_tail = exp.vps_multi(pr_tail, tt_tail, 0.5, scale=S)
         return np.concatenate([v18, v_tail])
 
@@ -75,7 +83,7 @@ def main():
         curve, vcurve = [], []
         for lam in LAMS:
             wo = [b[lam] for b in bank]
-            pv = P.rollout(wo, vs - 1, va, N_VAL_ROLL, cc, idl_all)
+            pv = P.rollout(wo, vs - 1, va, N_VAL_CAP, cc, idl_all)
             vv = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=S)))
             if vv > bv:
                 bv, best = vv, lam
@@ -94,7 +102,7 @@ def main():
                         q1=float(np.percentile(v, 25)),
                         q3=float(np.percentile(v, 75)),
                         mean=float(np.mean(v)),
-                        n_at_600=int((v >= N_VAL_ROLL).sum()),
+                        n_at_600=int((v >= N_TAIL).sum()),
                         n_at_1000=int((v >= N_TEST_CAP).sum()),
                         vps_list=[float(x) for x in v])
 
