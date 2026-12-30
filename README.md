@@ -184,7 +184,7 @@ experiment only (Table V), several small penalties drive the 600-step
 validation rollouts to the end of their window, so penalty selection and the
 first eighteen of the twenty test starts use a 1,000-step window (15 common
 validation starts); the last two test starts keep the 600-step baseline
-window. Equation (17) defines $\mathrm{VPS}_H$ as the first step at which the
+window. Equation (17) defines VPS as the first step at which the
 normalised error exceeds $\delta=0.5$ inside the window $H$; in every
 experiment reported in the paper the crossing falls inside the window, so no
 rollout is truncated.
