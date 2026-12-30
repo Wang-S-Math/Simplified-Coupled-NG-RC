@@ -112,7 +112,7 @@ def evaluate(Xtr, Xte, spec):
         t2 = time.perf_counter()
         wo = core.solve_from_gram(G, B, best)
         t_solve = time.perf_counter() - t2
-        pt = exp.rollout_global_multi(bank[best], ts - 1, Xte, N_ROLL, D, K)
+        pt = exp.rollout_global_multi(wo, ts - 1, Xte, N_ROLL, D, K)
         # Eq. (19): per-node normalised RMSE, then average over nodes
         tgt = tr[Q0 + 1:, :]
         pred = F[Q0:-1] @ wo.T

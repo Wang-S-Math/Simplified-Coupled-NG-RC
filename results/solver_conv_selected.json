@@ -1,0 +1,50 @@
+{
+ "lam_max": 0.18474704339699163,
+ "settings": {
+  "lasso": {
+   "j": 30,
+   "lam_ratio": 1e-15,
+   "lam": 1.8474704339699166e-16,
+   "alpha": 0.0,
+   "fista_vs_cd_max_rel_obj_gap": 1.2032579887352102e-12,
+   "fista_vs_cd_max_abs_coeff_diff": 3.933260039887601e-05,
+   "fista_val_onestep": 6.894839941789774e-05,
+   "cd_val_onestep": 6.892435144189828e-05,
+   "fista_test_mean_vps": 257.4,
+   "cd_test_mean_vps": 257.45,
+   "fista_test_median_vps": 257.0,
+   "cd_test_median_vps": 257.0,
+   "secs": 265.4508435726166
+  },
+  "eln1": {
+   "j": 28,
+   "lam_ratio": 1e-14,
+   "lam": 1.8474704339699164e-15,
+   "alpha": 1.0,
+   "fista_vs_cd_max_rel_obj_gap": 1.3526279460695092e-12,
+   "fista_vs_cd_max_abs_coeff_diff": 4.1561165529393e-05,
+   "fista_val_onestep": 7.093708075248075e-05,
+   "cd_val_onestep": 7.091070493902684e-05,
+   "fista_test_mean_vps": 257.15,
+   "cd_test_mean_vps": 251.8,
+   "fista_test_median_vps": 257.0,
+   "cd_test_median_vps": 257.0,
+   "secs": 257.6391007900238
+  },
+  "eln10": {
+   "j": 30,
+   "lam_ratio": 1e-15,
+   "lam": 1.8474704339699166e-16,
+   "alpha": 10.0,
+   "fista_vs_cd_max_rel_obj_gap": 9.01751963837882e-13,
+   "fista_vs_cd_max_abs_coeff_diff": 3.318785078226458e-05,
+   "fista_val_onestep": 6.525795365521684e-05,
+   "cd_val_onestep": 6.523878851728719e-05,
+   "fista_test_mean_vps": 279.35,
+   "cd_test_mean_vps": 279.35,
+   "fista_test_median_vps": 294.0,
+   "cd_test_median_vps": 294.0,
+   "secs": 261.6658818721771
+  }
+ }
+}

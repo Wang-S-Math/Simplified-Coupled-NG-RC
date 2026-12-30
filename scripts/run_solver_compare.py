@@ -101,10 +101,13 @@ def lasso_fista(G, Zty, lam, n, pen, step, W0=None, max_it=20000, tol=1e-12,
     Y = W.copy()
     tk = 1.0
     thr = lam * step * pen[:, None]
-    l2 = lam * alpha * step
+    l2 = lam * alpha * step * pen[:, None]
     prev = None
     for it in range(max_it):
-        Wn = Y - step * ((G @ Y - Zty) / n + lam * alpha * Y)
+        # proximal gradient step for g(W) = (1/2n)||Y - ZW||^2 only; the
+        # quadratic penalty is applied once, in the proximal denominator, and
+        # the unpenalised (bias) column is exempt from both penalties.
+        Wn = Y - step * ((G @ Y - Zty) / n)
         Wn = np.sign(Wn) * np.maximum(np.abs(Wn) - thr, 0.0)
         Wn = Wn / (1.0 + l2)
         tn = (1.0 + np.sqrt(1.0 + 4.0 * tk * tk)) / 2.0
@@ -126,23 +129,27 @@ def lasso_obj(G, Zty, W, lam, n, pen, alpha=0.0):
     """Objective up to a y-only constant, summed over the m target columns."""
     return float(0.5 * ((W * (G @ W)).sum() - 2.0 * (Zty * W).sum()) / n
                  + lam * np.abs(W * pen[:, None]).sum()
-                 + 0.5 * lam * alpha * (W ** 2).sum())
+                 + 0.5 * lam * alpha * ((W * pen[:, None]) ** 2).sum())
 
 
-def coord_descent_exact(G, zty, lam, n, pen, max_it=40000, tol=1e-14):
-    """Reference cyclic coordinate descent, one target column (validates FISTA)."""
+def coord_descent_exact(G, zty, lam, n, pen, alpha=0.0, max_it=40000,
+                        tol=1e-14, b0=None):
+    """Reference cyclic coordinate descent, one target column (validates FISTA).
+
+    Minimises (1/2n)||y - Zb||^2 + lam*(||pen*b||_1 + (alpha/2)||pen*b||^2).
+    """
     p = len(zty)
-    dg = np.diag(G) / n
+    dg = np.diag(G) / n + lam * alpha * pen
     dg = np.where(dg < 1e-14, 1.0, dg)
-    b = np.zeros(p)
+    b = np.zeros(p) if b0 is None else b0.copy()
     c = zty - G @ b
     for _ in range(max_it):
         dmax = 0.0
         for j in range(p):
             bj = b[j]
             rho = (c[j] + G[j, j] * bj) / n
-            nb = (np.sign(rho) * max(abs(rho) - lam, 0.0) if pen[j]
-                  else rho) / dg[j]
+            nb = (np.sign(rho) * max(abs(rho) - lam * pen[j], 0.0)
+                  if pen[j] else rho) / dg[j]
             if nb != bj:
                 c += G[:, j] * (bj - nb)
                 b[j] = nb
@@ -306,7 +313,9 @@ def evaluate(Xtr, Xte, cc, N, mask="scng"):
         pen = np.ones(pi, bool)
         pen[-1] = False                      # constant never shrunk
         pens.append(pen)
-    lam_max = max(float(np.abs(zt).max() / n) for (_, zt, n) in Z)
+    # constant column (last row of Zty, all ones in Z) is not penalised, so
+    # lam_max is taken over the predictor columns only
+    lam_max = max(float(np.abs(zt[:-1]).max() / n) for (_, zt, n) in Z)
     grid_l = [lam_max * 10.0 ** e for e in LASSO_EXP]
     res["lam_max"] = lam_max
 
@@ -330,20 +339,26 @@ def evaluate(Xtr, Xte, cc, N, mask="scng"):
     res["ridge_std"]["t_fit"] = time.perf_counter() - t0
 
     # ---------------------------------------- FISTA convergence self-check
-    dev = []
-    for lam in (grid_l[0], grid_l[len(grid_l) // 2], grid_l[-1]):
-        W = lasso_fista(Z[0][0], Z[0][1], lam, Z[0][2], pens[0], steps[0])
-        for ci in range(Z[0][1].shape[1]):
-            b = coord_descent_exact(Z[0][0], Z[0][1][:, ci], lam, Z[0][2],
-                                    pens[0])
-            o1 = lasso_obj(Z[0][0], Z[0][1][:, ci:ci + 1], W[:, ci:ci + 1],
-                           lam, Z[0][2], pens[0])
-            o2 = lasso_obj(Z[0][0], Z[0][1][:, ci:ci + 1], b[:, None],
-                           lam, Z[0][2], pens[0])
-            dev.append(abs(o1 - o2) / max(abs(o2), 1e-30))
-    res["fista_check"] = float(max(dev))
-    print(f"  FISTA check: worst relative objective gap = {max(dev):.2e}",
-          flush=True)
+    # first node, first/middle/last grid points, LASSO and both elastic nets
+    dev = {}
+    for alpha in [0.0] + list(ELN_ALPHA):
+        dev[alpha] = []
+        for lam in (grid_l[0], grid_l[len(grid_l) // 2], grid_l[-1]):
+            W = lasso_fista(Z[0][0], Z[0][1], lam, Z[0][2], pens[0],
+                            steps[0], alpha=alpha)
+            for ci in range(Z[0][1].shape[1]):
+                b = coord_descent_exact(Z[0][0], Z[0][1][:, ci], lam,
+                                        Z[0][2], pens[0], alpha=alpha)
+                o1 = lasso_obj(Z[0][0], Z[0][1][:, ci:ci + 1], W[:, ci:ci + 1],
+                               lam, Z[0][2], pens[0], alpha)
+                o2 = lasso_obj(Z[0][0], Z[0][1][:, ci:ci + 1], b[:, None],
+                               lam, Z[0][2], pens[0], alpha)
+                dev[alpha].append(abs(o1 - o2) / max(abs(o2), 1e-30))
+    res["fista_check"] = float(max(max(v) for v in dev.values()))
+    res["fista_check_by_alpha"] = {f"{a:g}": float(max(v))
+                                   for a, v in dev.items()}
+    print("  FISTA check: worst relative objective gap = %.2e"
+          % res["fista_check"], flush=True)
 
     # ------------------------------------------------------------- LASSO
     t0 = time.perf_counter()

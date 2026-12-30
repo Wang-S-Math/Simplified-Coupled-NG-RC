@@ -26,7 +26,7 @@ published code it reproduces.
 │   ├── exp.py              batched rollouts, the feature-set ladder, data loading
 │   └── pipe.py             fit → select-λ-on-validation → report-test protocol
 ├── data/                   coupled-Lorenz networks: trajectory + adjacency matrix
-│   ├── llzc7.npz           (N = 7, 10, 20, 50)   arr_0 = W (N×N), arr_1 = traj (42000×3N)
+│   ├── llzc7.npz           (N = 7, 10, 20, 50)   arr_0 = W (N×N), arr_1 = traj (50000×3N for N=7,10,20; 42000×150 for N=50)
 │   ├── llzc10.npz          NOTE: llzc100.npz (N = 100, 101 MB) exceeds the 100 MB
 │   ├── llzc20.npz          Git limit; it is published as a Release asset:
 │   └── llzc50.npz          https://github.com/Wang-S-Math/Simplified-Coupled-NG-RC/releases/tag/dataset-n100
@@ -87,7 +87,7 @@ multi-threaded runs give statistically equivalent but not bit-identical horizons
 | key     | shape        | meaning                                                          |
 |---------|--------------|------------------------------------------------------------------|
 | `arr_0` | `(N, N)`     | adjacency `W`, `w_ij = 1` ⇔ node *j drives node i*; directed, binary |
-| `arr_1` | `(42000, 3N)`| trajectory, RK4 with `dt_int = 0.0025`, sampled at `dt = 0.01`   |
+| `arr_1` | `(50000, 3N)` for N=7,10,20; `(42000, 150)` for N=50 | trajectory, RK4 with `dt_int = 0.0025`, sampled at `dt = 0.01` |
 
 Model: `du_i/dt = f(u_i) + ε Σ_j w_ij Γ (u_j − u_i)`, Lorenz `f` with
 `(10, 28, 8/3)`, diffusive coupling on the `y` component, `ε = 0.30`.
@@ -223,6 +223,7 @@ post-processing of the `S` matrices that `run_infer.py`, `run_base_best.py`,
 ```bash
 OMP_NUM_THREADS=1 python scripts/run_solver_compare.py 7            # ridge vs LASSO vs OMP vs elastic-net on one library -> results/solver_compare_n7_*.json
 OMP_NUM_THREADS=1 python scripts/run_solver_compare.py 10           # same at N = 10
+python scripts/check_solver_conv.py                                 # selected-penalty FISTA vs exact coordinate descent (LASSO, elastic net) -> results/solver_conv_selected.json
 python scripts/run_solver_n10_consistency.py                        # E9c: resolve the ridge N=10 row of tab:solvers -> results/solver_n10_consistency.json
 python scripts/run_ks_stepfix.py                                     # audit of tab:ks: closed-loop rollout honouring the delay step -> results/ks_stepfix_full.json
 python scripts/run_trainlength.py                                    # E9d: horizon vs the NUMBER of training samples (N=7) -> results/trainlength_n7.json
@@ -232,8 +233,12 @@ python scripts/run_infer_quality_asym.py                             # tab:infer
 `run_solver_compare.py` answers "does a sparse readout buy a longer horizon?":
 ridge, LASSO (FISTA, checked against an exact cyclic-descent solve), OMP and
 elastic-net all fit the *same* library under the main protocol, so the only
-thing that varies is the solver.  The sparse rows do not beat ridge on the
-horizon, which is why the manuscript keeps ridge.  `run_solver_n10_consistency.py`
+thing that varies is the solver.  The elastic net minimises
+$\lambda(|W|_1+\tfrac{\alpha}{2}|W|_2^2)$ with the bias column exempt from both
+penalties, and $\lambda_{\mathrm{reg,max}}$ is taken over predictor columns only;
+`check_solver_conv.py` re-solves the validation-selected penalties by exact cyclic
+coordinate descent and stores the comparison in `results/solver_conv_selected.json`.
+The sparse rows do not beat ridge on the horizon, which is why the manuscript keeps ridge.  `run_solver_n10_consistency.py`
 re-derives the one row where two stored dumps disagreed by half a λ grid step
 (339.5 vs 342.5 at `N = 10`), and `run_ks_stepfix.py` re-runs the `tab:ks`
 delay-basis sweep with the closed-loop rollout honouring the integer delay step.
