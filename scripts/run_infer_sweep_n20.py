@@ -97,16 +97,16 @@ if __name__ == "__main__":
     res = {}
     if os.path.exists(OUTPATH):
         res = json.load(open(OUTPATH))
-    if "truth" not in res:
-        t0 = time.perf_counter()
-        r = Z.evaluate_dec8(W, Xtr, Xte, N)
-        res["truth"] = dict(edges=int((W > 0.01).sum()), val=round(r["val"], 3),
-                            vps=round(r["vps"], 3), q1=round(r["q1"], 3),
-                            q3=round(r["q3"], 3), lam=float(r["lam"]),
-                            nfeat=round(r["nfeat"], 2),
-                            t=round(time.perf_counter() - t0, 2))
-        json.dump(res, open(OUTPATH, "w"), indent=1)
-        print("truth N=20", res["truth"], flush=True)
+    # r472: always refresh the truth row (the old guard kept a pre-alignment value)
+    t0 = time.perf_counter()
+    r = Z.evaluate_dec8(W, Xtr, Xte, N)
+    res["truth"] = dict(edges=int((W > 0.01).sum()), val=round(r["val"], 3),
+                        vps=round(r["vps"], 3), q1=round(r["q1"], 3),
+                        q3=round(r["q3"], 3), lam=float(r["lam"]),
+                        nfeat=round(r["nfeat"], 2),
+                        t=round(time.perf_counter() - t0, 2))
+    json.dump(res, open(OUTPATH, "w"), indent=1)
+    print("truth N=20", res["truth"], flush=True)
     sc = load_scores()
     res["grid"] = GRID
     for m in want:
@@ -122,4 +122,44 @@ if __name__ == "__main__":
         res[m] = rows
         json.dump(res, open(OUTPATH, "w"), indent=1)
         print("wrote", OUTPATH, m, flush=True)
+    # r472: exact first-coverage rank (not necessarily on the K grid of 10s)
+    if "kcov" in want or "all" in want:
+        for m in ("criterion", "te", "sindy"):
+            if m not in sc:
+                continue
+            S, _ = sc[m]
+            pairs = [(i, j) for i in range(N) for j in range(N) if i != j]
+            vals = np.array([S[i, j] for i, j in pairs])
+            order = np.argsort(-vals, kind="stable")
+            ranks = {tuple(pairs[t]): r + 1 for r, t in enumerate(order)}
+            k_cov = max(ranks[(i, j)] for (i, j) in pairs if W[i, j] > 0.01)
+            if k_cov in GRID:
+                row = next(r for r in res[m] if r["K"] == k_cov)
+            else:
+                Wk = np.zeros((N, N))
+                for t in order[:k_cov]:
+                    i, j = pairs[t]
+                    Wk[i, j] = 1.0
+                t0 = time.perf_counter()
+                r = Z.evaluate_dec8(Wk, Xtr, Xte, N)
+                dt = time.perf_counter() - t0
+                n_true = int((W > 0.01).sum())
+                tp = int(sum(1 for (i, j) in pairs
+                             if Wk[i, j] > 0 and W[i, j] > 0.01))
+                fp = k_cov - tp
+                fn = n_true - tp
+                f1 = 2 * tp / (2 * tp + fp + fn) if (2 * tp + fp + fn) else 0.0
+                row = dict(K=k_cov, thr=float(vals[order[k_cov - 1]]), tp=tp,
+                           fp=fp, fn=fn, f1=round(f1, 4), lam=float(r["lam"]),
+                           val=round(float(r["val"]), 3),
+                           vps=round(float(r["vps"]), 3),
+                           q1=round(float(r["q1"]), 3),
+                           q3=round(float(r["q3"]), 3),
+                           nfeat=round(float(r["nfeat"]), 2),
+                           zero_indegree=int(r["zero_indegree"]),
+                           t=round(dt, 2))
+            res.setdefault("kcov_exact", {})[m] = row
+            json.dump(res, open(OUTPATH, "w"), indent=1)
+            print(f"kcov_exact {m}: K={k_cov} val={row['val']} vps={row['vps']} "
+                  f"[{row['q1']},{row['q3']}] ({row.get('t')}s)", flush=True)
     print("ALL DONE", flush=True)

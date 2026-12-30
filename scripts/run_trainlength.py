@@ -38,16 +38,24 @@ NS = (2000, 5000, 10000)
 OUT = os.path.join(_ROOT, "results")
 
 W, Xtr, Xte = exp.load_repo(N)
+# r472: each truncated fitting block determines its own rescaling scalar
+# C = ceil(max(fitting block) + 1); validation and test use the same C.
+_raw = np.load(os.path.join(exp.REPO, "data", f"llzc{N}.npz"))["arr_1"][::2]
+C0 = float(np.ceil(np.max(_raw[1000:11000]) + 1.0))
 cc = exp.cc_of(W)
 va = Xtr[10000:]                       # validation slice as in the main protocol
-vs = np.arange(200, len(va) - N_ROLL, 200)
+vs = np.arange(200, len(va) - N_ROLL + 1, 200)
 ts = np.linspace(5, len(Xte) - N_ROLL - 5, N_ST).astype(int)
 tv = np.stack([va[s:s + N_ROLL] for s in vs], axis=1)
 tt = np.stack([Xte[s:s + N_ROLL] for s in ts], axis=1)
 
 res = {}
 for n_train in NS:
-    tr = Xtr[:n_train]
+    Cl = float(np.ceil(np.max(Xtr[:n_train] * C0) + 1.0))
+    f = C0 / Cl
+    tr, va_c, Xte_c = Xtr[:n_train] * f, va * f, Xte * f
+    tv_c, tt_c = tv * f, tt * f
+    print(f"n_train={n_train:6d}: C={Cl:g} (C0={C0:g})", flush=True)
     ds = exp.build_node_design(tr, cc, MASK, D, K)
     Ys = [tr[Q0 + 1:, i * D:(i + 1) * D] for i in range(N)]
     iil = [ds[i][1] for i in range(N)]
@@ -67,14 +75,15 @@ for n_train in NS:
         banks.append(bk)
     t_fit = time.perf_counter() - t0
 
-    curve = [float(np.mean(exp.vps_multi(rollout(b, vs, va), tv, 0.5, scale=np.std(tr, axis=0))))
+    curve = [float(np.mean(exp.vps_multi(rollout(b, vs, va_c), tv_c, 0.5, scale=np.std(tr, axis=0))))
              for b in banks]
     k = int(np.argmax(curve))
-    vps = exp.vps_multi(rollout(banks[k], ts, Xte), tt, 0.5, scale=np.std(tr, axis=0))
+    vps = exp.vps_multi(rollout(banks[k], ts, Xte_c), tt_c, 0.5, scale=np.std(tr, axis=0))
     res[str(n_train)] = dict(lam=LAMS[k], val=curve[k],
                              vps=float(np.median(vps)),
                              q1=float(np.percentile(vps, 25)),
                              q3=float(np.percentile(vps, 75)),
+                             C=float(Cl),
                              t_fit=float(t_fit))
     print(f"n_train={n_train:6d}: lam={LAMS[k]:.1e} VPS={res[str(n_train)]['vps']:6.1f} "
           f"[{res[str(n_train)]['q1']:.0f},{res[str(n_train)]['q3']:.0f}]"

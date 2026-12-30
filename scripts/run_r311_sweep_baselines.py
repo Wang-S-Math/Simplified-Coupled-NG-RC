@@ -50,6 +50,21 @@ import run_zj_table_r274 as Z
 OUT = os.path.join(_ROOT, "results")
 GRID20 = list(range(10, 381, 10))
 
+# r472: cache key must cover the evaluation protocol, not only the score
+# matrix.  Any change to the alignment, normalisation, starts, rollout
+# window or penalty grid invalidates cached rows.
+EVAL_PROTO = dict(
+    estimator="run_zj_table_r274.evaluate_dec8",
+    alignment="rollout starts-1 (r468)",
+    norm="fitting-block component std S",
+    n_tr=int(Z.N_TR), n_roll=int(Z.N_ROLL), n_st=int(Z.N_ST),
+    val_starts="arange(200, len(va)-400, 200)",
+    test_starts="linspace(5, len(te)-N_ROLL-5, 20)",
+    lams=[float(x) for x in Z.LAMS],
+)
+PROTO_SIG = hashlib.sha256(
+    json.dumps(EVAL_PROTO, sort_keys=True).encode()).hexdigest()[:16]
+
 
 def outpath_of(N):
     return os.path.join(OUT, f"r311_sweep_baselines_N{N}.json")
@@ -125,6 +140,13 @@ def run(N, methods, workers):
             print(f"  N={N} {m}: score matrix changed "
                   f"({d.get('score_sig')} -> {sig}); discarding cached rows", flush=True)
             rows = []
+            allres.setdefault(str(N), {}).pop(m, None)   # r472: drop old kcov_eval too
+            d = {}
+        elif rows and d.get("proto_sig") not in (None, PROTO_SIG):
+            print(f"  N={N} {m}: evaluation protocol changed "
+                  f"({d.get('proto_sig')} -> {PROTO_SIG}); discarding cached rows", flush=True)
+            rows = []
+            allres.setdefault(str(N), {}).pop(m, None)
             d = {}
         done = {r["K"] for r in rows}
         todo = [K for K in grid if K not in done]
@@ -135,6 +157,7 @@ def run(N, methods, workers):
             rows.sort(key=lambda r: r["K"])
             allres.setdefault(str(N), {})[m] = dict(
                 rows=rows, k_cov=k_cov, score_sig=sig,
+                proto_sig=PROTO_SIG,
                 kcov_eval=allres.get(str(N), {}).get(m, {}).get("kcov_eval"),
                 grid=grid, n_true=n_true)
             json.dump(allres, open(OUTPATH, "w"), indent=1)

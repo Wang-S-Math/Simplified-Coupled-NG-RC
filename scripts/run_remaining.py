@@ -115,6 +115,10 @@ def e2(starts=(1000, 3000, 5000, 7000, 9000), masks=("scng", "full")):
     """Different training windows of the same trajectory = different
     training realisations; the test segment is shared."""
     W, Xtr, Xte = exp.load_repo(7)
+    # r472: each actual fitting window determines its own rescaling scalar
+    # C = ceil(max(fitting block) + 1); validation and test use the same C.
+    _raw = np.load(os.path.join(exp.REPO, "data", "llzc7.npz"))["arr_1"][::2]
+    C0 = float(np.ceil(np.max(_raw[1000:11000]) + 1.0))
     cc = exp.cc_of(W)
     rows = []
     for s0 in starts:
@@ -123,9 +127,13 @@ def e2(starts=(1000, 3000, 5000, 7000, 9000), masks=("scng", "full")):
             n = min(12000, len(Xtr) - (s0 - 1000))
             seg = Xtr[s0 - 1000:s0 - 1000 + n]
         tr, va = seg[:len(seg) - 3000], seg[len(seg) - 3000:]
+        Cl = float(np.ceil(np.max(tr * C0) + 1.0))
+        f = C0 / Cl
+        tr, va, te = tr * f, va * f, Xte * f
+        print(f"window@{s0:5d} C={Cl:g} (C0={C0:g})", flush=True)
         for m in masks:
-            r = pipe_eval(tr, va, Xte, cc, m, n_roll=600)
-            r.update(offset=int(s0), mask=m, n_train=len(tr))
+            r = pipe_eval(tr, va, te, cc, m, n_roll=600)
+            r.update(offset=int(s0), mask=m, n_train=len(tr), C=Cl)
             rows.append(r)
             print(f"window@{s0:5d} {m:5s}  F={r['nfeat']:5.0f}  "
                   f"VPS={r['vps']:6.1f} [{r['q1']:.0f},{r['q3']:.0f}]  "
