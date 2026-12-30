@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Redraw the eight VPS / timing figures at single-column size.
+"""Redraw the eight VPS / timing figures at single-column size, without
+per-panel legends, plus the two shared legends for Fig. 5 and Fig. 6.
 
-The wide versions in figures/ are left untouched; the narrow PDFs go to
-figures/narrow and are then copied into the LaTeX build tree.
+The manuscript inserts these single-column panels side by side and the shared
+legend below them; the wide full-text-width variants remain available from
+draw_data_figs.py (narrow=False, legend=True).
 """
 
 # --- repository layout -------------------------------------------------------
@@ -14,6 +16,7 @@ _ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 for _p in (_ROOT, _os.path.dirname(_os.path.abspath(__file__))):
     if _p not in _sys.path:
         _sys.path.insert(0, _p)
+
 import os
 import sys
 
@@ -22,12 +25,15 @@ sys.path.insert(0, HERE)
 
 import draw_data_figs as d
 
-OUTDIR = os.path.join(_ROOT, "figures", "narrow")
+OUTDIR = os.path.join(_ROOT, "figures")
 os.makedirs(OUTDIR, exist_ok=True)
 d.FIG = OUTDIR
 
 for N in (7, 10, 20, 50):
-    d.fig_vps(N, narrow=True)
-    d.fig_time(N, narrow=True)
+    d.fig_vps(N, narrow=True, legend=False)
+    d.fig_time(N, narrow=True, legend=False)
+
+d.legend_vps()
+d.legend_time()
 
 print("done ->", OUTDIR)

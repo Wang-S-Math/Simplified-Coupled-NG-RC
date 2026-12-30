@@ -3,11 +3,13 @@
 
 Two confounds have to be excluded before a family AUC can be quoted:
 
-  (1) Sec. IV.F point (iii) already shows the criterion is sharply
-      lambda-sensitive on the Lorenz baseline (AUC 1.00 at 1e-4, 0.41 at 1e-6,
-      0.33 at 1e-3).  A single-lambda AUC on a different system could therefore
-      be a property of the penalty, so every case is scored over the same
-      penalty range;
+  (1) The criterion is lambda-sensitive on the Lorenz baseline.  On THIS scan
+      the baseline_repo record reads AUC 1.00 at 1e-4 and 1e-3 and 1e-6, 0.62 at
+      1e-5 and 0.33 at 1e-2 -- non-monotone, not a one-sided falloff (an earlier
+      manuscript note quoting "0.41 at 1e-6, 0.33 at 1e-3" could not be traced to
+      any deposited run and was removed; see the r107 ledger).  A single-lambda
+      AUC on a different system could therefore be a property of the penalty, so
+      every case is scored over the same penalty range;
   (2) each record is normalised by ceil(max + 1), so two nearly identical runs
       whose maxima straddle an integer carry a different feature scale, and at
       a fixed lambda a different scale is a different effective penalty.  The
@@ -25,6 +27,7 @@ _ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 for _p in (_ROOT, _os.path.dirname(_os.path.abspath(__file__))):
     if _p not in _sys.path:
         _sys.path.insert(0, _p)
+
 import json
 import os
 import sys

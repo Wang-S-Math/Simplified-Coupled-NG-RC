@@ -218,7 +218,7 @@ pairs) so the CI reflects which oscillators were drawn — it is pure
 post-processing of the `S` matrices that `run_infer.py`, `run_base_best.py`,
 `run_te_fullstate.py` and `run_sindy_infer.py` store.
 
-### 3b. Supplementary checks (tab:solvers, tab:ks, training length)
+### 3b. Supplementary checks (tab:solvers, tab:ks, tab:infer-quality)
 
 ```bash
 OMP_NUM_THREADS=1 python scripts/run_solver_compare.py 7            # ridge vs LASSO vs OMP vs elastic-net on one library -> results/solver_compare_n7_*.json
@@ -226,6 +226,7 @@ OMP_NUM_THREADS=1 python scripts/run_solver_compare.py 10           # same at N 
 python scripts/run_solver_n10_consistency.py                        # E9c: resolve the ridge N=10 row of tab:solvers -> results/solver_n10_consistency.json
 python scripts/run_ks_stepfix.py                                     # audit of tab:ks: closed-loop rollout honouring the delay step -> results/ks_stepfix_full.json
 python scripts/run_trainlength.py                                    # E9d: horizon vs the NUMBER of training samples (N=7) -> results/trainlength_n7.json
+python scripts/run_infer_quality_asym.py                             # tab:infer-quality: short fitting blocks and observation noise at N = 7 -> results/infer_quality_asym.json
 ```
 
 `run_solver_compare.py` answers "does a sparse readout buy a longer horizon?":
@@ -239,6 +240,13 @@ delay-basis sweep with the closed-loop rollout honouring the integer delay step.
 `run_trainlength.py` fixes the network and protocol of `tab:ablation` and only
 shortens the *fit block* (`2{,}000 / 5{,}000 / 10{,}000` samples) — the horizon
 barely moves, so the method is not data-starved at the record lengths used here.
+`run_infer_quality_asym.py` produces the rows of `tab:infer-quality`: the
+baseline (`full`), fitting blocks cut to 5 000 and 2 000 samples (each with
+its own fitting-block rescaling scalar $C=\lceil\max_{\mathrm{fit}}+1\rceil$),
+and i.i.d. observation noise of 1/5/10% added to the whole record before
+splitting.  Besides SCNG-RC and ACNG-RC it evaluates the three canonical
+ZCNG-RC / JCNG-RC draws of `run_ablation_unified.py`, so the short-data and
+noise columns are matched to Table IV.
 
 ### 4. Generality checks (§IV.D–E)
 
@@ -379,7 +387,8 @@ python scripts/run_zw_scores.py          # raw / row-centred Eq.(15) matrices ->
 python scripts/run_zw_improved.py        # centred score on the validation block
 python scripts/run_sweep_zw.py ; python scripts/run_sweep_zw_improved.py
 python scripts/run_infer_sweep_vps.py    # exhaustive top-K sweeps, N = 7/10 -> results/infer_sweep_vps.json
-python scripts/run_infer_sweep_n20.py ; python scripts/run_infer_n20_scores.py   # N = 20 grid and exact K_cov
+python scripts/run_infer_sweep_n20.py [criterion,te,sindy,kcov]   # N = 20 grid (results/infer_sweep_n20.json); kcov adds the exact first-coverage graphs
+python scripts/run_infer_n20_scores.py                            # TE / SINDy score matrices at N = 20 -> results/n20_scores.json
 python scripts/run_zw2025_repro.py ; python scripts/run_zw_aux.py ; python scripts/run_zj_table_r274.py
 python scripts/run_r308_merge_ci.py ; python scripts/run_r308_ci20.py            # node-bootstrap CIs -> results/r308_*.json
 python scripts/run_r311_base20.py ; python scripts/run_r311_base20_timing.py    # N = 20 PCMCI / LASSO screening and clean timing
@@ -430,9 +439,16 @@ python scripts/make_n100.py        # writes data/llzc100.npz (101 MB), prints se
 ```
 
 `figures/` already contains the rendered PDFs.  `draw_data_figs.py`,
-`make_new_figs.py`, `make_fig19_full.py`, `make_infer_fig_oos.py` and
-`make_figs_zw.py` rebuild them from `results/`.  The three schematic figures
-(fig01–03) come from `draw_schematics.py` and need no data.
+`make_new_figs.py`, `make_fig19_full.py`, `make_infer_fig_oos.py`,
+`make_figs_zw.py` and `make_fig_lyap_overlay.py` rebuild them from
+`results/`.  The three schematic figures (fig01–03) come from
+`draw_schematics.py` and need no data.  The eight VPS / timing panels
+(fig06/07/09/10/11/12/13/14) are the single-column versions used by the
+manuscript, without per-panel legends; `redraw_narrow.py` renders them
+(`draw_data_figs.py` with `narrow=True, legend=False`) together with the two
+shared legends `fig_shared_legend_vps.pdf` and `fig_shared_legend_time.pdf`.
+Calling `draw_data_figs.py` without arguments instead renders the wide
+full-text-width variants with the legend inside each panel.
 
 ---
 
@@ -443,12 +459,12 @@ python scripts/make_n100.py        # writes data/llzc100.npz (101 MB), prints se
 | fig01–03 | `draw_schematics.py` | — |
 | fig04 errheat, fig05 true-pred, fig15/16 infer | `draw_data_figs.py` | `results/redraw_vps_N.json`, `results/infer.json` |
 | fig08 p2/p3 (Fig. 4) | `run_p2p3_cap1000.py` + `draw_data_figs.py` (`fig_p2p3`) | `results/p2p3_curves.json` (median over 20 test starts, unified fitting-block rescaling, 600-step baseline), `results/p2p3_cap1000.json` (validation-selected penalties `3.16e-8` / `1.0e-10` and per-start `vps_list`) |
-| fig06/09/11/13 VPS(N), fig07/10/12/14 time(N) | `draw_data_figs.py` (via `redraw_all.py`, `run_n50_full.py`, `retrain_scope_vps.py`; the four VPS panels via `redraw_protocol.py`) | same; the VPS panels use `results/redraw_vps_N_protocol.json` |
+| fig06/09/11/13 VPS(N), fig07/10/12/14 time(N), shared legends | `redraw_narrow.py` (calls `draw_data_figs.py` with `narrow=True, legend=False`, then `legend_vps()` / `legend_time()`; the four VPS panels via `redraw_protocol.py`, `run_n50_full.py`, `retrain_scope_vps.py`) | `results/redraw_vps_N_protocol.json`, `results/timing_N.json`; wide variants via `draw_data_figs.py` |
 | fig15 `*_oos` (kept extra) | `make_infer_fig_oos.py` | `results/infer*.json` |
 | fig16 `*_oos` (Fig. 9: ROC / row-mean / $K^*$ panels), fig21 K-sweep | `make_figs_zw.py` | `results/zw_scores.json`, `results/infer_sweep_zw{,_improved}.json`, `results/infer_sweep_vps.json` |
 | fig17 (validity boundary) | `make_fig_validity_cap3000.py` | `results/epssweep_cap3000.json` |
 | fig18/19 (Rössler, topology) | `make_new_figs.py`, `make_fig19_full.py` | `results/*.json` |
-| fig20 overlay (learned-map Lyapunov spectrum) | `make_fig_lyap_overlay.py` | `results/lyap_model.json`, `results/ks.json` |
+| fig20 overlay (two panels: true spectra, learned-vs-true at ε=0.3) | `make_fig_lyap_overlay.py` | `results/lyap_model.json`, `results/ks.json` |
 
 ---
 

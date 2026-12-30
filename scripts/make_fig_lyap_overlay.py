@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """Candidate overlay figure: learned closed-loop spectrum vs true spectrum.
 
-Renders fig20 as three panels: (a) true spectra at three couplings (unchanged),
-(b) leading exponents vs coupling (unchanged), (c) NEW learned-vs-true overlay
-at eps=0.3 with a broken ordinate (leading group / -14 tail group).
+Renders fig20 as two panels: (a) true spectra at three couplings,
+(b) NEW learned-vs-true overlay at eps=0.3 with a broken ordinate
+(leading group / -14 tail group).  The former middle panel (leading
+exponents vs coupling) was removed at the author's request.
 """
 
 # --- repository layout -------------------------------------------------------
@@ -49,7 +50,7 @@ med, lo, hi = np.median(M, 0), M.min(0), M.max(0)
 idx = np.arange(1, 22)
 
 fig = plt.figure(figsize=(6.9, 2.25))
-gs = fig.add_gridspec(1, 3, width_ratios=[1.25, 1.0, 1.25], wspace=0.30)
+gs = fig.add_gridspec(1, 2, width_ratios=[1.25, 1.25], wspace=0.30)
 
 # (a) true spectra, three couplings - unchanged
 ax = fig.add_subplot(gs[0, 0])
@@ -69,23 +70,8 @@ ax.tick_params(axis="x", which="minor", length=1.5)
 ax.legend(loc="lower left", fontsize=6.2, handletextpad=0.5)
 ax.set_title("(a) true system, $N=7$", pad=3, fontsize=7)
 
-# (b) leading exponents vs coupling - unchanged
-ax = fig.add_subplot(gs[0, 1])
-eps = [q["eps"] for q in ks]
-ax.plot(eps, [q["lmax"] for q in ks], color=ORANGE, marker="^", ms=3.6, lw=1.0,
-        label=r"$\lambda_{\max}$")
-ax.plot(eps, [q["l2"] for q in ks], color="#56B4E9", marker="s", ms=3.2, lw=1.0,
-        ls="--", label=r"$\lambda_2$")
-ax.axhline(0.906, color="#999999", lw=0.6, ls=(0, (4, 3)), label="isolated Lorenz")
-ax.set_xscale("symlog", linthresh=0.1)
-ax.set_xlabel(r"coupling $\varepsilon$")
-ax.set_ylabel("exponent")
-ax.set_ylim(0, 1.12)
-ax.legend(loc="lower left", fontsize=6.2, handletextpad=0.5)
-ax.set_title("(b) leading exponents", pad=3, fontsize=7)
-
-# (c) learned loop vs true at eps=0.3, broken ordinate
-gsr = gs[0, 2].subgridspec(2, 1, height_ratios=[2.6, 1.0], hspace=0.06)
+# (b) learned loop vs true at eps=0.3, broken ordinate
+gsr = gs[0, 1].subgridspec(2, 1, height_ratios=[2.6, 1.0], hspace=0.06)
 ct = fig.add_subplot(gsr[0])
 cb = fig.add_subplot(gsr[1])
 for a in (ct, cb):
@@ -117,7 +103,7 @@ ct.legend(handles=[Line2D([], [], color=ORANGE, ls="-", marker="^", ms=2.6,
                    Line2D([], [], color=BLUE, ls="-", marker="o", mfc="none",
                           ms=2.8, label="learned loop")],
           loc="lower left", fontsize=6.2, handletextpad=0.5)
-ct.set_title("(c) learned vs true, $\\varepsilon=0.3$", pad=3, fontsize=7)
+ct.set_title("(b) learned vs true, $\\varepsilon=0.3$", pad=3, fontsize=7)
 
 for ext in ("pdf", "png"):
     fig.savefig(os.path.join(FIG, "fig20_lyap_overlay." + ext),

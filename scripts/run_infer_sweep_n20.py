@@ -6,8 +6,9 @@ by score; every graph evaluated with the Dec-8 estimator
 (run_zj_table_r274.evaluate_dec8: fit 10 000 / val 4 000, lambda 1e-1..1e-10
 by validation rollout with fitting-block S, 20 test starts, 600-step cap).
 
-Usage:  python run_infer_sweep_n20.py [criterion,te,sindy]
-Writes out/infer_sweep_n20.json (merges into an existing file).
+Usage:  python run_infer_sweep_n20.py [criterion,te,sindy,kcov,all]
+  kcov evaluates the exact first-coverage graphs (K_cov) off the grid
+Writes results/infer_sweep_n20.json (merges into an existing file).
 """
 from __future__ import annotations
 

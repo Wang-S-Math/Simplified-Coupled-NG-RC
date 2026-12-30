@@ -95,7 +95,7 @@ LABEL = {
     "ACNG-RC": "ACNG-RC (all neighbours)",
     "ZCNG-RC": "ZCNG-RC ($+2$ edges)",
     "JCNG-RC": "JCNG-RC ($-2$ edges)",
-    "RCNG-RC": "RCNG-RC (rewired)",
+    "RCNG-RC": "RCNG-RC (random)",
     "CNG-RC":  "CNG-RC (full local)",
 }
 
@@ -123,7 +123,7 @@ def save(fig, name):
 
 
 # ------------------------------------------------------------------ 1. VPS(lambda)
-def fig_vps(N, narrow=False):
+def fig_vps(N, narrow=False, legend=True):
     r"""VPS against the ridge parameter.
 
     narrow=True draws the figure for a single column (3.4 in) instead of the
@@ -162,11 +162,12 @@ def fig_vps(N, narrow=False):
             transform=ax.get_xaxis_transform(), rotation=90,
             fontsize=5.0 if narrow else 5.6,
             color="#777777", ha="right", va="top")
-    ax.legend(ncol=2 if narrow else 3, loc="upper center",
-              bbox_to_anchor=(0.5, -0.26 if narrow else -0.20),
-              fontsize=5.6 if narrow else 6.5,
-              columnspacing=0.7 if narrow else 0.9,
-              handletextpad=0.35, borderaxespad=0.)
+    if legend:
+        ax.legend(ncol=2 if narrow else 3, loc="upper center",
+                  bbox_to_anchor=(0.5, -0.26 if narrow else -0.20),
+                  fontsize=5.6 if narrow else 6.5,
+                  columnspacing=0.7 if narrow else 0.9,
+                  handletextpad=0.35, borderaxespad=0.)
     ax.set_title(f"{N}-oscillator network", pad=3 if narrow else 4)
     save(fig, "fig%02d_vps_N%d" % (NUM_VPS[N], N))
     return rec
@@ -181,7 +182,7 @@ def _stacked(ax, x, tb, tg, ts, w=0.62):
            label=r"readout solve (one $\lambda$)", zorder=3)
 
 
-def fig_time(N, narrow=False):
+def fig_time(N, narrow=False, legend=True):
     """One training pass, split into the three stages, on a linear scale.
 
     A logarithmic axis flattens exactly the contrast the figure is meant to
@@ -246,12 +247,13 @@ def fig_time(N, narrow=False):
         ax.set_ylabel("training time per pass (s)" if not narrow else "time (s)")
         ax.grid(axis="y", color="#E6E6E6", lw=0.45, zorder=0)
         ax.set_axisbelow(True)
-        ax.legend(ncol=2 if narrow else 3, loc="lower center",
-                  bbox_to_anchor=(0.5, 1.015), fontsize=5.2 if narrow else 6.5,
-                  columnspacing=1.0 if narrow else 1.4,
-                  handletextpad=0.45, handlelength=1.0)
+        if legend:
+            ax.legend(ncol=2 if narrow else 3, loc="lower center",
+                      bbox_to_anchor=(0.5, 1.015), fontsize=5.2 if narrow else 6.5,
+                      columnspacing=1.0 if narrow else 1.4,
+                      handletextpad=0.45, handlelength=1.0)
         fig.subplots_adjust(bottom=0.38 if narrow else 0.215,
-                            top=0.80 if narrow else 0.865)
+                            top=(0.80 if narrow else 0.865) if legend else 0.985)
         save(fig, "fig%02d_time_N%d" % (NUM_TIME[N], N))
         return
 
@@ -262,7 +264,9 @@ def fig_time(N, narrow=False):
     fig = plt.figure(figsize=(3.4, 3.05) if narrow else (6.9, 3.15))
     gs = fig.add_gridspec(2, 1, height_ratios=[1.0, 2.3], hspace=0.045,
                           left=0.155 if narrow else 0.095,
-                          right=0.985, top=0.895, bottom=0.245 if narrow else 0.135)
+                          right=0.985,
+                          top=0.895 if legend else 0.985,
+                          bottom=0.245 if narrow else 0.135)
     axT = fig.add_subplot(gs[0])
     axB = fig.add_subplot(gs[1], sharex=axT)
     hib = tot > hi_lo
@@ -321,13 +325,14 @@ def fig_time(N, narrow=False):
              "time (s)" if narrow else "training time per pass (s)",
              rotation=90, va="center", ha="center",
              fontsize=7.0 if narrow else 8.5)
-    h, l = axT.get_legend_handles_labels()
-    h.append(Patch(facecolor="#EDEDED", edgecolor="#7A7A7A", hatch="////", lw=0.45))
-    l.append("total above the break")
-    axT.legend(h, l, ncol=2 if narrow else 4, loc="lower center",
-               bbox_to_anchor=(0.5, 1.02), fontsize=5.2 if narrow else 6.5,
-               columnspacing=1.0 if narrow else 1.1,
-               handletextpad=0.45, handlelength=1.0)
+    if legend:
+        h, l = axT.get_legend_handles_labels()
+        h.append(Patch(facecolor="#EDEDED", edgecolor="#7A7A7A", hatch="////", lw=0.45))
+        l.append("total above the break")
+        axT.legend(h, l, ncol=2 if narrow else 4, loc="lower center",
+                   bbox_to_anchor=(0.5, 1.02), fontsize=5.2 if narrow else 6.5,
+                   columnspacing=1.0 if narrow else 1.1,
+                   handletextpad=0.45, handlelength=1.0)
     save(fig, "fig%02d_time_N%d" % (NUM_TIME[N], N))
 
 
@@ -586,6 +591,48 @@ def fig_infer(N, rhos, ks, name):
                handlelength=1.4, handleheight=1.2)
     fig.subplots_adjust(left=0.05, right=0.99, top=0.88, bottom=0.24, wspace=0.16)
     save(fig, name)
+
+
+# ------------------------------------------------- 0. shared legend (Fig 5/6)
+def legend_vps(path=None, fontsize=6.6):
+    """Standalone one-line legend for Fig. 5 (VPS), same styles as panels."""
+    handles = []
+    for m in ORDER8:
+        col, mk, ls = STYLE[m]
+        h = Line2D([0], [0], color=col, ls=ls, marker=mk, ms=3.4, lw=1.0,
+                   markerfacecolor="none" if mk in "Pv<>" else col,
+                   label=LABEL[m])
+        handles.append(h)
+    fig = plt.figure(figsize=(7.0, 0.36))
+    fig.legend(handles=handles, ncol=4, loc="center", frameon=False,
+               fontsize=fontsize, handlelength=1.8, handletextpad=0.45,
+               columnspacing=1.6, borderaxespad=0.0)
+    out = path or os.path.join(FIG, "fig_shared_legend_vps")
+    for ext in ("pdf", "png"):
+        fig.savefig(f"{out}.{ext}", bbox_inches="tight", pad_inches=0.012,
+                    facecolor="white")
+    plt.close(fig)
+    print("  ->", os.path.basename(out))
+
+
+def legend_time(path=None, fontsize=6.6):
+    """Standalone legend for Fig. 6 (timing), including the break entry."""
+    handles = [Patch(facecolor="#0072B2", lw=0, label="feature construction"),
+               Patch(facecolor="#56B4E9", lw=0, label="Gram accumulation"),
+               Patch(facecolor="#CC79A7", lw=0,
+                     label=r"readout solve (one $\lambda$)"),
+               Patch(facecolor="#EDEDED", edgecolor="#7A7A7A", hatch="////",
+                     lw=0.45, label="total above the break")]
+    fig = plt.figure(figsize=(7.0, 0.30))
+    fig.legend(handles=handles, ncol=4, loc="center", frameon=False,
+               fontsize=fontsize, handlelength=1.4, handletextpad=0.5,
+               columnspacing=2.0, borderaxespad=0.0)
+    out = path or os.path.join(FIG, "fig_shared_legend_time")
+    for ext in ("pdf", "png"):
+        fig.savefig(f"{out}.{ext}", bbox_inches="tight", pad_inches=0.012,
+                    facecolor="white")
+    plt.close(fig)
+    print("  ->", os.path.basename(out))
 
 
 # ------------------------------------------------------------------ main
