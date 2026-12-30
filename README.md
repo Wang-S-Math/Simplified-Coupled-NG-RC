@@ -173,9 +173,19 @@ python scripts/draw_data_figs.py                         # renders fig04/05/06-1
 python scripts/run_ablation_unified.py                   # unified ablation matrix, N = 7
 python scripts/run_ablation_curves.py                     # one-step-error curves at fixed horizons (two degrading regimes)
 python scripts/run_ps2.py ; python scripts/run_ps3.py     # library-degree ladder (p = 2 vs p = 3)
+python scripts/run_p2p3_cap1000.py                        # Table V / Fig. 4 p=2 vs p=3 at the 1,000-step test cap -> results/p2p3_cap1000.json, results/p2p3_curves.json
 python scripts/run_families.py ; python scripts/run_families_ng.py   # Table X coupling rows (auxiliary nbr_sq/tanh controls included)
 python scripts/run_fam_cubic.py ; python scripts/run_fam_cubic_p3extra.py   # cubic family, p = 3 rows
 ```
+
+The baseline protocol uses a 600-step validation window (17 common starts) and
+a 1,000-step test rollout cap (Table I, first row). Equation (17) defines
+VPS as the first step at which the normalised error exceeds $\delta=0.5$, with
+no rollout-cap term; every reported test rollout crosses $\delta$ within its
+window. `run_p2p3_cap1000.py` reproduces Table V (374.0 [316.5, 409.3] for
+$p=2$ and 505.5 [455.0, 546.25] for $p=3$) and `figures/fig08_p2p3.pdf` under
+the unified fitting-block rescaling and the fixed validation-selected penalties
+$3.16\times10^{-8}$ and $3.16\times10^{-10}$.
 
 ### 3. Structure inference and its robustness (§IV.F)
 
@@ -463,7 +473,8 @@ python scripts/make_n100.py        # writes data/llzc100.npz (101 MB), prints se
 * The permissive-library paragraph of §IV.F was condensed into the two-sentence
   lead-in of Table XVI (now in §IV.F.2); the table data come from the same
   drivers, and no reported number was changed.
-* The rollout cap was raised for the experiments listed in §4b so that no test
+* The baseline test rollout cap is 1,000 steps (Table I, first row) and the
+  rollout cap was raised for the experiments listed in §4b so that no test
   start is censored.  Diagnostic sweeps superseded by the threshold-free
   rewrite of Table XVI (VCS / score-λ / threshold-sweep) and print-only table
   summarisers are deliberately not shipped: nothing in the current manuscript

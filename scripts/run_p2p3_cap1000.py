@@ -1,0 +1,99 @@
+# -*- coding: utf-8 -*-
+"""Polynomial degree p=2 vs p=3 on the N=7 Lorenz baseline under the
+1,000-step test rollout cap (Table V and Fig. 4 / fig08_p2p3.pdf).
+
+Unified fitting-block input rescaling (Sec. III.B), 17 common validation
+starts on a 600-step validation window, 20 held-out test starts, 19-point
+half-decade penalty grid, and the validation-selected penalties held fixed
+when the test window is raised to 1,000 steps.
+
+Run single-threaded:
+    OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+        python scripts/run_p2p3_cap1000.py
+"""
+import os as _os
+import sys as _sys
+
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+for _p in (_ROOT, _os.path.dirname(_os.path.abspath(__file__))):
+    if _p not in _sys.path:
+        _sys.path.insert(0, _p)
+
+import json
+import numpy as np
+from scngrc import core, exp
+import run_p3 as P
+
+D, K, Q0 = 3, 3, 100
+LAMS = [10.0 ** e for e in np.arange(-1, -10.01, -0.5)]
+N_TR = 10000
+N_VAL_ROLL = 600
+N_TEST_CAP = 1000
+N_ST = 20
+LAM_FIXED = {2: 10 ** -7.5, 3: 10 ** -9.5}
+
+
+def main():
+    W, Xtr, Xte = exp.load_repo(7)
+    cc = exp.cc_of(W)
+    tr, va = Xtr[:N_TR], Xtr[N_TR:]
+    vs = np.arange(200, len(va) - 400, 200)                 # 17 starts, 600-step window
+    ts = np.linspace(5, len(Xte) - N_TEST_CAP - 5, N_ST).astype(int)
+    tv = np.stack([va[s:s + N_VAL_ROLL] for s in vs], axis=1)
+    S = np.std(tr, axis=0)                                  # fitting-block normaliser
+    Lg = core.make_lagged(tr, D, K)
+    Vm = core.local_matrix(Lg, cc, D, K)
+    res = {}
+    for deg in (2, 3):
+        bank, nf, idl_all = [], [], []
+        for i in range(7):
+            idl = P.make_idx(Vm[i].shape[1], D * K, deg, "scng")
+            idl_all.append(idl)
+            F = P.design(Vm[i], idl)
+            G = F[Q0:-1].T @ F[Q0:-1]
+            B = F[Q0:-1].T @ tr[Q0 + 1:, i * D:(i + 1) * D]
+            sol = exp.solve_all(G, B, LAMS, mode="eig")
+            bank.append({lam: np.ascontiguousarray(Ws.T) for lam, Ws in sol.items()})
+            nf.append(F.shape[1])
+            del F, G, B
+        best, bv = None, -1.0
+        curve, vcurve = [], []
+        for lam in LAMS:
+            wo = [b[lam] for b in bank]
+            pv = P.rollout(wo, vs, va, N_VAL_ROLL, cc, idl_all)
+            vv = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=S)))
+            if vv > bv:
+                bv, best = vv, lam
+            pr = P.rollout(wo, ts, Xte, N_TEST_CAP, cc, idl_all)
+            tt = np.stack([Xte[s:s + N_TEST_CAP] for s in ts], axis=1)
+            curve.append(round(float(np.median(exp.vps_multi(pr, tt, 0.5, scale=S))), 1))
+            vcurve.append(round(vv, 1))
+        # fixed selected penalty: Table V statistics at the 1,000-step cap
+        wo = [b[LAM_FIXED[deg]] for b in bank]
+        pr = P.rollout(wo, ts, Xte, N_TEST_CAP, cc, idl_all)
+        tt = np.stack([Xte[s:s + N_TEST_CAP] for s in ts], axis=1)
+        vv = np.asarray(exp.vps_multi(pr, tt, 0.5, scale=S))
+        res[str(deg)] = dict(
+            nfeat=float(np.mean(nf)), lam_best=best, val_best=bv,
+            lam_fixed=LAM_FIXED[deg],
+            fixed_med=float(np.median(vv)),
+            fixed_q1=float(np.percentile(vv, 25)),
+            fixed_q3=float(np.percentile(vv, 75)),
+            n_at_cap=int((vv >= N_TEST_CAP).sum()),
+            curve=curve, val_curve=vcurve,
+        )
+        print(f"p={deg} F={np.mean(nf):.1f} lam_best={best:.2e} "
+              f"lam_fixed={LAM_FIXED[deg]:.2e} med={np.median(vv):.1f} "
+              f"[{np.percentile(vv, 25):.2f},{np.percentile(vv, 75):.2f}] "
+              f"n_at_cap={int((vv >= N_TEST_CAP).sum())}", flush=True)
+    out_dir = _os.path.join(_ROOT, "results")
+    with open(_os.path.join(out_dir, "p2p3_cap1000.json"), "w") as f:
+        json.dump(res, f, indent=1)
+    with open(_os.path.join(out_dir, "p2p3_curves.json"), "w") as f:
+        json.dump({k: dict(nfeat=v["nfeat"], vps=v["curve"]) for k, v in res.items()},
+                  f, indent=1)
+    print("wrote results/p2p3_cap1000.json and results/p2p3_curves.json")
+
+
+if __name__ == "__main__":
+    main()
