@@ -36,6 +36,7 @@ def times(fn, rep=REP):
 
 def main():
     W, tr, te = exp.load_repo(N)
+    tr = tr[:10000]   # r468: baseline 10 000-sample fitting block (was 14 000)
     cc = exp.cc_of(W)
     specs = A.specs(N, cc, 0)
     order = ["NG-RC","ING-RC","T1","SCNG-RC","CNG-RC","ACNG-RC","ZCNG-RC","JCNG-RC","RCNG-RC"]

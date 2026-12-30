@@ -133,16 +133,11 @@ def main():
         iil.append(ii)
         jjl.append(jj)
 
-    # lambda* exactly as run_attractor.pick_lam
-    best, bestv, lam = None, -1, None
-    vv = np.arange(2 * K + 2, len(va) - 300 - 2, max(1, (len(va) - 300) // 6))
-    for l_ in LAMS:
-        wo_ = [b[l_] for b in bank]
-        pv = exp.rollout_multi(wo_, (vv - 1), va, 300, cc, iil, jjl, D, K)
-        tv = np.stack([va[s:s + 300] for s in vv], axis=1)
-        v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
-        if v > bestv:
-            bestv, lam = v, l_
+    # lambda* exactly as run_attractor.pick_lam (Table XIII row sigma = 0):
+    # 300-step validation rollouts on the 200-step grid (18 starts), scale std(fit).
+    from run_attractor import pick_lam
+    lam, bestv = pick_lam(bank, va, cc, iil, jjl, n_roll=300,
+                          scale=np.std(tr, axis=0))
     wo = [b[lam] for b in bank]
     print(f"lambda* = {lam:g} (val {bestv:.1f})", flush=True)
 

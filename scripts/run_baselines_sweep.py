@@ -52,6 +52,8 @@ def pcmci_v(Xtr, N, zthr=2.58, lags=(0,), comps=(1,), pcap=6):
 
     score = np.zeros((N, N))
     parents = {i: [] for i in range(N)}
+    # Stage 1: select the parent set of every node before any MCI score is
+    # computed, so conditioning uses the complete parent sets (order-independent).
     for i in range(N):
         tgt = tr[Q0 + 1:, i * D + 1]
         cand = [j for j in range(N) if j != i]
@@ -73,6 +75,11 @@ def pcmci_v(Xtr, N, zthr=2.58, lags=(0,), comps=(1,), pcap=6):
             if not changed or len(par) >= pcap:
                 break
         parents[i] = par
+    # Stage 2: MCI scores with all parent sets available.
+    for i in range(N):
+        tgt = tr[Q0 + 1:, i * D + 1]
+        cand = [j for j in range(N) if j != i]
+        par = parents[i]
         for j in cand:
             zp = [Xlag[Q0:-1, k * D + 1] for k in par if k != j]
             zq = [Xlag[Q0:-1, k * D + 1] for k in parents.get(j, []) if k != i]

@@ -34,6 +34,7 @@ for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
            "NUMEXPR_NUM_THREADS"):
     os.environ[_k] = "1"
 
+import hashlib
 import json
 import sys
 import time
@@ -117,8 +118,14 @@ def run(N, methods, workers):
         order = np.argsort(-vals, kind="stable")
         ranks = {tuple(pairs[t]): r + 1 for r, t in enumerate(order)}
         k_cov = max(ranks[(i, j)] for (i, j) in pairs if W[i, j] > 0.01)
+        sig = hashlib.sha256(np.ascontiguousarray(S).tobytes()).hexdigest()[:16]
         d = allres.get(str(N), {}).get(m, {})
         rows = d.get("rows", [])
+        if rows and d.get("score_sig") != sig:
+            print(f"  N={N} {m}: score matrix changed "
+                  f"({d.get('score_sig')} -> {sig}); discarding cached rows", flush=True)
+            rows = []
+            d = {}
         done = {r["K"] for r in rows}
         todo = [K for K in grid if K not in done]
         print(f"=== N={N} {m}: k_cov={k_cov} n_true={n_true} grid={len(grid)} "
@@ -127,7 +134,7 @@ def run(N, methods, workers):
         def save():
             rows.sort(key=lambda r: r["K"])
             allres.setdefault(str(N), {})[m] = dict(
-                rows=rows, k_cov=k_cov,
+                rows=rows, k_cov=k_cov, score_sig=sig,
                 kcov_eval=allres.get(str(N), {}).get(m, {}).get("kcov_eval"),
                 grid=grid, n_true=n_true)
             json.dump(allres, open(OUTPATH, "w"), indent=1)

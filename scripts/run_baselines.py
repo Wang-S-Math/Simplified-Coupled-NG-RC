@@ -134,6 +134,7 @@ def pcmci_linear(Xtr, cc, alpha=0.01):
     idx = lambda j: j * D + 1                      # y component of node j
     score = np.zeros((N, N))
     parents = {i: [] for i in range(N)}
+    # Stage 1: all parent sets first (order-independent conditioning).
     for i in range(N):
         tgt = tr[Q0 + 1:, i * D + 1]
         cand = [j for j in range(N) if j != i]
@@ -156,6 +157,11 @@ def pcmci_linear(Xtr, cc, alpha=0.01):
             if not changed or len(par) >= 6:
                 break
         parents[i] = par
+    # Stage 2: MCI scores with the complete parent sets.
+    for i in range(N):
+        tgt = tr[Q0 + 1:, i * D + 1]
+        cand = [j for j in range(N) if j != i]
+        par = parents[i]
         for j in cand:
             zp = [Xlag[Q0:-1, idx(k)] for k in par if k != j]
             zq = [Xlag[Q0:-1, idx(k)] for k in parents.get(j, []) if k != i]

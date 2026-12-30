@@ -157,7 +157,7 @@ under `results/` (its default; no `cd` into `results/` is needed).  Times are
 single-thread estimates on the reference 128 GB machine; the whole suite is a
 few hours, most of it in the `N = 50` runs.
 
-### 1. Main four-scale benchmark (Figs. 4–14, Tables of §IV.B–C)
+### 1. Main four-scale benchmark (Figs. 4–6, Tables of §IV.B–C)
 
 ```bash
 OMP_NUM_THREADS=1 python scripts/redraw_all.py          # N = 7/10/20 ladder + VPS/time -> results/redraw_vps_N.json, ~15 min total
@@ -188,7 +188,8 @@ $\delta=0.5$ within the available window $H$, capped at $H$ when no crossing
 occurs.
 `run_p2p3_cap1000.py` performs this cap-extension check and reproduces Table V
 (384.0 [320.0, 404.75] for $p=2$ at $\lambda=3.16\times10^{-8}$ and
-519.0 [458.0, 558.75] for $p=3$ at $\lambda=1.0\times10^{-10}$) and
+514.5 [460.25, 597.5] for $p=3$ at $\lambda=1.0\times10^{-10}$, with five
+of the twenty test starts reaching the 600-step cap) and
 `figures/fig08_p2p3.pdf` under the unified fitting-block rescaling and the
 validation-selected penalties; per-start VPS lists are stored in
 `results/p2p3_cap1000.json`.
@@ -203,7 +204,7 @@ python scripts/run_sindy_infer.py                                     # E9a: SIN
 python scripts/run_te_fullstate.py                                    # E9b: transfer entropy with no y-component restriction -> results/te_fullstate.json
 python scripts/run_auc_bootstrap.py                                   # E9e: node-bootstrap 95% CIs on every tab:basecomp AUC (post-processing of the stored score matrices)
 python scripts/make_infer_fig_oos.py                                # renders fig15_*_oos (and an older fig16_*_oos, superseded by make_figs_zw.py below) from results/infer*.json
-python scripts/make_figs_zw.py                                      # Figure 16 candidate graphs (ROC / row-mean / K*) + fig21 K-sweep curves for the Granger-inspired score -> figures/fig16_infer_N10_oos.pdf, figures/fig21_infer_threshold_vps.pdf
+python scripts/make_figs_zw.py                                      # Fig. 9 candidate graphs (ROC / row-mean / K*) + fig21 K-sweep curves for the Granger-inspired score -> figures/fig16_infer_N10_oos.pdf, figures/fig21_infer_threshold_vps.pdf
 python scripts/run_infer_n20n50_r276.py                             # tab:inferlarge rows: the tab:inferfpr estimator re-run at N = 20/50 -> results/infer_table_n20n50.json
 python scripts/run_infer_insample_r278.py                           # its "in sample" diagnostic rows: same estimator on the training-fit score G_in, FPR ladder + cover-all cut-offs -> results/infer_table_insample.json
 ```
@@ -256,7 +257,7 @@ python scripts/make_fig_lyap_overlay.py   # fig20 overlay (learned vs true spect
 The experiments whose best starts had been censored by the 3000-step rollout
 cap were rerun with the cap raised above the observed horizons, so no test
 start is truncated.  These drivers back Tables X, XI and XV, the
-synchronised-regimes paragraph of §IV.D and Fig. 17.  Each writes its own
+synchronised-regimes paragraph of §IV.D and Fig. 7.  Each writes its own
 dump under `results/`; the earlier dumps are left untouched.
 
 ```bash
@@ -282,22 +283,17 @@ transverse Lyapunov exponent and order parameter at ε = 0.3 / 1 / 3 / 8.
 `run_ps_transverse.py` measures the γ₂₁ rows separately because
 `results/ps.json` stores the laplacian block of `run_ps2.py`.
 
-One note on the Watts-Strogatz numbers quoted in §IV.D.1 (the second of the two
-additional graph families, not a row of the topology table `tab:topo`): for
-N = 7 the manuscript reports **1 404 steps**, the VPS mean stored in
-`results/topo_ws7_cap5000.json` and produced by `run_ws7_cap5000.py`.  That
-driver runs `run_topo_full.py`'s protocol on the same graph (identical `r`) with
-the reporting cap and the validation rollout raised to 5 000 and the record
-re-split into 12 000 / 6 000 / 8 000 samples, which selects lambda = 3.2e-10
-and gives VPS = 1 404 (12 starts, 0 censored).  The 3 000-step protocol of
-`results/topo_full.json` (key `7_ws`, refilled together with the `er2` family
-by `run_gap_topo.py`: fit / validation / test = 12 000 / 3 600 / 10 400
-samples, cap 3 000, lambda = 1e-10) gives 1 376 steps with one censored start;
-that dump is kept only to show that the reported horizon is not an artefact of
-the cap and must not be mixed with the reported value.  The N = 20, 50 and 100
-values of the same sentence (1 167, 764 and 700) are the `20_ws`, `50_ws` and
-`100_ws` entries of `results/topo_full.json`, whose 3 000-step cap is not
-reached (0 censored starts; lambda = 3.2e-10, 3.2e-10 and 3.2e-09).
+One note on the Watts--Strogatz and Erd\H{o}s--R\'enyi numbers quoted in
+§IV.D.1.  The reported medians at N = 7, 20, 50 and 100 are $1\,373.0$,
+$1\,130.0$, $613.0$ and $697.0$ for Watts--Strogatz, and $909.0$, $779.0$,
+$801.0$ and $815.5$ for Erd\H{o}s--R\'enyi graphs with mean in-degree two
+(range $779.0$--$909.0$; $3.63$~s at N = 100).  They are the `vps_med` entries of
+`results/topo_full.json` (keys `N_ws` and `N_er2`; fit / validation / test =
+12 000 / 3 600 / 10 400 samples, cap 3 000).  Only the N = 7 Watts--Strogatz
+entry has a censored start (one, lambda = 1e-10); the others have none.  The
+raised-cap dump `results/topo_ws7_cap5000.json` from `run_ws7_cap5000.py`
+uses a different split (12 000 / 6 000 / 8 000) and cap and is kept only as a
+control; its value must not be mixed with the reported one.
 
 The Kuramoto axis of Table XI comes from
 four drivers, one self-check and one design-rank audit; they share
@@ -368,7 +364,7 @@ quote (21/180/1200/4900; 25; 10).
 ```bash
 OMP_NUM_THREADS=1 python scripts/run_base_best.py        # unified-tuning baseline config -> results/base_best.json
 OMP_NUM_THREADS=1 python scripts/run_base_table.py       # baseline comparison table (Table XVII, §IV.F.3 baselines)
-OMP_NUM_THREADS=1 python scripts/timing.py               # per-method training times (Table II / Figs. 7-14); min over 3 runs (build, Gram) / 5 runs (solve)
+OMP_NUM_THREADS=1 python scripts/timing.py               # per-method training times (Table III / Fig. 6); min over 3 runs (build, Gram) / 5 runs (solve)
 OMP_NUM_THREADS=1 python scripts/timing_spread.py        # separate timing-variability pass at N = 7: 3 runs (build, Gram) + 10 runs (solve), mean +- std -> results/timing_spread7.json
 ```
 
@@ -449,7 +445,7 @@ python scripts/make_n100.py        # writes data/llzc100.npz (101 MB), prints se
 | fig08 p2/p3 (Fig. 4) | `run_p2p3_cap1000.py` + `draw_data_figs.py` (`fig_p2p3`) | `results/p2p3_curves.json` (median over 20 test starts, unified fitting-block rescaling, 600-step baseline), `results/p2p3_cap1000.json` (validation-selected penalties `3.16e-8` / `1.0e-10` and per-start `vps_list`) |
 | fig06/09/11/13 VPS(N), fig07/10/12/14 time(N) | `draw_data_figs.py` (via `redraw_all.py`, `run_n50_full.py`, `retrain_scope_vps.py`; the four VPS panels via `redraw_protocol.py`) | same; the VPS panels use `results/redraw_vps_N_protocol.json` |
 | fig15 `*_oos` (kept extra) | `make_infer_fig_oos.py` | `results/infer*.json` |
-| fig16 `*_oos` (Figure 16: ROC / row-mean / $K^*$ panels), fig21 K-sweep | `make_figs_zw.py` | `results/zw_scores.json`, `results/infer_sweep_zw{,_improved}.json`, `results/infer_sweep_vps.json` |
+| fig16 `*_oos` (Fig. 9: ROC / row-mean / $K^*$ panels), fig21 K-sweep | `make_figs_zw.py` | `results/zw_scores.json`, `results/infer_sweep_zw{,_improved}.json`, `results/infer_sweep_vps.json` |
 | fig17 (validity boundary) | `make_fig_validity_cap3000.py` | `results/epssweep_cap3000.json` |
 | fig18/19 (Rössler, topology) | `make_new_figs.py`, `make_fig19_full.py` | `results/*.json` |
 | fig20 overlay (learned-map Lyapunov spectrum) | `make_fig_lyap_overlay.py` | `results/lyap_model.json`, `results/ks.json` |
@@ -468,8 +464,8 @@ python scripts/make_n100.py        # writes data/llzc100.npz (101 MB), prints se
 * All four panels of Fig. 5 are drawn from `results/redraw_vps_N_protocol.json`
   (baseline protocol: 10 000-sample fitting block, twenty test starts,
   nineteen penalties; medians and interquartile ranges) rather than from
-  `redraw_vps_N.json`; the timing panels of Fig. 6 use the full 14 000-sample
-  block.  The maxima quoted in §IV.C are the baseline-protocol values (for
+  `redraw_vps_N.json`; the timing panels of Fig. 6 use the 10 000-sample
+  baseline fitting block.  The maxima quoted in §IV.C are the baseline-protocol values (for
   example SCNG-RC 322.5 [266.25, 382.75] and CNG-RC 333.0 [261.75, 371.25] at N=20; the stored
   `ladder_N20.json` dump gives 297.2 [252.0, 366.75] for CNG-RC, differing because
   of the conditioning of the ridge solve at the selected penalty).
@@ -481,9 +477,11 @@ python scripts/make_n100.py        # writes data/llzc100.npz (101 MB), prints se
 * The permissive-library paragraph of §IV.F was condensed into the two-sentence
   lead-in of Table XVI (now in §IV.F.2); the table data come from the same
   drivers, and no reported number was changed.
-* The baseline test rollout cap is 600 steps (Table I, first row), extended to
-  1,000 steps for any rollout that reaches the cap, and the rollout cap was
-  raised for the experiments listed in §4b so that no test start is censored.  Diagnostic sweeps superseded by the threshold-free
+* The baseline test rollout cap is 600 steps (Table I, first row).  Only the
+  polynomial-degree experiment (Table V) additionally re-evaluates test
+  rollouts that reach the cap in a 1,000-step window, leaving the validation
+  starts and selected penalties unchanged; the rollout cap was raised for the
+  experiments listed in §4b.  Diagnostic sweeps superseded by the threshold-free
   rewrite of Table XVI (VCS / score-λ / threshold-sweep) and print-only table
   summarisers are deliberately not shipped: nothing in the current manuscript
   is computed from them.

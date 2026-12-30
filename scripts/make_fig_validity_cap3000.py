@@ -54,7 +54,7 @@ axes = axes.ravel()
 for ax, dt in zip(axes, dts):
     for m, (col, mk, ls, lab) in TIER.items():
         r = [pick(e, dt, m) for e in eps]
-        y = [q["vps"] for q in r]
+        y = [q["vps_med"] for q in r]
         ax.plot(eps, y, color=col, marker=mk, ls=ls, ms=3.4, lw=1.0, label=lab)
         if m == "scng":
             lo = [q["q1"] for q in r]; hi = [q["q3"] for q in r]

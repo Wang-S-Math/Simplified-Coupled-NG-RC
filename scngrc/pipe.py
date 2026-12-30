@@ -22,7 +22,7 @@ def lag_cols(X, i, cc, d=3, k=3):
 
 def evaluate(X, cc, mask, d=3, k=3, sub=1, n_tr=12000, n_va=4000, n_roll=400,
              n_starts=20, q0=100, lams=None, masks_all=None, noise=0.0, seed=0,
-             return_model=False):
+             return_model=False, n_val=None):
     """Fit / select on validation / report test distribution."""
     lams = lams or LAMS
     rng = np.random.default_rng(seed)
@@ -42,8 +42,9 @@ def evaluate(X, cc, mask, d=3, k=3, sub=1, n_tr=12000, n_va=4000, n_roll=400,
         iil.append(ii)
         jjl.append(jj)
     mm = masks_all or [mask] * N
-    nv = min(300, max(20, len(va) - 2 * k - 5))
-    vv = np.arange(200, len(va) - 400, 200)   # r420: unified validation starts
+    # r468: validation window matches the test rollout unless explicitly set
+    nv = min(n_roll, max(20, len(va) - 2 * k - 5)) if n_val is None else n_val
+    vv = np.arange(200, len(va) - nv + 1, 200)   # unified validation starts
     best, bestv = None, -1.0
     for lam in lams:
         wo = [w[lam] for w in wouts]

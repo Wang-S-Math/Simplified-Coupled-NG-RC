@@ -54,11 +54,11 @@ def node_ci(S, W, seed=SEED, B=B):
     rng = np.random.default_rng(seed)
     n = S.shape[0]
     lab = (W > 0.01)
-    m = ~np.eye(n, dtype=bool)
     aucs = []
     for _ in range(B):
         idx = rng.integers(0, n, n)
         Sb, Wb = S[np.ix_(idx, idx)], lab[np.ix_(idx, idx)]
+        m = idx[:, None] != idx[None, :]
         a = auc(Sb[m], Wb[m])
         if np.isfinite(a):
             aucs.append(a)

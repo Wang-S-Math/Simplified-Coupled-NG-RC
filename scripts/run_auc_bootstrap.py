@@ -55,7 +55,8 @@ def node_bootstrap(S, W, B=B):
         idx = RNG.integers(0, N, N)
         Sb = S[np.ix_(idx, idx)]
         Wb = lab[np.ix_(idx, idx)]
-        m = ~np.eye(N, dtype=bool)
+        # exclude ordered pairs whose two entries are the same original node
+        m = idx[:, None] != idx[None, :]
         a = auc(Sb[m], Wb[m])
         if np.isfinite(a):
             aucs.append(a)

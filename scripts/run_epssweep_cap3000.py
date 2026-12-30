@@ -37,11 +37,13 @@ N_ROLL = 3000
 
 
 def gen(eps, seed=11, nsteps=170000):
+    """Raw (unrescaled) trajectory; the scalar C is computed per sampling
+    interval from the fitting block of the decimated record (Sec. III.B)."""
     X = core.integrate(W0, eps=eps, dt=0.01, nsteps=nsteps, kind="lorenz",
                        seed=seed, dt_int=0.005, transient=40.0)
     if np.isnan(X).any():
         X = X[:int(np.argmax(np.isnan(X[:, 0]))) - 1]
-    return X / np.ceil(np.max(X) + 1)
+    return X
 
 
 def lag_cols(X, i, d=3, k=3):
@@ -67,6 +69,9 @@ def config(X, sub, dt, mask):
     T = len(Xs)
     n_tr = min(30000, int(0.55 * T))
     n_va = min(8000, int(0.20 * T))
+    # r468: rescale by C = ceil(max over the fitting block + 1), as Sec. III.B
+    suo = np.ceil(np.max(Xs[:n_tr]) + 1)
+    Xs = Xs / suo
     tr, va, te = Xs[:n_tr], Xs[n_tr:n_tr + n_va], Xs[n_tr + n_va:]
     ds = exp.build_node_design(tr, CC, mask, D, K)
     wouts, iil, jjl = [], [], []
