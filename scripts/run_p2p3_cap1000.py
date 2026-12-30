@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Polynomial degree p=2 vs p=3 on the N=7 Lorenz baseline under the
-1,000-step test rollout cap (Table V and Fig. 4 / fig08_p2p3.pdf).
+"""Polynomial degree p=2 vs p=3 on the N=7 Lorenz baseline: cap-extension check
+from the 600-step baseline test cap to a 1,000-step window (Table V and Fig. 4 /
+fig08_p2p3.pdf).
 
 Unified fitting-block input rescaling (Sec. III.B), 17 common validation
 starts on a 600-step validation window, 20 held-out test starts, 19-point
 half-decade penalty grid, and the validation-selected penalties held fixed
-when the test window is raised to 1,000 steps.
+when the test window is extended to 1,000 steps.
 
 Run single-threaded:
     OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
