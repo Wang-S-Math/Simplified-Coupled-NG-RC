@@ -173,7 +173,7 @@ python scripts/draw_data_figs.py                         # renders fig04/05/06-1
 python scripts/run_ablation_unified.py                   # unified ablation matrix, N = 7
 python scripts/run_ablation_curves.py                     # one-step-error curves at fixed horizons (two degrading regimes)
 python scripts/run_ps2.py ; python scripts/run_ps3.py     # library-degree ladder (p = 2 vs p = 3)
-python scripts/run_p2p3_cap1000.py                        # Table V / Fig. 4 p=2 vs p=3 cap-extension check -> results/p2p3_cap1000.json, results/p2p3_curves.json
+python scripts/run_p2p3_cap1000.py                        # Table V / Fig. 4 (fig08_p2p3.pdf) p=2 vs p=3 cap-extension check -> results/p2p3_cap1000.json, results/p2p3_curves.json
 python scripts/run_families.py ; python scripts/run_families_ng.py   # Table X coupling rows (auxiliary nbr_sq/tanh controls included)
 python scripts/run_fam_cubic.py ; python scripts/run_fam_cubic_p3extra.py   # cubic family, p = 3 rows
 ```
@@ -441,7 +441,7 @@ python scripts/make_n100.py        # writes data/llzc100.npz (101 MB), prints se
 |-----|---------------------|-------|
 | fig01–03 | `draw_schematics.py` | — |
 | fig04 errheat, fig05 true-pred, fig15/16 infer | `draw_data_figs.py` | `results/redraw_vps_N.json`, `results/infer.json` |
-| fig08 p2/p3 | `draw_data_figs.py` (`fig_p2p3`) | `results/p2p3_curves.json` (median over 8 starts), `results/p3_unified.json` (the `tab:p2p3` selected λ) |
+| fig08 p2/p3 (Fig. 4) | `run_p2p3_cap1000.py` + `draw_data_figs.py` (`fig_p2p3`) | `results/p2p3_curves.json` (median over 20 test starts, unified fitting-block rescaling, 600-step baseline), `results/p2p3_cap1000.json` (fixed penalties `3.16e-8` / `3.16e-10`) |
 | fig06/09/11/13 VPS(N), fig07/10/12/14 time(N) | `draw_data_figs.py` (via `redraw_all.py`, `run_n50_full.py`, `retrain_scope_vps.py`; the four VPS panels via `redraw_protocol.py`) | same; the VPS panels use `results/redraw_vps_N_protocol.json` |
 | fig15 `*_oos` (kept extra) | `make_infer_fig_oos.py` | `results/infer*.json` |
 | fig16 `*_oos` (Figure 16: ROC / row-mean / $K^*$ panels), fig21 K-sweep | `make_figs_zw.py` | `results/zw_scores.json`, `results/infer_sweep_zw{,_improved}.json`, `results/infer_sweep_vps.json` |

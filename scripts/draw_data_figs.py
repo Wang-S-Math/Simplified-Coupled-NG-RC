@@ -419,54 +419,27 @@ def fig_traces(preds, Xte, N=7):
 
 # ------------------------------------------------------------------ 4. p = 2 vs 3
 def fig_p2p3():
-    """VPS(lambda) of the target-conditioned library at degree 2 and 3, N = 7."""
-    import run_p3 as P
-    W, Xtr, Xte = exp.load_repo(7)
-    cc = exp.cc_of(W)
-    Lg = core.make_lagged(Xtr, D, K)
-    V = core.local_matrix(Lg, cc, D, K)
-    LAMS2 = [10.0 ** e for e in np.arange(0, -11.01, -0.5)]
-    cur = {}
-    for deg in (2, 3):
-        bank, nf, idl_all = [], [], []
-        for i in range(7):
-            L = V[i].shape[1]
-            idl = P.make_idx(L, D * K, deg, "scng")
-            idl_all.append(idl)
-            F = P.design(V[i], idl)
-            G = F[Q0:-1].T @ F[Q0:-1]
-            B = F[Q0:-1].T @ Xtr[Q0 + 1:, i * D:(i + 1) * D]
-            bank.append(P.solve_all(G, B, LAMS2))
-            nf.append(F.shape[1])
-            del F, G, B
-        st = np.linspace(2 * K + 2, len(Xte) - 703, 8).astype(int)
-        tt = np.stack([Xte[s + 1:s + 1 + 700] for s in st], axis=1)
-        v = []
-        for lam in LAMS2:
-            pr = P.rollout([b[lam] for b in bank], st, Xte, 700, cc, idl_all)
-            # median over the eight starts, the same statistic run_p3_unified
-            # reports as "vps" in the table this figure accompanies (a mean over
-            # starts sits up to ~25 steps off it wherever one rollout collapses)
-            v.append(float(np.median(exp.vps_multi(pr, tt, 0.5))))
-        cur[deg] = dict(nfeat=int(np.mean(nf)), vps=[float(x) for x in v])
-        print(f"    degree {deg}: F={np.mean(nf):5.0f}  peak={max(v):5.0f}")
-    json.dump({str(k): v for k, v in cur.items()},
-              open(f"{OUT}/p2p3_curves.json", "w"), indent=1)
+    """VPS(lambda) of the target-conditioned library at degree 2 and 3, N = 7.
 
-    # selected lambdas must be the ones printed in tab:p2p3 (the unified
-    # protocol), not the older results/p3.json scan they differ by half a grid step
-    rec = json.load(open(f"{OUT}/p3_unified.json"))
-    lamv = {r["deg"]: r["lam"] for r in rec if r["mask"] == "scng"}
-    x = np.log10(LAMS2)
+    Plots the unified-normalisation, 20-test-start curves produced by
+    scripts/run_p2p3_cap1000.py (Table V / Fig. 4); dotted lines mark the
+    fixed validation-selected penalties reported in Table V.
+    """
+    LAMS = [10.0 ** e for e in np.arange(-1, -10.01, -0.5)]
+    cur = json.load(open(f"{OUT}/p2p3_curves.json"))
+    tab = json.load(open(f"{OUT}/p2p3_cap1000.json"))
+    x = np.log10(LAMS)
     fig, ax = plt.subplots(figsize=(3.4, 2.45))
     for deg, col, mk in ((2, "#0072B2", "o"), (3, "#D55E00", "^")):
-        ax.plot(x, cur[deg]["vps"], "-", color=col, marker=mk, ms=3.0,
-                mfc="none", label=rf"$p={deg}$  ($F={cur[deg]['nfeat']}$)")
-        ax.axvline(np.log10(lamv[deg]), color=col, ls=":", lw=0.8, alpha=0.8)
+        d = cur[str(deg)]
+        lam = tab[str(deg)]["lam_fixed"]
+        ax.plot(x, d["vps"], "-", color=col, marker=mk, ms=3.0,
+                mfc="none", label=rf"$p={deg}$  ($F={int(round(d['nfeat']))}$)")
+        ax.axvline(np.log10(lam), color=col, ls=":", lw=0.8, alpha=0.8)
     ax.set_xlabel(r"$\log_{10}\lambda$")
     ax.set_ylabel("VPS (steps)")
     ax.set_xlim(-11.2, 0.4)
-    ax.set_ylim(0, 700)
+    ax.set_ylim(0, 620)
     ax.xaxis.set_major_locator(MultipleLocator(2))
     ax.legend(loc="lower left", fontsize=6.2)
     save(fig, "fig08_p2p3")

@@ -80,7 +80,8 @@ def main():
             v = test_vps(wo, idl_all)
             curve.append(round(float(np.median(v)), 1))
             vcurve.append(round(vv, 1))
-        # fixed selected penalty: Table V statistics at the 1,000-step cap
+        # fixed selected penalty: Table V statistics under the 600-step
+        # baseline with extension to 1,000 steps for capped test rollouts
         wo = [b[LAM_FIXED[deg]] for b in bank]
         vv = test_vps(wo, idl_all)
         res[str(deg)] = dict(
