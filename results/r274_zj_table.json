@@ -1,0 +1,273 @@
+{
+ "protocol": "unified fitting-block S estimator: fit 10k/val 4k, lambda 1e-1..1e-10 half-decades, fixed S = std(fitting block, axis=0) for selection and test VPS, 20 test starts, cap 600",
+ "draws": 5,
+ "construction": "uniform 2 ordered pairs without replacement, +2 non-edges (ZCNG) / -2 true edges (JCNG), seeds 2740..2744",
+ "7": {
+  "true_edges": 13,
+  "non_edges": 29,
+  "rows": [
+   {
+    "mode": "scng",
+    "seed": null,
+    "edges": 13,
+    "zero_indegree": 0,
+    "vps": 384.0,
+    "q1": 320.0,
+    "q3": 404.75,
+    "vps_mean": 357.1
+   },
+   {
+    "mode": "zcng",
+    "seed": 2740,
+    "edges": 15,
+    "zero_indegree": 0,
+    "vps": 384.0,
+    "q1": 320.0,
+    "q3": 403.0,
+    "vps_mean": 356.4
+   },
+   {
+    "mode": "jcng",
+    "seed": 2740,
+    "edges": 11,
+    "zero_indegree": 0,
+    "vps": 91.5,
+    "q1": 63.75,
+    "q3": 128.5,
+    "vps_mean": 97.4
+   },
+   {
+    "mode": "zcng",
+    "seed": 2741,
+    "edges": 15,
+    "zero_indegree": 0,
+    "vps": 380.0,
+    "q1": 320.0,
+    "q3": 398.75,
+    "vps_mean": 351.8
+   },
+   {
+    "mode": "jcng",
+    "seed": 2741,
+    "edges": 11,
+    "zero_indegree": 0,
+    "vps": 71.0,
+    "q1": 51.75,
+    "q3": 91.25,
+    "vps_mean": 81.0
+   },
+   {
+    "mode": "zcng",
+    "seed": 2742,
+    "edges": 15,
+    "zero_indegree": 0,
+    "vps": 387.0,
+    "q1": 317.0,
+    "q3": 410.0,
+    "vps_mean": 359.4
+   },
+   {
+    "mode": "jcng",
+    "seed": 2742,
+    "edges": 11,
+    "zero_indegree": 0,
+    "vps": 84.5,
+    "q1": 57.75,
+    "q3": 121.0,
+    "vps_mean": 98.1
+   },
+   {
+    "mode": "zcng",
+    "seed": 2743,
+    "edges": 15,
+    "zero_indegree": 0,
+    "vps": 374.5,
+    "q1": 320.0,
+    "q3": 398.25,
+    "vps_mean": 350.6
+   },
+   {
+    "mode": "jcng",
+    "seed": 2743,
+    "edges": 11,
+    "zero_indegree": 0,
+    "vps": 100.5,
+    "q1": 77.0,
+    "q3": 125.25,
+    "vps_mean": 104.3
+   },
+   {
+    "mode": "zcng",
+    "seed": 2744,
+    "edges": 15,
+    "zero_indegree": 0,
+    "vps": 378.0,
+    "q1": 320.75,
+    "q3": 399.5,
+    "vps_mean": 359.8
+   },
+   {
+    "mode": "jcng",
+    "seed": 2744,
+    "edges": 11,
+    "zero_indegree": 0,
+    "vps": 92.5,
+    "q1": 53.75,
+    "q3": 127.0,
+    "vps_mean": 92.5
+   }
+  ],
+  "zcng_retention": [
+   1.0,
+   0.9896,
+   1.0078,
+   0.9753,
+   0.9844
+  ],
+  "zcng_vps_min": 374.5,
+  "zcng_vps_max": 387.0,
+  "jcng_retention": [
+   0.2383,
+   0.1849,
+   0.2201,
+   0.2617,
+   0.2409
+  ],
+  "jcng_vps_min": 71.0,
+  "jcng_vps_max": 100.5
+ },
+ "10": {
+  "true_edges": 29,
+  "non_edges": 61,
+  "rows": [
+   {
+    "mode": "scng",
+    "seed": null,
+    "edges": 29,
+    "zero_indegree": 0,
+    "vps": 342.5,
+    "q1": 329.75,
+    "q3": 379.0,
+    "vps_mean": 351.4
+   },
+   {
+    "mode": "zcng",
+    "seed": 2740,
+    "edges": 31,
+    "zero_indegree": 0,
+    "vps": 337.5,
+    "q1": 318.25,
+    "q3": 380.25,
+    "vps_mean": 344.3
+   },
+   {
+    "mode": "jcng",
+    "seed": 2740,
+    "edges": 27,
+    "zero_indegree": 0,
+    "vps": 97.5,
+    "q1": 73.75,
+    "q3": 120.0,
+    "vps_mean": 101.3
+   },
+   {
+    "mode": "zcng",
+    "seed": 2741,
+    "edges": 31,
+    "zero_indegree": 0,
+    "vps": 335.5,
+    "q1": 307.5,
+    "q3": 361.5,
+    "vps_mean": 333.6
+   },
+   {
+    "mode": "jcng",
+    "seed": 2741,
+    "edges": 27,
+    "zero_indegree": 0,
+    "vps": 88.5,
+    "q1": 64.5,
+    "q3": 126.0,
+    "vps_mean": 98.6
+   },
+   {
+    "mode": "zcng",
+    "seed": 2742,
+    "edges": 31,
+    "zero_indegree": 0,
+    "vps": 346.0,
+    "q1": 331.5,
+    "q3": 369.25,
+    "vps_mean": 346.9
+   },
+   {
+    "mode": "jcng",
+    "seed": 2742,
+    "edges": 27,
+    "zero_indegree": 0,
+    "vps": 97.5,
+    "q1": 79.75,
+    "q3": 118.5,
+    "vps_mean": 102.2
+   },
+   {
+    "mode": "zcng",
+    "seed": 2743,
+    "edges": 31,
+    "zero_indegree": 0,
+    "vps": 342.0,
+    "q1": 329.75,
+    "q3": 376.5,
+    "vps_mean": 347.2
+   },
+   {
+    "mode": "jcng",
+    "seed": 2743,
+    "edges": 27,
+    "zero_indegree": 0,
+    "vps": 89.0,
+    "q1": 51.75,
+    "q3": 114.5,
+    "vps_mean": 91.9
+   },
+   {
+    "mode": "zcng",
+    "seed": 2744,
+    "edges": 31,
+    "zero_indegree": 0,
+    "vps": 339.5,
+    "q1": 329.75,
+    "q3": 376.25,
+    "vps_mean": 348.4
+   },
+   {
+    "mode": "jcng",
+    "seed": 2744,
+    "edges": 27,
+    "zero_indegree": 0,
+    "vps": 101.0,
+    "q1": 68.75,
+    "q3": 137.25,
+    "vps_mean": 103.9
+   }
+  ],
+  "zcng_retention": [
+   0.9854,
+   0.9796,
+   1.0102,
+   0.9985,
+   0.9912
+  ],
+  "zcng_vps_min": 335.5,
+  "zcng_vps_max": 346.0,
+  "jcng_retention": [
+   0.2847,
+   0.2584,
+   0.2847,
+   0.2599,
+   0.2949
+  ],
+  "jcng_vps_min": 88.5,
+  "jcng_vps_max": 101.0
+ }
+}

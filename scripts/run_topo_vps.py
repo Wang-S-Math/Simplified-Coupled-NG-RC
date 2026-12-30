@@ -83,7 +83,7 @@ def evaluate_streaming(X, cc, n_roll=CAP, n_starts=N_STARTS):
     best, bestv = None, -1.0
     for lam in LAMS:
         wo = [w[lam] for w in wouts]
-        pv = exp.rollout_multi(wo, vv, va, nv, cc, iil, jjl, d, k)
+        pv = exp.rollout_multi(wo, (vv - 1), va, nv, cc, iil, jjl, d, k)
         v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         print(f"    lam={lam:.1e} valVPS={v:7.1f}", flush=True)
         if v > bestv:
@@ -91,7 +91,7 @@ def evaluate_streaming(X, cc, n_roll=CAP, n_starts=N_STARTS):
 
     wo = [w[best] for w in wouts]
     ts = np.linspace(2 * k + 2, len(te) - n_roll - 2, n_starts).astype(int)
-    pt = exp.rollout_multi(wo, ts, te, n_roll, cc, iil, jjl, d, k)
+    pt = exp.rollout_multi(wo, (ts - 1), te, n_roll, cc, iil, jjl, d, k)
     truth = np.stack([te[s:s + n_roll] for s in ts], axis=1)
     vps = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))
     return dict(lam=best, val=bestv, vps=float(np.mean(vps)),

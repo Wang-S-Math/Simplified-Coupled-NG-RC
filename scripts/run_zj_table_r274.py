@@ -84,13 +84,13 @@ def evaluate_dec8(Winf, Xtr, Xte, N):
     best, bv = None, -1.0
     for lam in LAMS:
         wo = [b[lam] for b in bank]
-        pv = exp.rollout_multi(wo, vs, va, N_ROLL, cc, iil, jjl, D, K,
+        pv = exp.rollout_multi(wo, (vs - 1), va, N_ROLL, cc, iil, jjl, D, K,
                                masks=["scng"] * N)
         v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, lam
     wo = [core.solve_from_gram(Gs[i], Bs[i], best) for i in range(N)]
-    pt = exp.rollout_multi(wo, ts, Xte, N_ROLL, cc, iil, jjl, D, K,
+    pt = exp.rollout_multi(wo, (ts - 1), Xte, N_ROLL, cc, iil, jjl, D, K,
                            masks=["scng"] * N)
     vps = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     return dict(nfeat=float(np.mean(nfs)), lam=float(best), val=bv,
@@ -163,8 +163,8 @@ if __name__ == "__main__":
     c7 = out["7"]["rows"][0]
     c10 = out["10"]["rows"][0]
     print(f"\nselfcheck N=7 truth : {c7['vps']} [{c7['q1']},{c7['q3']}] "
-          "(unified S: 374.0 [316.5,409.25]; pre-S archive: 371.5 [313.25,401.5])")
+          "(time-aligned: 384.0 [320.0,404.75])")
     print(f"selfcheck N=10 truth: {c10['vps']} [{c10['q1']},{c10['q3']}] "
-          "(unified S: 340.0 [326.5,374.0])")
-    assert abs(c7["vps"] - 374.0) < 0.06 and abs(c10["vps"] - 340.0) < 0.06
+          "(time-aligned: 342.5)")
+    assert abs(c7["vps"] - 384.0) < 0.06 and abs(c10["vps"] - 342.5) < 0.06
     print("wrote", OUT)

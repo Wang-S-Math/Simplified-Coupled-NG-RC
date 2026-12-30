@@ -63,11 +63,11 @@ def make_solver(kind, cc, ds_or_F, Gs, Bs):
 
     def rollout(w, starts, hist):
         if kind == "global":
-            return exp.rollout_global_multi(w, starts, hist, N_ROLL, D, K)
+            return exp.rollout_global_multi(w, (starts - 1), hist, N_ROLL, D, K)
         # build_node_design returns a dict keyed by node: {i: (F, ii, jj)}
         iil = [ds_or_F[i][1] for i in range(N)]
         jjl = [ds_or_F[i][2] for i in range(N)]
-        return exp.rollout_multi(w, starts, hist, N_ROLL, cc, iil, jjl, D, K,
+        return exp.rollout_multi(w, (starts - 1), hist, N_ROLL, cc, iil, jjl, D, K,
                                  masks=[kind] * N)
 
     return solve, rollout

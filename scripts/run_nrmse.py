@@ -67,7 +67,7 @@ def nrmse_curves(Xtr, Xte, masks, n_tr=8000, n_va=1200, n_roll=N_ROLL,
         tv = np.stack([va[s:s + n_roll] for s in vs], axis=1)
         best, bv = None, -1
         for lam in LAMS:
-            pv = exp.rollout_multi([b[lam] for b in bank], vs, va, n_roll, cc,
+            pv = exp.rollout_multi([b[lam] for b in bank], (vs - 1), va, n_roll, cc,
                                    iil, jjl, D, K, masks=[mask] * 7)
             v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
             if v > bv:

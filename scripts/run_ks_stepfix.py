@@ -115,9 +115,9 @@ def run(k, s, cc, trf, va, te, hist_full, mode):
     def call(wo, local, block):
         if mode == "orig":
             src = va if block == "v" else te
-            return exp.rollout_multi(wo, local, src, CAP, cc, iil, jjl,
+            return exp.rollout_multi(wo, local - 1, src, CAP, cc, iil, jjl,
                                      D, k, masks=["scng"] * N)
-        g = local + (off_v if block == "v" else off_t)
+        g = local + (off_v if block == "v" else off_t) - 1
         # last argument is the divergence threshold on |state|, as in
         # exp.rollout_multi --- NOT the horizon cap, which is n_steps
         return rollout_step(wo, g, hist_full, CAP, cc, iil, jjl, D, k, s, 1e4)

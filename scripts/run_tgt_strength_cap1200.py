@@ -36,5 +36,5 @@ if __name__ == "__main__":
         print(f"frac={frac} eps={r['eps']:.4f} " + " ".join(
             f"{m}: {r['res'][m]['vps']:.1f} [{r['res'][m]['q1']:.0f},{r['res'][m]['q3']:.0f}]"
             for m in r["res"]) + f" ({time.perf_counter()-t0:.0f}s)", flush=True)
-        json.dump(rows, open(os.path.join(_ROOT, "results", "tgt_nbr_strength_cap1200.json"), "w"), indent=1)
+        json.dump(rows, open(_os.path.join(_ROOT, "results", "tgt_nbr_strength_cap1200.json"), "w"), indent=1)
     print("done")

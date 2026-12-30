@@ -97,11 +97,11 @@ def fit_eval(X, cc, kind, lam_grid=LAMS):
         bank = exp.solve_all(G, B, lam_grid, mode="eig")
         best, bv = None, -1.0
         for lam in lam_grid:
-            pv = exp.rollout_global_multi(bank[lam], vs, va, CAP, D, K)
+            pv = exp.rollout_global_multi(bank[lam], (vs - 1), va, CAP, D, K)
             v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
             if v > bv: bv, best = v, lam
         wo = core.solve_from_gram(G, B, best)
-        pt = exp.rollout_global_multi(bank[best], ts, te, CAP, D, K)
+        pt = exp.rollout_global_multi(bank[best], (ts - 1), te, CAP, D, K)
         nf = float(F.shape[1])
     else:
         ds = exp.build_node_design(tr, cc, kind, D, K)
@@ -114,11 +114,11 @@ def fit_eval(X, cc, kind, lam_grid=LAMS):
         best, bv = None, -1.0
         for lam in lam_grid:
             wo = [b[lam] for b in bank]
-            pv = exp.rollout_multi(wo, vs, va, CAP, cc, iil, jjl, D, K, masks=[kind] * N)
+            pv = exp.rollout_multi(wo, (vs - 1), va, CAP, cc, iil, jjl, D, K, masks=[kind] * N)
             v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
             if v > bv: bv, best = v, lam
         wo = [core.solve_from_gram(Gs[i], Bs[i], best) for i in range(N)]
-        pt = exp.rollout_multi(wo, ts, te, CAP, cc, iil, jjl, D, K, masks=[kind] * N)
+        pt = exp.rollout_multi(wo, (ts - 1), te, CAP, cc, iil, jjl, D, K, masks=[kind] * N)
         nf = float(np.mean(nfs))
     v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     e1 = float(np.sqrt(np.mean((((pt[0] - tt[0])) ** 2))))

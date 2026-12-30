@@ -47,14 +47,14 @@ def evaluate(X, cc, mask, d=3, k=3, sub=1, n_tr=12000, n_va=4000, n_roll=400,
     best, bestv = None, -1.0
     for lam in lams:
         wo = [w[lam] for w in wouts]
-        pv = exp.rollout_multi(wo, vv, va, nv, cc, iil, jjl, d, k, masks=mm)
+        pv = exp.rollout_multi(wo, (vv - 1), va, nv, cc, iil, jjl, d, k, masks=mm)
         tv = np.stack([va[s:s + nv] for s in vv], axis=1)
         v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bestv:
             bestv, best = v, lam
     wo = [w[best] for w in wouts]
     ts = np.linspace(5, len(te) - n_roll - 5, n_starts).astype(int)   # r420: unified test starts
-    pt = exp.rollout_multi(wo, ts, te, n_roll, cc, iil, jjl, d, k, masks=mm)
+    pt = exp.rollout_multi(wo, (ts - 1), te, n_roll, cc, iil, jjl, d, k, masks=mm)
     truth = np.stack([te[s:s + n_roll] for s in ts], axis=1)
     vps = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))
     out = dict(lam=best, val=bestv, vps=float(np.mean(vps)),

@@ -127,14 +127,14 @@ def run(X, ccl, kind, bank, n_roll, va_len, scale_fit):
     best, bv = None, -1.0
     for lam in bank:
         wo = [b[lam] for b in banks]
-        pv = exp.rollout_multi(wo, vs, va, n_roll, ccl, iil, jjl, D, K,
+        pv = exp.rollout_multi(wo, (vs - 1), va, n_roll, ccl, iil, jjl, D, K,
                                masks=[kind] * N)
         sc = s_tr if scale_fit else None
         v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=sc)))
         if v > bv:
             bv, best = v, lam
     wo = [core.solve_from_gram(Gs[i], Bs[i], best) for i in range(N)]
-    pt = exp.rollout_multi(wo, ts, te, n_roll, ccl, iil, jjl, D, K,
+    pt = exp.rollout_multi(wo, (ts - 1), te, n_roll, ccl, iil, jjl, D, K,
                            masks=[kind] * N)
     vt = exp.vps_multi(pt, tt, 0.5)
     vr = exp.vps_multi(pt, tt, 0.5, scale=s_tr)

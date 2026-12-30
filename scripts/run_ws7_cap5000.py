@@ -43,7 +43,7 @@ if __name__ == "__main__":
     print(f"lambda*={lam:.1e} val={valv:.1f}", flush=True)
     wo = [w[lam] for w in wouts]
     ts = np.linspace(5, len(te)-CAP-5, 20).astype(int)   # r420: unified 20 test starts
-    pt = exp.rollout_multi(wo, ts, te, CAP, cc, iil, jjl, tf.D, tf.K)
+    pt = exp.rollout_multi(wo, (ts - 1), te, CAP, cc, iil, jjl, tf.D, tf.K)
     truth = np.stack([te[s:s+CAP] for s in ts], axis=1)
     vps = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))
     hit = int(np.sum(vps >= CAP))

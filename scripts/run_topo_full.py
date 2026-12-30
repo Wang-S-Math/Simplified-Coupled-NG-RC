@@ -159,7 +159,7 @@ def select_lambda(wouts, iil, jjl, cc, va, scale=None):
     table = []
     for lam in LAMS:
         wo = [w[lam] for w in wouts]
-        pv = exp.rollout_multi(wo, vv, va, nv, cc, iil, jjl, D, K)
+        pv = exp.rollout_multi(wo, (vv - 1), va, nv, cc, iil, jjl, D, K)
         table.append((float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=scale))), lam))
         log(f"      lam={lam:.1e} valVPS={table[-1][0]:8.1f}")
     best = max(v for v, _ in table)
@@ -192,7 +192,7 @@ def cell(N, topo, res, path):
     wo = [w[lam] for w in wouts]
 
     ts = np.linspace(5, len(te) - CAP - 5, N_STARTS).astype(int)   # r420: unified test starts
-    pt = exp.rollout_multi(wo, ts, te, CAP, cc, iil, jjl, D, K)
+    pt = exp.rollout_multi(wo, (ts - 1), te, CAP, cc, iil, jjl, D, K)
     truth = np.stack([te[s:s + CAP] for s in ts], axis=1)
     vps = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))
     hit = int(np.sum(vps >= CAP))

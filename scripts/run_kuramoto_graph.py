@@ -110,13 +110,13 @@ def run(X, ccl, kind, s_tr=None):
         del Fi, G, B
     best, bv = None, -1.0
     for lam in BANK:
-        pv = exp.rollout_multi([b[lam] for b in banks], vs, va, CAP, ccl,
+        pv = exp.rollout_multi([b[lam] for b in banks], (vs - 1), va, CAP, ccl,
                                iil, jjl, D, K, masks=[kind] * N)
         v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=s_tr)))
         if v > bv:
             bv, best = v, lam
     wo = [core.solve_from_gram(Gs[i], Bs[i], best) for i in range(N)]
-    pt = exp.rollout_multi(wo, ts, te, CAP, ccl, iil, jjl, D, K,
+    pt = exp.rollout_multi(wo, (ts - 1), te, CAP, ccl, iil, jjl, D, K,
                            masks=[kind] * N)
     vr = exp.vps_multi(pt, tt, 0.5, scale=s_tr)
     return dict(F=float(np.mean(nfa)), lam=float(best),
@@ -135,11 +135,11 @@ def run_global(X, s_tr=None):
     bank = exp.solve_all(G, B, BANK, mode="eig")
     best, bv = None, -1.0
     for lam in BANK:
-        pv = exp.rollout_global_multi(bank[lam], vs, va, CAP, D, K)
+        pv = exp.rollout_global_multi(bank[lam], (vs - 1), va, CAP, D, K)
         v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=s_tr)))
         if v > bv:
             bv, best = v, lam
-    pt = exp.rollout_global_multi(bank[best], ts, te, CAP, D, K)
+    pt = exp.rollout_global_multi(bank[best], (ts - 1), te, CAP, D, K)
     vr = exp.vps_multi(pt, tt, 0.5, scale=s_tr)
     return dict(F=float(F.shape[1]), lam=float(best),
                 med=float(np.median(vr)), mean=float(vr.mean()),

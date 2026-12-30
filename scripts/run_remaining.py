@@ -92,14 +92,14 @@ def pipe_eval(tr, va, te, cc, mask, n_roll=600, n_st=20):
     tv = np.stack([va[s:s + n_roll] for s in vs], axis=1)
     best, bv = None, -1.0
     for lam in LAMS:
-        pv = exp.rollout_multi([b[lam] for b in bank], vs, va, n_roll, cc,
+        pv = exp.rollout_multi([b[lam] for b in bank], (vs - 1), va, n_roll, cc,
                                iil, jjl, D, k, masks=[mask] * len(cc))
         v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, lam
     ts = np.linspace(5, len(te) - n_roll - 5, n_st).astype(int)   # r420: unified test starts
     tt = np.stack([te[s:s + n_roll] for s in ts], axis=1)
-    pt = exp.rollout_multi([b[best] for b in bank], ts, te, n_roll, cc,
+    pt = exp.rollout_multi([b[best] for b in bank], (ts - 1), te, n_roll, cc,
                            iil, jjl, D, k, masks=[mask] * len(cc))
     v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     sd = tt.reshape(-1, tt.shape[-1]).std(0)

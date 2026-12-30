@@ -99,13 +99,13 @@ def fit_raw(th, cc, kind, sel_scale="none"):
     sel = None if sel_scale == "none" else scale_fit
     for lam in RK.LAMS:
         wo = [b[lam] for b in bank]
-        pv = exp.rollout_multi(wo, vs, va, RK.CAP, cc, iil, jjl, 1, RK.K,
+        pv = exp.rollout_multi(wo, (vs - 1), va, RK.CAP, cc, iil, jjl, 1, RK.K,
                                masks=[kind] * RK.N)
         v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=sel)))
         if v > bv:
             bv, best = v, lam
     wo = [core.solve_from_gram(Gs[i], Bs[i], best) for i in range(RK.N)]
-    pt = exp.rollout_multi(wo, ts, te, RK.CAP, cc, iil, jjl, 1, RK.K,
+    pt = exp.rollout_multi(wo, (ts - 1), te, RK.CAP, cc, iil, jjl, 1, RK.K,
                            masks=[kind] * RK.N)
     v = exp.vps_multi(pt, tt, 0.5, scale=scale_fit)
     return dict(kind=kind, sel_scale=sel_scale, F=float(np.mean(nfs)), lam=float(best),

@@ -105,16 +105,22 @@ def evaluate(Xtr, Xte, spec):
         bank = exp.solve_all(G, B, LAMS, mode="eig")
         best, bv = None, -1.0
         for lam in LAMS:
-            pv = exp.rollout_global_multi(bank[lam], vs, va, N_ROLL, D, K)
+            pv = exp.rollout_global_multi(bank[lam], vs - 1, va, N_ROLL, D, K)
             v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
             if v > bv:
                 bv, best = v, lam
         t2 = time.perf_counter()
         wo = core.solve_from_gram(G, B, best)
         t_solve = time.perf_counter() - t2
-        pt = exp.rollout_global_multi(bank[best], ts, Xte, N_ROLL, D, K)
-        e1 = np.sqrt(np.mean((((F[Q0:-1] @ wo.T) - tr[Q0 + 1:, :])
-                             / tr[Q0 + 1:, :].std(0)) ** 2))
+        pt = exp.rollout_global_multi(bank[best], ts - 1, Xte, N_ROLL, D, K)
+        # Eq. (19): per-node normalised RMSE, then average over nodes
+        tgt = tr[Q0 + 1:, :]
+        pred = F[Q0:-1] @ wo.T
+        e1 = float(np.mean([
+            float(np.sqrt(np.mean(((pred[:, i * D:(i + 1) * D]
+                                   - tgt[:, i * D:(i + 1) * D])
+                                  / tgt[:, i * D:(i + 1) * D].std(0)) ** 2)))
+            for i in range(tr.shape[1] // D)]))
         del F, G, B
     else:
         ds = exp.build_node_design(tr, cc, kind, D, K)
@@ -136,7 +142,7 @@ def evaluate(Xtr, Xte, spec):
         best, bv = None, -1.0
         for lam in LAMS:
             wo = [b[lam] for b in bank]
-            pv = exp.rollout_multi(wo, vs, va, N_ROLL, cc, iil, jjl, D, K,
+            pv = exp.rollout_multi(wo, vs - 1, va, N_ROLL, cc, iil, jjl, D, K,
                                    masks=[kind] * N)
             v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
             if v > bv:
@@ -144,7 +150,7 @@ def evaluate(Xtr, Xte, spec):
         t2 = time.perf_counter()
         wo = [core.solve_from_gram(Gs[i], Bs[i], best) for i in range(N)]
         t_solve = time.perf_counter() - t2
-        pt = exp.rollout_multi(wo, ts, Xte, N_ROLL, cc, iil, jjl, D, K,
+        pt = exp.rollout_multi(wo, ts - 1, Xte, N_ROLL, cc, iil, jjl, D, K,
                                masks=[kind] * N)
         e1 = 0.0
         for i in range(N):

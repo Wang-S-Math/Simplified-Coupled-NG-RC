@@ -60,7 +60,7 @@ def global_primal(N, tr, Xte, n_roll):
     dist = []
     for lam in LAMS:
         w = core.solve_from_gram(G, B, lam)
-        pred = exp.rollout_global_multi(w, ts, Xte, n_roll, D, K)
+        pred = exp.rollout_global_multi(w, (ts - 1), Xte, n_roll, D, K)
         v = exp.vps_multi(pred, truth, 0.5, scale=sd)
         dist.append(v.tolist()); st = stats(v)
         out["vps"].append(st["median"]); out["vps_mean"].append(st["mean"])
@@ -105,7 +105,7 @@ def global_dual50(tr, Xte, n_roll):
         Wt[:L] = R_rows.T @ A
         Wt[-1] = A.sum(0)
         W = Wt.T
-        pred = exp.rollout_global_multi(W, ts, Xte, n_roll, D, K)
+        pred = exp.rollout_global_multi(W, (ts - 1), Xte, n_roll, D, K)
         v = exp.vps_multi(pred, truth, 0.5, scale=sd)
         dist.append(v.tolist()); st = stats(v)
         out["vps"].append(st["median"]); out["vps_mean"].append(st["mean"])
@@ -138,7 +138,7 @@ def local_nodewise(N, tr, Xte, cc, kind, n_roll):
     dist = []
     for lam in LAMS:
         wouts = [core.solve_from_gram(Gs[i], Bs[i], lam) for i in range(N)]
-        pred = exp.rollout_multi(wouts, ts, Xte, n_roll, cc, iil, jjl, D, K, masks=[kind] * N)
+        pred = exp.rollout_multi(wouts, (ts - 1), Xte, n_roll, cc, iil, jjl, D, K, masks=[kind] * N)
         v = exp.vps_multi(pred, truth, 0.5, scale=sd)
         dist.append(v.tolist()); st = stats(v)
         out["vps"].append(st["median"]); out["vps_mean"].append(st["mean"])

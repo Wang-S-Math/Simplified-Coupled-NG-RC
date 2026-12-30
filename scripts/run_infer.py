@@ -131,7 +131,7 @@ def edge_effects(N, n_draws=10, n_roll=600, n_starts=20):
             iil.append(ii)
             jjl.append(jj)
         ts = np.linspace(5, len(Xte) - n_roll - 5, n_starts).astype(int)
-        pt = exp.rollout_multi(wouts, ts, Xte, n_roll, ccmod, iil, jjl, d, k)
+        pt = exp.rollout_multi(wouts, (ts - 1), Xte, n_roll, ccmod, iil, jjl, d, k)
         truth = np.stack([Xte[s:s + n_roll] for s in ts], axis=1)
         v = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))
         return float(np.mean(v)), float(np.median(v)), str(tag)

@@ -104,13 +104,13 @@ def run(X, ccl, kind):
         del Fi, G, B
     best, bv = None, -1.0
     for lam in BANK:
-        pv = exp.rollout_multi([b[lam] for b in banks], vs, va, CAP, ccl,
+        pv = exp.rollout_multi([b[lam] for b in banks], (vs - 1), va, CAP, ccl,
                                iil, jjl, D, K, masks=[kind] * N)
         v = float(np.mean(exp.vps_multi(pv, tv, 0.5)))
         if v > bv:
             bv, best = v, lam
     wo = [core.solve_from_gram(Gs[i], Bs[i], best) for i in range(N)]
-    pt = exp.rollout_multi(wo, ts, te, CAP, ccl, iil, jjl, D, K,
+    pt = exp.rollout_multi(wo, (ts - 1), te, CAP, ccl, iil, jjl, D, K,
                            masks=[kind] * N)
     vt = exp.vps_multi(pt, tt, 0.5)
     vr = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))

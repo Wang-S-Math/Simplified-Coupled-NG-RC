@@ -91,13 +91,13 @@ def fit_score_deg(tr, va, te, cc, deg, n_roll=N_ROLL, n_st=N_ST):
     tv = np.stack([va[s:s + n_roll] for s in vs], axis=1)
     best, bv = None, -1.0
     for lam in LAMS:
-        pv = rollout([b[lam] for b in bank], vs, va, n_roll, cc, idxs_list)
+        pv = rollout([b[lam] for b in bank], (vs - 1), va, n_roll, cc, idxs_list)
         v = float(np.mean(np.nan_to_num(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0)), nan=0.0)))
         if v > bv:
             bv, best = v, lam
     ts = np.linspace(5, len(te) - n_roll - 5, n_st).astype(int)   # r420: unified test starts
     tt = np.stack([te[s:s + n_roll] for s in ts], axis=1)
-    pt = rollout([b[best] for b in bank], ts, te, n_roll, cc, idxs_list)
+    pt = rollout([b[best] for b in bank], (ts - 1), te, n_roll, cc, idxs_list)
     v = np.nan_to_num(exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0)), nan=0.0)
     return dict(vps=float(v.mean()), med=float(np.median(v)), lam=best,
                 nfeat=float(np.mean(nf)), capped=float(np.mean(v >= n_roll - 1)))

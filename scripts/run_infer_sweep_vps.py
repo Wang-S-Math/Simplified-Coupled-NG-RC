@@ -119,7 +119,7 @@ if __name__ == "__main__":
             vps=round(float(truth["vps"]), 3),
             q1=round(float(truth["q1"]), 3), q3=round(float(truth["q3"]), 3),
             lam=float(truth["lam"]))}
-        assert abs(truth["vps"] - (374.0 if N == 7 else 340.0)) < 0.06, truth
+        assert abs(truth["vps"] - (384.0 if N == 7 else 342.5)) < 0.06, truth
         for method, S in scores_for(N).items():
             print(f"=== N={N} {method}", flush=True)
             res[str(N)][method] = sweep_one(N, method, S, W, Xtr, Xte)

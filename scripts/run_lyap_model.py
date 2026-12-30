@@ -138,7 +138,7 @@ def main():
     vv = np.arange(2 * K + 2, len(va) - 300 - 2, max(1, (len(va) - 300) // 6))
     for l_ in LAMS:
         wo_ = [b[l_] for b in bank]
-        pv = exp.rollout_multi(wo_, vv, va, 300, cc, iil, jjl, D, K)
+        pv = exp.rollout_multi(wo_, (vv - 1), va, 300, cc, iil, jjl, D, K)
         tv = np.stack([va[s:s + 300] for s in vv], axis=1)
         v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bestv:

@@ -98,7 +98,7 @@ def vps_for(W, Xtr, Xte, cc):
         iil.append(ii)
         jjl.append(jj)
     ts = np.linspace(5, len(Xte) - N_ROLL - 5, N_STARTS).astype(int)
-    pt = exp.rollout_multi(wouts, ts, Xte, N_ROLL, cc, iil, jjl, D, K)
+    pt = exp.rollout_multi(wouts, (ts - 1), Xte, N_ROLL, cc, iil, jjl, D, K)
     truth = np.stack([Xte[s:s + N_ROLL] for s in ts], axis=1)
     v = exp.vps_multi(pt, truth, 0.5)
     return float(np.mean(v)), float(np.median(v))

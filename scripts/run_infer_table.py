@@ -86,14 +86,14 @@ def vps_for(Winf, Xtr, Xte, N, tag):
     best, bestv = None, -1.0
     for lam in LAMS:
         wo = [w[lam] for w in wouts]
-        pv = exp.rollout_multi(wo, vv, va, nv, cc, iil, jjl, D, K)
+        pv = exp.rollout_multi(wo, (vv - 1), va, nv, cc, iil, jjl, D, K)
         tv = np.stack([va[s:s + nv] for s in vv], axis=1)
         v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bestv:
             bestv, best = v, lam
     wo = [w[best] for w in wouts]
     ts = np.linspace(5, len(Xte) - N_ROLL - 5, N_STARTS).astype(int)   # r420: unified test starts
-    pt = exp.rollout_multi(wo, ts, Xte, N_ROLL, cc, iil, jjl, D, K)
+    pt = exp.rollout_multi(wo, (ts - 1), Xte, N_ROLL, cc, iil, jjl, D, K)
     truth = np.stack([Xte[s:s + N_ROLL] for s in ts], axis=1)
     v = exp.vps_multi(pt, truth, 0.5, scale=np.std(tr, axis=0))
     med, q1, q3 = (float(np.median(v)), float(np.percentile(v, 25)),

@@ -54,7 +54,7 @@ def curves(eps, sub, nl=0, gamma=0, nsteps=None, n_tr=8000, n_va=1200,
             iil.append(ii)
             jjl.append(jj)
         ts = np.linspace(3, len(te) - n_roll - 3, n_starts).astype(int)
-        pred = exp.rollout_multi(wouts, ts, te, n_roll, CC7, iil, jjl, D, K,
+        pred = exp.rollout_multi(wouts, (ts - 1), te, n_roll, CC7, iil, jjl, D, K,
                                  masks=[mask] * 7)
         truth = np.stack([te[s:s + n_roll] for s in ts], axis=1)
         sd = truth.reshape(-1, 21).std(0)

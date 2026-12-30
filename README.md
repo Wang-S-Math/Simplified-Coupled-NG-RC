@@ -179,16 +179,19 @@ python scripts/run_fam_cubic.py ; python scripts/run_fam_cubic_p3extra.py   # cu
 ```
 
 The baseline protocol uses a 600-step rollout cap for both validation (17
-common starts) and test rollouts (Table I, first row). Any test rollout that
-reaches the 600-step cap is re-evaluated with the window extended to 1,000
-steps to record its crossing step, leaving the validation starts and selected
-penalties unchanged. Equation (17) defines VPS as the first step at which the
-normalised error exceeds $\delta=0.5$, with no rollout-cap term; every
-reported test rollout crosses $\delta$ within its window.
-`run_p2p3_cap1000.py` performs this cap-extension check and reproduces Table V (374.0 [316.5, 409.3] for
-$p=2$ and 505.5 [455.0, 546.25] for $p=3$) and `figures/fig08_p2p3.pdf` under
-the unified fitting-block rescaling and the fixed validation-selected penalties
-$3.16\times10^{-8}$ and $3.16\times10^{-10}$.
+common starts) and test rollouts (Table I, first row). For the polynomial-degree
+experiment only (Table V), any test rollout that reaches the 600-step cap is
+re-evaluated with the window extended to 1,000 steps, leaving the validation
+starts and selected penalties unchanged. Equation (17) defines
+$\mathrm{VPS}_H$ as the first step at which the normalised error exceeds
+$\delta=0.5$ within the available window $H$, capped at $H$ when no crossing
+occurs.
+`run_p2p3_cap1000.py` performs this cap-extension check and reproduces Table V
+(384.0 [320.0, 404.75] for $p=2$ at $\lambda=3.16\times10^{-8}$ and
+519.0 [458.0, 558.75] for $p=3$ at $\lambda=1.0\times10^{-10}$) and
+`figures/fig08_p2p3.pdf` under the unified fitting-block rescaling and the
+validation-selected penalties; per-start VPS lists are stored in
+`results/p2p3_cap1000.json`.
 
 ### 3. Structure inference and its robustness (§IV.F)
 
@@ -230,7 +233,7 @@ elastic-net all fit the *same* library under the main protocol, so the only
 thing that varies is the solver.  The sparse rows do not beat ridge on the
 horizon, which is why the manuscript keeps ridge.  `run_solver_n10_consistency.py`
 re-derives the one row where two stored dumps disagreed by half a λ grid step
-(340.0 vs 338.5 at `N = 10`), and `run_ks_stepfix.py` re-runs the `tab:ks`
+(339.5 vs 342.5 at `N = 10`), and `run_ks_stepfix.py` re-runs the `tab:ks`
 delay-basis sweep with the closed-loop rollout honouring the integer delay step.
 `run_trainlength.py` fixes the network and protocol of `tab:ablation` and only
 shortens the *fit block* (`2{,}000 / 5{,}000 / 10{,}000` samples) — the horizon
@@ -392,16 +395,18 @@ python scripts/analyze_r311.py ; python scripts/analyze_infer_sweep.py         #
 minimum-improvement diagnostic of §IV.F.2 (a candidate is kept only if its
 validation error improves on the self-only predictor by tau_0 in
 {0, 0.001, 0.005, 0.01}: all true edges are retained at N = 7, four or five
-are missed at N = 10, median VPS 81.5).
+are missed at N = 10 (median VPS 82.0--84.5), and thirteen or fourteen
+are missed at N = 20 (median VPS 54.5--60.0).
 
 `run_zj_table_r274.py` owns the `evaluate_dec8` protocol used by every sweep;
 `zw_scores*.json`, `n20_scores.json`, `infer_sweep_*.json`, `r308_*.json`,
 `r311_*.json` and the matching `log_*.txt` are the dumps from which the
 manuscript's AUC/CI, K*, K_cov and VPS columns are read.
 
-Table XI reports the mean over test starts on both halves.  Its Rössler half is
+Table XI reports the median over test starts on both halves.  Its Rössler half is
 `results/rossler_cap6000_fitnorm.json` (fitting-block rescaling and the
-fitting-block `scale` in `vps_multi`), and its Kuramoto half is
+fitting-block `scale` in `vps_multi`, where `median` is the reported median and
+`vps` is the mean), and its Kuramoto half is
 `results/kuramoto_mean.json`, produced by `scripts/run_kuramoto_mean.py`; both
 drivers pin BLAS to one thread before importing numpy.  The Kuramoto phase
 velocities are bilinear in the lifted (cos, sin) variables and the lifted
@@ -441,7 +446,7 @@ python scripts/make_n100.py        # writes data/llzc100.npz (101 MB), prints se
 |-----|---------------------|-------|
 | fig01–03 | `draw_schematics.py` | — |
 | fig04 errheat, fig05 true-pred, fig15/16 infer | `draw_data_figs.py` | `results/redraw_vps_N.json`, `results/infer.json` |
-| fig08 p2/p3 (Fig. 4) | `run_p2p3_cap1000.py` + `draw_data_figs.py` (`fig_p2p3`) | `results/p2p3_curves.json` (median over 20 test starts, unified fitting-block rescaling, 600-step baseline), `results/p2p3_cap1000.json` (fixed penalties `3.16e-8` / `3.16e-10`) |
+| fig08 p2/p3 (Fig. 4) | `run_p2p3_cap1000.py` + `draw_data_figs.py` (`fig_p2p3`) | `results/p2p3_curves.json` (median over 20 test starts, unified fitting-block rescaling, 600-step baseline), `results/p2p3_cap1000.json` (validation-selected penalties `3.16e-8` / `1.0e-10` and per-start `vps_list`) |
 | fig06/09/11/13 VPS(N), fig07/10/12/14 time(N) | `draw_data_figs.py` (via `redraw_all.py`, `run_n50_full.py`, `retrain_scope_vps.py`; the four VPS panels via `redraw_protocol.py`) | same; the VPS panels use `results/redraw_vps_N_protocol.json` |
 | fig15 `*_oos` (kept extra) | `make_infer_fig_oos.py` | `results/infer*.json` |
 | fig16 `*_oos` (Figure 16: ROC / row-mean / $K^*$ panels), fig21 K-sweep | `make_figs_zw.py` | `results/zw_scores.json`, `results/infer_sweep_zw{,_improved}.json`, `results/infer_sweep_vps.json` |
@@ -465,8 +470,8 @@ python scripts/make_n100.py        # writes data/llzc100.npz (101 MB), prints se
   nineteen penalties; medians and interquartile ranges) rather than from
   `redraw_vps_N.json`; the timing panels of Fig. 6 use the full 14 000-sample
   block.  The maxima quoted in §IV.C are the baseline-protocol values (for
-  example SCNG-RC 320.5 [270, 370] and CNG-RC 294 [255, 367] at N=20; the stored
-  `ladder_N20.json` dump gives 293 [252, 367] for CNG-RC, one step lower because
+  example SCNG-RC 322.5 [266.25, 382.75] and CNG-RC 333.0 [261.75, 371.25] at N=20; the stored
+  `ladder_N20.json` dump gives 297.2 [252.0, 366.75] for CNG-RC, differing because
   of the conditioning of the ridge solve at the selected penalty).
 * `results/` holds dumps regenerated by the published drivers, not copies of
   intermediate working files.  For instance `redraw_vps_20.json` and

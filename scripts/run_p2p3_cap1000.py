@@ -5,8 +5,9 @@ fig08_p2p3.pdf).
 
 Unified fitting-block input rescaling (Sec. III.B), 17 common validation
 starts on a 600-step validation window, 20 held-out test starts, 19-point
-half-decade penalty grid, and the validation-selected penalties held fixed
-when the test window is extended to 1,000 steps.
+half-decade penalty grid, and the validation-selected penalty of the same
+run used for the reported statistics.  Rollout calls pass (starts - 1) so
+that the first predicted frame matches the first reference frame (Eq. 13).
 
 Run single-threaded:
     OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
@@ -50,9 +51,10 @@ def main():
     Vm = core.local_matrix(Lg, cc, D, K)
 
     def test_vps(wo, idl_all):
-        pr18 = P.rollout(wo, ts[:n18], Xte, N_TEST_CAP, cc, idl_all)
+        # starts - 1 so out[0] = u_hat(starts), matching tt[0] = u(starts)
+        pr18 = P.rollout(wo, ts[:n18] - 1, Xte, N_TEST_CAP, cc, idl_all)
         v18 = exp.vps_multi(pr18, tt18, 0.5, scale=S)
-        pr_tail = P.rollout(wo, ts[n18:], Xte, N_VAL_ROLL, cc, idl_all)
+        pr_tail = P.rollout(wo, ts[n18:] - 1, Xte, N_VAL_ROLL, cc, idl_all)
         v_tail = exp.vps_multi(pr_tail, tt_tail, 0.5, scale=S)
         return np.concatenate([v18, v_tail])
 
@@ -73,30 +75,40 @@ def main():
         curve, vcurve = [], []
         for lam in LAMS:
             wo = [b[lam] for b in bank]
-            pv = P.rollout(wo, vs, va, N_VAL_ROLL, cc, idl_all)
+            pv = P.rollout(wo, vs - 1, va, N_VAL_ROLL, cc, idl_all)
             vv = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=S)))
             if vv > bv:
                 bv, best = vv, lam
             v = test_vps(wo, idl_all)
             curve.append(round(float(np.median(v)), 1))
             vcurve.append(round(vv, 1))
-        # fixed selected penalty: Table V statistics under the 600-step
-        # baseline with extension to 1,000 steps for capped test rollouts
-        wo = [b[LAM_FIXED[deg]] for b in bank]
-        vv = test_vps(wo, idl_all)
+
+        # Table V statistics: the validation-selected penalty of this run
+        # (no fixed legacy penalty), with the 600-step baseline extended to
+        # 1,000 steps only where additional reference samples are available.
+        def stats(lam):
+            wo = [b[lam] for b in bank]
+            v = test_vps(wo, idl_all)
+            return dict(lam=lam,
+                        med=float(np.median(v)),
+                        q1=float(np.percentile(v, 25)),
+                        q3=float(np.percentile(v, 75)),
+                        mean=float(np.mean(v)),
+                        n_at_600=int((v >= N_VAL_ROLL).sum()),
+                        n_at_1000=int((v >= N_TEST_CAP).sum()),
+                        vps_list=[float(x) for x in v])
+
+        s = stats(best)
         res[str(deg)] = dict(
             nfeat=float(np.mean(nf)), lam_best=best, val_best=bv,
-            lam_fixed=LAM_FIXED[deg],
-            fixed_med=float(np.median(vv)),
-            fixed_q1=float(np.percentile(vv, 25)),
-            fixed_q3=float(np.percentile(vv, 75)),
-            n_at_cap=int((vv >= N_TEST_CAP).sum()),
+            selected=s,
+            fixed_med=s["med"], fixed_q1=s["q1"], fixed_q3=s["q3"],
+            n_at_cap=s["n_at_1000"],
             curve=curve, val_curve=vcurve,
         )
-        print(f"p={deg} F={np.mean(nf):.1f} lam_best={best:.2e} "
-              f"lam_fixed={LAM_FIXED[deg]:.2e} med={np.median(vv):.1f} "
-              f"[{np.percentile(vv, 25):.2f},{np.percentile(vv, 75):.2f}] "
-              f"n_at_cap={int((vv >= N_TEST_CAP).sum())}", flush=True)
+        print(f"p={deg} F={np.mean(nf):.1f} lam_best={best:.2e} val={bv:.1f} "
+              f"med={s['med']:.1f} [{s['q1']:.2f},{s['q3']:.2f}] "
+              f"cap600={s['n_at_600']} cap1000={s['n_at_1000']}", flush=True)
     out_dir = _os.path.join(_ROOT, "results")
     with open(_os.path.join(out_dir, "p2p3_cap1000.json"), "w") as f:
         json.dump(res, f, indent=1)

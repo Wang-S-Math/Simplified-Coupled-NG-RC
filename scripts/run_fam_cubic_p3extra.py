@@ -113,13 +113,13 @@ def fit_ing_cubic(tr, va, te, N, cap):
     tv = np.stack([va[s:s + cap] for s in vs], axis=1)
     best, bv = None, -1.0
     for lam in LAMS:
-        pv = rollout_ing(bank, lam, vs, va, cap, N)
+        pv = rollout_ing(bank, lam, (vs - 1), va, cap, N)
         v = float(np.nanmean(np.nan_to_num(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0)), nan=0.0)))
         if v > bv:
             bv, best = v, lam
     ts = np.linspace(5, len(te) - cap - 5, N_ST).astype(int)   # r420: unified test starts
     tt = np.stack([te[s:s + cap] for s in ts], axis=1)
-    pt = rollout_ing(bank, best, ts, te, cap, N)
+    pt = rollout_ing(bank, best, (ts - 1), te, cap, N)
     v = np.nan_to_num(exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0)), nan=0.0)
     one = 0.0
     for i in range(N):
@@ -207,14 +207,14 @@ def fit_global_cubic(tr, va, te, cap):
     tv = np.stack([va[s:s + cap] for s in vs], axis=1)
     best, bv = None, -1.0
     for lam in LAMS:
-        pv = rollout_global_cubic(bank[lam], vs, va, cap)
+        pv = rollout_global_cubic(bank[lam], (vs - 1), va, cap)
         v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, lam
         print(f"    lam={lam:.0e} val VPS={v:7.1f}", flush=True)
     ts = np.linspace(5, len(te) - cap - 5, N_ST).astype(int)   # r420: unified test starts
     tt = np.stack([te[s:s + cap] for s in ts], axis=1)
-    pt = rollout_global_cubic(bank[best], ts, te, cap)
+    pt = rollout_global_cubic(bank[best], (ts - 1), te, cap)
     v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     sd = tr[Q0 + 1:, :].std(0)
     one = float(np.sqrt(np.mean(((F[Q0:-1] @ bank[best].T - Y) / sd) ** 2)))

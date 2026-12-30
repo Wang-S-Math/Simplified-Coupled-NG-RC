@@ -54,7 +54,7 @@ for n_train in NS:
     jjl = [ds[i][2] for i in range(N)]
 
     def rollout(bk, starts, hist):
-        return exp.rollout_multi(bk, starts, hist, N_ROLL, cc, iil, jjl, D, K,
+        return exp.rollout_multi(bk, (starts - 1), hist, N_ROLL, cc, iil, jjl, D, K,
                                  masks=[MASK] * N)
 
     t0 = time.perf_counter()

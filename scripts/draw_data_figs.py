@@ -423,7 +423,7 @@ def fig_p2p3():
 
     Plots the unified-normalisation, 20-test-start curves produced by
     scripts/run_p2p3_cap1000.py (Table V / Fig. 4); dotted lines mark the
-    fixed validation-selected penalties reported in Table V.
+    validation-selected penalties reported in Table V.
     """
     LAMS = [10.0 ** e for e in np.arange(-1, -10.01, -0.5)]
     cur = json.load(open(f"{OUT}/p2p3_curves.json"))
@@ -432,7 +432,7 @@ def fig_p2p3():
     fig, ax = plt.subplots(figsize=(3.4, 2.45))
     for deg, col, mk in ((2, "#0072B2", "o"), (3, "#D55E00", "^")):
         d = cur[str(deg)]
-        lam = tab[str(deg)]["lam_fixed"]
+        lam = tab[str(deg)]["lam_best"]
         ax.plot(x, d["vps"], "-", color=col, marker=mk, ms=3.0,
                 mfc="none", label=rf"$p={deg}$  ($F={int(round(d['nfeat']))}$)")
         ax.axvline(np.log10(lam), color=col, ls=":", lw=0.8, alpha=0.8)

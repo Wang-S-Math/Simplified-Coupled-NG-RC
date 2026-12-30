@@ -47,14 +47,14 @@ def fit_score(tr, va, te, cc, mask, lam=None):
     tv = np.stack([va[s:s + N_ROLL] for s in vs], axis=1)   # r420: baseline alignment
     best, bv = None, -1.0
     for l in (LAMS if lam is None else [lam]):
-        pv = exp.rollout_multi([b[l] for b in bank], vs, va, N_ROLL, cc,
+        pv = exp.rollout_multi([b[l] for b in bank], (vs - 1), va, N_ROLL, cc,
                                iil, jjl, D, K, masks=[mask] * len(cc))
         v = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=np.std(tr, axis=0))))
         if v > bv:
             bv, best = v, l
     ts = np.linspace(5, len(te) - N_ROLL - 5, N_ST).astype(int)   # r420: unified test starts
     tt = np.stack([te[s:s + N_ROLL] for s in ts], axis=1)   # r420: baseline alignment
-    pt = exp.rollout_multi([b[best] for b in bank], ts, te, N_ROLL, cc,
+    pt = exp.rollout_multi([b[best] for b in bank], (ts - 1), te, N_ROLL, cc,
                            iil, jjl, D, K, masks=[mask] * len(cc))
     v = exp.vps_multi(pt, tt, 0.5, scale=np.std(tr, axis=0))
     sd = tt.reshape(-1, tt.shape[-1]).std(0)

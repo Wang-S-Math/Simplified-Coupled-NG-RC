@@ -71,7 +71,7 @@ def run_eps(eps):
             bank = exp.solve_all(G, B, LAMS, mode="eig")
             nf = float(G.shape[0])
             def rol(w, starts, src):
-                return exp.rollout_global_multi(w, starts, src, N_ROLL, D, K)
+                return exp.rollout_global_multi(w, (starts - 1), src, N_ROLL, D, K)
         else:
             c = cc if key in ("ing", "self_lin", "scng", "full") else pert[key]
             mask = key if key in ("ing", "self_lin", "scng", "full") else "scng"
@@ -84,7 +84,7 @@ def run_eps(eps):
                 iil.append(ii); jjl.append(jj)
             nf = float(np.mean([ds[i][0].shape[1] for i in range(7)]))
             def rol(w, starts, src):
-                return exp.rollout_multi(w, starts, src, N_ROLL, c, iil, jjl,
+                return exp.rollout_multi(w, (starts - 1), src, N_ROLL, c, iil, jjl,
                                          D, K, masks=[mask] * 7)
         best, bv = None, -1.0
         def w_at(lam):
