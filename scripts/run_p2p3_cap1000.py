@@ -38,11 +38,23 @@ def main():
     cc = exp.cc_of(W)
     tr, va = Xtr[:N_TR], Xtr[N_TR:]
     vs = np.arange(200, len(va) - 400, 200)                 # 17 starts, 600-step window
-    ts = np.linspace(5, len(Xte) - N_TEST_CAP - 5, N_ST).astype(int)
+    # same 20 baseline test starts; the last two have <1,000 steps available
+    ts = np.linspace(5, len(Xte) - N_VAL_ROLL - 5, N_ST).astype(int)
+    n18 = int((ts + N_TEST_CAP <= len(Xte)).sum())
     tv = np.stack([va[s:s + N_VAL_ROLL] for s in vs], axis=1)
+    tt18 = np.stack([Xte[s:s + N_TEST_CAP] for s in ts[:n18]], axis=1)
+    tt_tail = np.stack([Xte[s:s + N_VAL_ROLL] for s in ts[n18:]], axis=1)
     S = np.std(tr, axis=0)                                  # fitting-block normaliser
     Lg = core.make_lagged(tr, D, K)
     Vm = core.local_matrix(Lg, cc, D, K)
+
+    def test_vps(wo, idl_all):
+        pr18 = P.rollout(wo, ts[:n18], Xte, N_TEST_CAP, cc, idl_all)
+        v18 = exp.vps_multi(pr18, tt18, 0.5, scale=S)
+        pr_tail = P.rollout(wo, ts[n18:], Xte, N_VAL_ROLL, cc, idl_all)
+        v_tail = exp.vps_multi(pr_tail, tt_tail, 0.5, scale=S)
+        return np.concatenate([v18, v_tail])
+
     res = {}
     for deg in (2, 3):
         bank, nf, idl_all = [], [], []
@@ -64,15 +76,12 @@ def main():
             vv = float(np.mean(exp.vps_multi(pv, tv, 0.5, scale=S)))
             if vv > bv:
                 bv, best = vv, lam
-            pr = P.rollout(wo, ts, Xte, N_TEST_CAP, cc, idl_all)
-            tt = np.stack([Xte[s:s + N_TEST_CAP] for s in ts], axis=1)
-            curve.append(round(float(np.median(exp.vps_multi(pr, tt, 0.5, scale=S))), 1))
+            v = test_vps(wo, idl_all)
+            curve.append(round(float(np.median(v)), 1))
             vcurve.append(round(vv, 1))
         # fixed selected penalty: Table V statistics at the 1,000-step cap
         wo = [b[LAM_FIXED[deg]] for b in bank]
-        pr = P.rollout(wo, ts, Xte, N_TEST_CAP, cc, idl_all)
-        tt = np.stack([Xte[s:s + N_TEST_CAP] for s in ts], axis=1)
-        vv = np.asarray(exp.vps_multi(pr, tt, 0.5, scale=S))
+        vv = test_vps(wo, idl_all)
         res[str(deg)] = dict(
             nfeat=float(np.mean(nf)), lam_best=best, val_best=bv,
             lam_fixed=LAM_FIXED[deg],
