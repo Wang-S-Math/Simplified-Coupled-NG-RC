@@ -256,7 +256,7 @@ python scripts/make_fig_lyap_overlay.py   # fig20 overlay (learned vs true spect
 
 The experiments whose best starts had been censored by the 3000-step rollout
 cap were rerun with the cap raised above the observed horizons, so no test
-start is truncated.  These drivers back Tables X, XI and XV, the
+start is truncated.  These drivers back Tables X, XI, XII and XV, the
 synchronised-regimes paragraph of §IV.D and Fig. 7.  Each writes its own
 dump under `results/`; the earlier dumps are left untouched.
 
@@ -269,7 +269,7 @@ python scripts/run_rossler_cap6000_fitnorm.py   # Table XI (current values): sam
 python scripts/run_families_cap1200.py          # -> results/families_cap1200_{lin,quad_self,tanh,tgt_nbr}.json (tanh auxiliary)
 python scripts/run_tgt_strength_cap1200.py      # -> results/tgt_nbr_strength_cap1200.json
 python scripts/run_ws7_cap5000.py               # -> results/topo_ws7_cap5000.json  (WS N = 7 value quoted in §IV.D.1; see note below)
-python scripts/run_noise_cap1000.py             # -> results/noise_cap1000.json
+python scripts/run_noise_cap1500.py             # -> results/noise_cap1500.json
 
 # §IV.D synchronised regimes: the two evidence dumps quoted in the prose
 python scripts/run_ps_cap1200.py                # -> results/ps_tiers_cap1200.json

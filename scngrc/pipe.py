@@ -62,6 +62,7 @@ def evaluate(X, cc, mask, d=3, k=3, sub=1, n_tr=12000, n_va=4000, n_roll=400,
                vps_med=float(np.median(vps)),
                q1=float(np.percentile(vps, 25)),
                q3=float(np.percentile(vps, 75)),
+               vps_list=[float(v) for v in vps],
                nfeat=int(np.mean([w.shape[1] for w in wo])),
                n_tr=n_tr)
     if return_model:
