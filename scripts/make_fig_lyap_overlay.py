@@ -112,5 +112,12 @@ print("saved fig20_lyap_overlay.{pdf,png}")
 
 print("lmax: model median %.3f range [%.3f, %.3f] | true %.4f"
       % (med[0], lo[0], hi[0], true[0]))
-print("KS+: true %.3f model %.3f" % (true[true > 0].sum(),
-                                     np.array([m for m, t in zip(med, true) if t > 0]).sum()))
+# r480: the KS+ summary reported in the text is the per-start sum of the
+# positive exponents, taken over the five starts and then summarised by its
+# median (the same "each spectral sum is computed separately for each start
+# and then summarised by its median" rule).  The previous version summed the
+# per-index medians restricted to indices whose *true* exponent was positive,
+# which mixes the two spectra and gives 5.825 instead of 5.86.
+ks_true = float(np.maximum(true, 0).sum())
+ks_model = float(np.median(np.maximum(M, 0).sum(axis=1)))
+print("KS+: true %.3f model %.3f" % (ks_true, ks_model))

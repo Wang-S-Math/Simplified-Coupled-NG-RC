@@ -57,8 +57,19 @@ def er_graph(N, mean_deg=2.0, seed=7):
 
 
 def ws_graph(N, k=2, prew=0.1, seed=11):
-    """Watts-Strogatz: each node takes its k nearest neighbours on each side of
-    a ring, then a fraction `prew` of those directed edges is rewired."""
+    """Small-world variant of the Watts-Strogatz construction.
+
+    Each node keeps its k nearest neighbours on each side of a ring; each
+    directed edge is then re-anchored with probability `prew`: the target
+    endpoint is kept and the source endpoint is re-anchored by drawing a new
+    partner for the row (the `W[i, q] == 0` test is vacuous at that point
+    because W is still all zeros, so the draw ranges over all nodes except
+    the row itself and may pick an edge that is already present).  The final
+    binary adjacency merges duplicate edges, so the graph has slightly fewer
+    than 2*k*N edges in general (e.g. 27 for N = 7, k = 2, seed 11).  This is
+    the construction behind the `N_ws` entries of results/topo_full.json;
+    the manuscript describes it as a directed small-world variant.
+    """
     rng = np.random.default_rng(seed)
     W = np.zeros((N, N))
     edges = []

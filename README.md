@@ -261,11 +261,24 @@ noise columns are matched to Table IV.
 python scripts/run_rossler.py ; python scripts/run_rossler_ladder2.py   # Rössler network
 python scripts/run_extras.py                                          # E6/E7/E9/E10: Lyapunov spectrum, k-s sweep, second oscillator, observation noise -> results/{lyap,ks,systems,noise}.json
 python scripts/run_kuramoto.py                                          # phase oscillators (ambient cubic)
-python scripts/run_topo_full.py ; python scripts/run_topo_vps.py        # ER / Watts-Strogatz / BA
+python scripts/run_topo_full.py ; python scripts/run_topo_vps.py        # ER / small-world / BA
 python scripts/run_attractor.py                                         # attractor-dimension / Lyapunov checks; Table XIII uses the baseline Δt=0.02 (3 000 steps ≈ sixty Lyapunov times)
 python scripts/run_lyap_model.py          # Lyapunov spectrum of the learned closed-loop map -> results/lyap_model.json
 python scripts/make_fig_lyap_overlay.py   # fig20 overlay (learned vs true spectrum) from lyap_model.json + ks.json
 ```
+
+Reproduction note for Table XIII (`run_attractor.py`).  The three reported
+growth values (1.07, 1.19, 0.98) are unchanged by the first-crossing fix in
+`growth()` (r480): the separation series is monotone in all three runs, so
+the old `good.sum()` slice and the new `flatnonzero` truncation select the
+same fit window.  The 3 000-step closed-loop summaries (std error, mean
+shift, Wasserstein, PSD correlation, GP dimension) are chaotic time
+averages: an ulp-level change in the floating-point environment (BLAS build
+or thread count) re-decorrelates the twenty rollouts after about sixty
+Lyapunov times and moves these summaries in the second decimal, while the
+selected penalty, the survival rate and every qualitative conclusion are
+stable.  `results/attractor.json` stores the values from the single-threaded
+environment that generated the manuscript tables.
 
 ### 4b. Raised-cap reruns, Kuramoto chain and the screened library (§IV.D–F)
 
@@ -299,13 +312,16 @@ transverse Lyapunov exponent and order parameter at ε = 0.3 / 1 / 3 / 8.
 `run_ps_transverse.py` measures the γ₂₁ rows separately because
 `results/ps.json` stores the laplacian block of `run_ps2.py`.
 
-One note on the Watts--Strogatz and Erd\H{o}s--R\'enyi numbers quoted in
+One note on the small-world and Erd\H{o}s--R\'enyi numbers quoted in
 §IV.D.1.  The reported medians at N = 7, 20, 50 and 100 are $1\,373.0$,
-$1\,130.0$, $613.0$ and $697.0$ for Watts--Strogatz, and $909.0$, $779.0$,
-$801.0$ and $815.5$ for Erd\H{o}s--R\'enyi graphs with mean in-degree two
+$1\,130.0$, $613.0$ and $697.0$ for the small-world graphs (directed ring
+lattice with four in-neighbours per node; each edge source is resampled
+independently with probability 0.1, self-loops excluded, duplicate edges
+merged), and $909.0$, $779.0$, $801.0$ and $815.5$ for
+Erd\H{o}s--R\'enyi graphs with expected mean in-degree two
 (range $779.0$--$909.0$; $3.63$~s at N = 100).  They are the `vps_med` entries of
 `results/topo_full.json` (keys `N_ws` and `N_er2`; fit / validation / test =
-12 000 / 3 600 / 10 400 samples, cap 3 000).  Only the N = 7 Watts--Strogatz
+12 000 / 3 600 / 10 400 samples, cap 3 000).  Only the N = 7 small-world
 entry records a start at the cap (one, lambda = 1e-9); the others have none.
 `scripts/check_ws7_extend.py` re-integrates that record on the identical
 split with a 10 000-step window: the prefix reproduces the original

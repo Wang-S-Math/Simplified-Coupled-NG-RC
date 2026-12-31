@@ -90,11 +90,18 @@ def growth(wo, hist, n_steps, cc, iil, jjl, eps0=1e-9):
     o2 = core.rollout(wo, h2, n_steps, cc, iil, jjl, D, K)
     diff = np.linalg.norm(o1 - o2, axis=1)
     ref = o1.std(0).mean()
-    good = diff < 0.1 * ref
-    if good.sum() < 30:
+    # r480: fit only up to the FIRST step at which the separation reaches
+    # the threshold (or the series becomes non-finite).  The previous
+    # `diff[:good.sum()]` slice equals that prefix only while the distance
+    # grows monotonically; whenever a value dipped back below the threshold
+    # after exceeding it, good.sum() overshot the first crossing and the
+    # fit window included post-threshold points.
+    bad = np.flatnonzero((~np.isfinite(diff)) | (diff >= 0.1 * ref))
+    end = int(bad[0]) if bad.size else len(diff)
+    if end < 30:
         return np.nan
-    t = np.arange(1, good.sum() + 1) * DT
-    return float(np.polyfit(t, np.log(diff[:good.sum()]), 1)[0])
+    t = np.arange(1, end + 1) * DT
+    return float(np.polyfit(t, np.log(diff[:end]), 1)[0])
 
 
 def main():
