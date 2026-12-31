@@ -1,10 +1,14 @@
-"""Final topology-axis numbers for the Table XI Kuramoto panel.
+"""AUXILIARY driver: topology-axis retention ratios on the Kuramoto network.
 
-Table XI reports medians and IQRs over twenty test starts measured with the
-window standard deviation of the fit block.  Lambda is selected with
-``run_kuramoto.fit_eval`` (window std), and both the test-window med/q1/q3
-(the published convention) and the train-window median are reported.
-Self-checks: SCNG 253.0 / 107.0 and ING 73.0 / 21.0 at dt = 0.02 / 0.05.
+This driver is NOT the source of the published Table XI entries.  It keeps the
+earlier lambda-selection convention -- validation rollouts scored with the
+validation-window standard deviation (scale=None) -- while reporting fit-block
+scale medians, so its self-check constants (SCNG 253.0 / 107.0 and ING 73.0 /
+21.0 at dt = 0.02 / 0.05, ACNG 90.0, RCNG 63.0) belong to that earlier
+convention and differ slightly from the published Table XI values (SCNG 254.5 /
+106.0), which come from run_kuramoto_mean.py -> results/kuramoto_mean.json.
+Use it only to compare the retention of the perturbed graphs against the SCNG
+reference inside one record; to reproduce the table, run run_kuramoto_mean.py.
 Writes results/kuramoto_final.json.
 """
 from __future__ import annotations

@@ -8,7 +8,7 @@ Protocol identical to run_rossler_ladder2.py / run_topo_fill.py except:
   N_ROLL = 6000 (was 3000),
   validation = 8000 samples (was 4000), test = 16000 (was 20000),
   split tr/va/te = 10000/8000/16000 on the same 34000-sample record.
-All nine libraries of Table X are computed here for eps in {0.02, 0.05}.
+All nine libraries of Table XI are computed here for eps in {0.02, 0.05}.
 The table reports the mean over the twelve test starts (`mean`; `vps` is the
 same value, `median` is carried for reference).  BLAS threads are pinned to
 one at the top of this driver, so the dump is reproducible bit-for-bit.

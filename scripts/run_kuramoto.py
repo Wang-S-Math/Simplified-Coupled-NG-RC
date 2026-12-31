@@ -17,8 +17,8 @@ negative control is reported separately.
 
 Protocol as Table I: fit on 10 000 samples, lambda on the remaining 4 000
 with rollouts as long as the horizon, median over 20 initial conditions inside
-the test block, 600-step cap.  Table X reads the mean track from
-run_kuramoto_mean.py.
+the test block, 600-step cap.  The published Kuramoto rows of Table XI are read
+from the mean track in run_kuramoto_mean.py.
 """
 from __future__ import annotations
 

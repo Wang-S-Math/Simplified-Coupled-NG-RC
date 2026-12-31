@@ -293,7 +293,7 @@ dump under `results/`; the earlier dumps are left untouched.
 # raised-cap reruns
 python scripts/run_epssweep_cap3000.py 0.30     # one eps per run -> results/epssweep_cap3000_0.30.json; summary: epssweep_cap3000.json
 python scripts/make_fig_validity_cap3000.py     # -> figures/fig17_validity.pdf
-python scripts/run_rossler_cap6000.py           # -> results/rossler_cap6000.json (+ _0.02 / _0.05 shards)
+python scripts/run_rossler_cap6000.py           # -> results/rossler_cap6000.json (+ _0.02 / _0.05 shards; superseded by the fitnorm rerun below)
 python scripts/run_rossler_cap6000_fitnorm.py   # Table XI (current values): same rerun with the input rescaling taken over the FITTING block only -> results/rossler_cap6000_fitnorm.json
 python scripts/run_families_cap1200.py          # -> results/families_cap1200_{lin,quad_self,tanh,tgt_nbr}.json (tanh auxiliary)
 python scripts/run_tgt_strength_cap1200.py      # -> results/tgt_nbr_strength_cap1200.json
@@ -334,20 +334,31 @@ at step 4 178), and the median and interquartile range are unchanged
 split (12 000 / 6 000 / 8 000) and cap and is kept only as a control; its
 value must not be mixed with the reported one.
 
-The Kuramoto axis of Table XI comes from
-four drivers, one self-check and one design-rank audit; they share
+The published Kuramoto rows of Table XI come from one driver only,
+`scripts/run_kuramoto_mean.py` (see §5b below and the note at the end of this
+section).  The drivers below are auxiliary: they extend that axis with the
+topology, scope, design-rank and negative-control records, they share
 `run_kuramoto.py`'s record and the `cc_sets` construction of
-`run_kuramoto_graph.py`:
+`run_kuramoto_graph.py`, and some of them keep the earlier λ-selection
+convention (validation-window std), so their self-check constants differ
+slightly from the published entries and they must not be used to regenerate
+the table:
 
 ```bash
 python scripts/run_kuramoto_uniform_scope.py    # -> results/infer_scope_kuro_uniform.json (auxiliary scope record)
-python scripts/run_kuramoto_final.py            # -> results/kuramoto_final.json
+python scripts/run_kuramoto_final.py            # -> results/kuramoto_final.json (auxiliary; earlier λ-selection convention, see its header)
 python scripts/run_kuramoto_zj.py               # -> results/kuramoto_zj.json
 python scripts/run_kuramoto_graph.py            # -> results/kuramoto_graph.json
 python scripts/check_kuramoto_dt05.py           # -> results/kuramoto_zj_dt05.json
 python scripts/check_kuramoto_ranks.py          # -> results/kuramoto_ranks.json (per-node design ranks, T2/T3)
-python scripts/run_rawphase_control.py          # -> results/rawphase_control.json (unwrapped-phase negative control)
+python scripts/check_kuramoto_rms.py            # stdout only: RMS(coupling)/RMS(natural frequency) of Sec. III.A
+python scripts/run_rawphase_control.py          # -> results/rawphase_control.json (auxiliary unwrapped-phase negative control)
 ```
+
+`check_kuramoto_rms.py` recomputes the single dynamical quantity quoted in Sec. III.A --
+the RMS magnitude of the coupling term relative to the RMS natural frequency -- on
+the same two records as Table XI (21.49% at dt = 0.02, 21.41% at dt = 0.05; the text
+rounds this to approximately 21.5%).  It fits nothing and writes no file.
 
 `kuramoto_ranks.json` holds the per-node feature counts and numerical ranks of
 the T2 and T3 designs at ε = 0.20 (rank 55/54/55 at nodes 0, 4, 5 for T2 and
@@ -453,8 +464,8 @@ approximation.
 
 The unwrapped-phase negative control (`11.5`, `3.0` and `5.0` steps for
 LCNG-RC / SCNG-RC / CNG-RC, design condition number about `2e19`) was reported
-in an earlier version of Sec. IV.D.2 and is now summarised only in the
-response letter; `results/rawphase_control.json` from
+in an earlier version of Sec. IV.D.2; neither the current manuscript nor the
+response letter quotes it, and `results/rawphase_control.json` from
 `scripts/run_rawphase_control.py` still backs those values.  The condition
 number and the largest
 quadratic feature are fitting-block quantities (span 2.06--280.49 on the fitting

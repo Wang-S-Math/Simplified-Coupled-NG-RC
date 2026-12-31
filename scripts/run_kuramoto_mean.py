@@ -1,13 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Kuramoto network at N = 7: the nine libraries of Table X, mean track.
+"""Kuramoto network at N = 7: the nine libraries of Table XI, mean track.
 
 One session computes all nine rows (five ladder entries plus the four graph
 perturbations of cc_sets with seed 42, the same graphs as the deposited rows).
-Protocol: lambda is chosen on the validation block with the validation-window
-scale (scale=None) and reported on the test block with the fitting-block scale
-S_fit = np.std(tr).  Each row stores the per-start values, mean, median and IQR.
+Protocol (the published convention): the fitting-block scale S_fit = np.std(tr)
+is passed to vps_multi both when lambda is selected on the validation block and
+when the horizon is reported on the test block, so no test-block statistic enters
+selection.  Each row stores the per-start values, mean, median and IQR.
 BLAS threads are pinned to one before numpy loads.
-Writes results/kuramoto_mean.json.
+Writes results/kuramoto_mean.json -- the only record behind the Kuramoto half of
+Table XI; the other Kuramoto drivers are auxiliary (see their headers).
 """
 
 # --- repository layout -------------------------------------------------------
@@ -97,7 +99,8 @@ def cc_sets(cc, seed=42):
 
 
 def fit_eval(X, cc, kind):
-    """Current convention: lambda chosen with scale=None (window std), reported with S_fit; returns per-start vals."""
+    """Published convention: S_fit = np.std(tr) is used for lambda selection and for
+    reporting alike; returns the per-start values."""
     tr, va, te = X[:NT], X[NT:NT + NV], X[NT + NV:]
     s_tr = np.std(tr, axis=0)
     vs = np.arange(200, len(va) - 400, 200)   # r420: unified validation starts

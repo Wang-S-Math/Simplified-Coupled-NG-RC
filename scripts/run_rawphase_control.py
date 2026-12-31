@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
 """Unwrapped-phase negative control on the Kuramoto network, per library, OMP = 1.
 
-The manuscript quotes this negative control in the Kuramoto paragraph of §IV.C:
-predicting the *unwrapped* phase with a polynomial library is not an admissible
-test, and under it every local library collapses to a horizon of a handful of
-steps, so the comparison in Table X would lose its meaning.  Earlier drafts gave
+AUXILIARY negative control: an earlier version of the manuscript quoted it in the
+Kuramoto subsection (now Sec. IV.D); neither the current manuscript nor the
+response letter quotes it any more.  Predicting the *unwrapped* phase with a
+polynomial library is not an admissible test, and under it every local library
+collapses to a horizon of a handful of steps, so the comparison in Table XI
+would lose its meaning.  Earlier drafts gave
 the collapse as three numbers without saying which library each belonged to, and
 mixed quantities taken over the whole record with quantities taken over the
 fitting block.  This driver recomputes the control end to end and dumps
@@ -19,8 +21,9 @@ everything the sentence needs, separately for the two windows:
   * the closed-loop horizon of each library that participates in the control
     -- ing = ING-RC, self_lin = LCNG-RC, scng = SCNG-RC and full = CNG-RC (the
     complete local library) -- reported as median and mean over the test starts,
-    with the interquartile range and the per-start values.  The manuscript quotes
-    the medians of self_lin / scng / full (LCNG-RC 11.5, SCNG-RC 3.0, CNG-RC 5.0);
+    with the interquartile range and the per-start values.  The earlier text
+    quoted the medians of self_lin / scng / full (LCNG-RC 11.5, SCNG-RC 3.0,
+    CNG-RC 5.0);
     ing (ING-RC, 10.0) is computed as the degree-zero reference point.
 
 Protocol is verbatim run_kuramoto: fit on 10 000 samples, lambda selected on the
@@ -29,11 +32,13 @@ mean over 20 initial conditions inside the test block, 600-step cap, sampling
 every 20 integration steps (Delta t = 0.02).  Two lambda-selection conventions
 are computed so the reported numbers can be tied to the convention in use:
 
-  sel_none  lambda selected with the window-std normalisation (scale=None) and
-            reported with the fitting-block scale S_fit = std(fit block) -- the
-            Table X convention (run_kuramoto_mean.py);
-  sel_fit   both steps use the fitting-block scale, as in the original
-            run_kuramoto control.
+  sel_none  lambda selected with the validation-window normalisation
+            (scale=None) and reported with the fitting-block scale
+            S_fit = std(fit block) -- the earlier convention, which the
+            auxiliary run_kuramoto_final.py still uses;
+  sel_fit   both steps use the fitting-block scale -- the convention of
+            run_kuramoto_mean.py, i.e. the one behind the published Table XI
+            Kuramoto row, and as in the original run_kuramoto control.
 
 The two agree to the reported precision here, which is why the control is
 insensitive to the choice.  BLAS/OMP threads are pinned to 1 before numpy is
