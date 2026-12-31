@@ -184,10 +184,11 @@ experiment only (Table V), several small penalties drive the 600-step
 validation rollouts to the end of their window, so penalty selection and the
 first eighteen of the twenty test starts use a 1,000-step window (15 common
 validation starts); the last two test starts keep the 600-step baseline
-window. Equation (17) defines VPS as the first step at which the
-normalised error exceeds $\delta=0.5$ inside the window $H$; when no crossing
-occurs inside the window, VPS is recorded as $H$, matching the shipped
-implementations in `scngrc/exp.py` (`vps_multi`) and `scngrc/core.py` (`vps`).
+window. Equation (17) defines VPS as the number of consecutive valid
+prediction steps before the normalised error first exceeds the prescribed
+threshold $\delta=0.5$; if no crossing occurs within the rollout window $H$,
+VPS is recorded as $H$, matching the shipped implementations in
+`scngrc/exp.py` (`vps_multi`) and `scngrc/core.py` (`vps`).
 `run_p2p3_cap1000.py` reproduces Table V (384.0 [320.0, 404.75] for $p=2$ at
 $\lambda=3.16\times10^{-8}$ and 506.0 [452.0, 537.0] for $p=3$ at
 $\lambda=1.0\times10^{-9}$) and `figures/fig08_p2p3.pdf` under the unified
