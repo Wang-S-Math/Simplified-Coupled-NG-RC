@@ -40,7 +40,6 @@ N_VAL_CAP = 1000   # validation window (extended from the 600-step baseline)
 N_TAIL = 600       # window of the last two test starts (baseline, no more samples)
 N_TEST_CAP = 1000
 N_ST = 20
-LAM_FIXED = {2: 10 ** -7.5, 3: 10 ** -9.5}
 
 
 def main():
@@ -107,11 +106,16 @@ def main():
                         vps_list=[float(x) for x in v])
 
         s = stats(best)
+        # r481: the last two test starts roll out only N_TAIL = 600 steps
+        # (their window ends at the record end), so a cap hit must be judged
+        # against each start's own window, not against the global 1 000.
+        windows = np.where(ts + N_TEST_CAP <= len(Xte), N_TEST_CAP, N_TAIL)
+        n_at_cap = int(np.sum(np.asarray(s["vps_list"]) >= windows))
         res[str(deg)] = dict(
             nfeat=float(np.mean(nf)), lam_best=best, val_best=bv,
             selected=s,
             fixed_med=s["med"], fixed_q1=s["q1"], fixed_q3=s["q3"],
-            n_at_cap=s["n_at_1000"],
+            n_at_cap=n_at_cap,
             curve=curve, val_curve=vcurve,
         )
         print(f"p={deg} F={np.mean(nf):.1f} lam_best={best:.2e} val={bv:.1f} "

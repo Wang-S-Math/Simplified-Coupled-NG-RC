@@ -185,9 +185,9 @@ validation rollouts to the end of their window, so penalty selection and the
 first eighteen of the twenty test starts use a 1,000-step window (15 common
 validation starts); the last two test starts keep the 600-step baseline
 window. Equation (17) defines VPS as the first step at which the
-normalised error exceeds $\delta=0.5$ inside the window $H$; in every
-experiment reported in the paper the crossing falls inside the window, so no
-rollout is truncated.
+normalised error exceeds $\delta=0.5$ inside the window $H$; when no crossing
+occurs inside the window, VPS is recorded as $H$, matching the shipped
+implementations in `scngrc/exp.py` (`vps_multi`) and `scngrc/core.py` (`vps`).
 `run_p2p3_cap1000.py` reproduces Table V (384.0 [320.0, 404.75] for $p=2$ at
 $\lambda=3.16\times10^{-8}$ and 506.0 [452.0, 537.0] for $p=3$ at
 $\lambda=1.0\times10^{-9}$) and `figures/fig08_p2p3.pdf` under the unified
@@ -323,10 +323,11 @@ Erd\H{o}s--R\'enyi graphs with expected mean in-degree two
 `results/topo_full.json` (keys `N_ws` and `N_er2`; fit / validation / test =
 12 000 / 3 600 / 10 400 samples, cap 3 000).  Only the N = 7 small-world
 entry records a start at the cap (one, lambda = 1e-9); the others have none.
-`scripts/check_ws7_extend.py` re-integrates that record on the identical
-split with a 10 000-step window: the prefix reproduces the original
-trajectory point for point, the capped start crosses the threshold at step
-4 177, and the median and interquartile range are unchanged
+`scripts/check_ws7_extend.py` re-integrates that record with a
+10 000-step window on the same fit and validation split and the same twenty
+test starts: the prefix reproduces the original trajectory point for point,
+the capped start records a VPS of 4 177 (its first threshold crossing falls
+at step 4 178), and the median and interquartile range are unchanged
 (`results/topo_ws7_extended.json`).  The raised-cap dump
 `results/topo_ws7_cap5000.json` from `run_ws7_cap5000.py` uses a different
 split (12 000 / 6 000 / 8 000) and cap and is kept only as a control; its
@@ -348,8 +349,9 @@ python scripts/run_rawphase_control.py          # -> results/rawphase_control.js
 ```
 
 `kuramoto_ranks.json` holds the per-node feature counts and numerical ranks of
-the T2 and T3 designs at ε = 0.20 quoted in §IV.D.3 (rank 55/54/55 at nodes
-0, 4, 5 for T2 and 65 for T3, against 93–94 elsewhere).
+the T2 and T3 designs at ε = 0.20 (rank 55/54/55 at nodes 0, 4, 5 for T2 and
+65 for T3, against 93–94 elsewhere); these are supplementary diagnostics,
+not quoted in the manuscript text.
 
 The `scope_screened` family backs the two all-neighbour ("permissive") and
 self-check channels behind the scope table `tab:inferscope`: for every row it
@@ -412,12 +414,13 @@ the Table XVII entries are shipped as standalone scripts; they import each
 other by name and write into `results/`:
 
 ```bash
-python scripts/run_zw_scores.py          # raw / row-centred Eq.(15) matrices -> results/zw_scores.json, zw_scores_val.json
+python scripts/run_zw_scores.py          # raw / row-centred pairwise prediction-error score matrices -> results/zw_scores.json, zw_scores_val.json
 python scripts/run_zw_improved.py        # centred score on the validation block
-python scripts/run_sweep_zw.py ; python scripts/run_sweep_zw_improved.py
+python scripts/run_sweep_zw.py ; python scripts/run_sweep_zw_improved.py   # raw / centred top-K rankings quoted in Table XVII
 python scripts/run_infer_sweep_vps.py    # exhaustive top-K sweeps, N = 7/10 -> results/infer_sweep_vps.json
-python scripts/run_infer_sweep_n20.py [criterion,te,sindy,kcov]   # N = 20 grid (results/infer_sweep_n20.json); kcov adds the exact first-coverage graphs
+python scripts/run_infer20.py                                   # criterion scores at N = 20 (same rule as run_infer.py) -> results/infer_extra.json
 python scripts/run_infer_n20_scores.py                            # TE / SINDy score matrices at N = 20 -> results/n20_scores.json
+python scripts/run_infer_sweep_n20.py criterion,te,sindy,kcov    # N = 20 grid (results/infer_sweep_n20.json); kcov adds the exact first-coverage graphs
 python scripts/run_zw2025_repro.py ; python scripts/run_zw_aux.py ; python scripts/run_zj_table_r274.py
 python scripts/run_r308_merge_ci.py ; python scripts/run_r308_ci20.py            # node-bootstrap CIs -> results/r308_*.json
 python scripts/run_r311_base20.py ; python scripts/run_r311_base20_timing.py    # N = 20 PCMCI / LASSO screening and clean timing
@@ -487,7 +490,7 @@ full-text-width variants with the legend inside each panel.
 |-----|---------------------|-------|
 | fig01–03 | `draw_schematics.py` | — |
 | fig04 errheat, fig05 true-pred, fig15/16 infer | `draw_data_figs.py` | `results/redraw_vps_N.json`, `results/infer.json` |
-| fig08 p2/p3 (Fig. 4) | `run_p2p3_cap1000.py` + `draw_data_figs.py` (`fig_p2p3`) | `results/p2p3_curves.json` (median over 20 test starts, unified fitting-block rescaling, 600-step baseline), `results/p2p3_cap1000.json` (validation-selected penalties `3.16e-8` / `1.0e-10` and per-start `vps_list`) |
+| fig08 p2/p3 (Fig. 4) | `run_p2p3_cap1000.py` + `draw_data_figs.py` (`fig_p2p3`) | `results/p2p3_curves.json` (median over 20 test starts, unified fitting-block rescaling, 1,000-step window for the first eighteen test starts, 600 for the last two), `results/p2p3_cap1000.json` (validation-selected penalties `3.16e-8` / `1.0e-9` and per-start `vps_list`) |
 | fig06/09/11/13 VPS(N), fig07/10/12/14 time(N), shared legends | `redraw_narrow.py` (calls `draw_data_figs.py` with `narrow=True, legend=False`, then `legend_vps()` / `legend_time()`; the four VPS panels via `redraw_protocol.py`, `run_n50_full.py`, `retrain_scope_vps.py`) | `results/redraw_vps_N_protocol.json`, `results/timing_N.json`; wide variants via `draw_data_figs.py` |
 | fig15 `*_oos` (kept extra) | `make_infer_fig_oos.py` | `results/infer*.json` |
 | fig16 `*_oos` (Fig. 9: ROC / row-mean / $K^*$ panels), fig21 K-sweep | `make_figs_zw.py` | `results/zw_scores.json`, `results/infer_sweep_zw{,_improved}.json`, `results/infer_sweep_vps.json` |
@@ -522,11 +525,12 @@ full-text-width variants with the legend inside each panel.
 * The permissive-library paragraph of §IV.F was condensed into the two-sentence
   lead-in of Table XVI (now in §IV.F.2); the table data come from the same
   drivers, and no reported number was changed.
-* The baseline test rollout cap is 600 steps (Table I, first row).  Only the
-  polynomial-degree experiment (Table V) additionally re-evaluates test
-  rollouts that reach the cap in a 1,000-step window, leaving the validation
-  starts and selected penalties unchanged; the rollout cap was raised for the
-  experiments listed in §4b.  Diagnostic sweeps superseded by the threshold-free
+* The baseline test rollout cap is 600 steps (Table I, first row).  The
+  polynomial-degree experiment (Table V) departs from the baseline: 15
+  validation starts with a 1,000-step validation window; the first eighteen
+  test starts use a 1,000-step window and the last two retain the 600-step
+  window; the validation-selected penalties are 3.16e-8 (p=2) and 1.0e-9
+  (p=3).  The rollout cap was raised for the experiments listed in §4b.  Diagnostic sweeps superseded by the threshold-free
   rewrite of Table XVI (VCS / score-λ / threshold-sweep) and print-only table
   summarisers are deliberately not shipped: nothing in the current manuscript
   is computed from them.
